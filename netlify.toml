@@ -1,0 +1,4 @@
+# YC-007 (giao diện): chỉ publish thư mục dist (sửa B14 — không lộ docs/ hay bản cũ).
+# Phần headers/bảo mật do dự án BẢO MẬT WEB phụ trách; thêm vào tệp này khi gộp nhánh.
+[build]
+  publish = "dist"
