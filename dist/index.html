@@ -337,6 +337,8 @@ details p{color:var(--muted);padding:0 0 18px}
 .about .eyebrow{color:var(--bronze)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,3vw,28px)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+#nfForm .field{margin-bottom:16px}#nfForm textarea,#nfForm input[type=file]{width:100%}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.notice.ok{background:#EEF7F1;border-color:#B9DCC7;color:var(--ok)}.alt-send{margin-top:20px}.alt-send>summary{cursor:pointer;font-weight:600}.alt-send>.card{border:0;padding:16px 0 0}
 .review{margin-top:16px;transition:opacity var(--t)}
 .review h3{margin-bottom:8px;font-size:17px}
 .review textarea{font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);margin-bottom:12px}
@@ -674,7 +676,34 @@ dialog .btn{min-width:96px}
 <span id="quote" class="anchor"></span>
 <section class="band alt" id="contact">
   <div class="wrap narrow">
-    <div class="sec-head"><h2 data-t="q_h">見積もり依頼</h2><p data-t="q_p">入力内容を確認して、メール・LINE・Zaloに貼り付ける文章を作成します。このページから自動送信はされません。</p></div>
+    <div class="sec-head"><h2 data-t="q_h">見積もり依頼</h2><p data-t="q_p">フォームで見積もりを依頼できます。LINE・メールで送りたい場合は、下の「文章を作成」から送信用の文章を作れます。</p></div>
+    <form class="card" name="quote" id="nfForm" method="POST" action="/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <p class="notice" data-t="nf_notorder">これはお見積もりのご依頼です。ご注文・お支払いはまだ確定しません。</p>
+      <p class="hp" aria-hidden="true"><label>bot <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="subject" value="[SAIGON STITCH] 見積もり依頼 %{submissionId}">
+      <input type="hidden" name="request-id" id="nfReq">
+      <input type="hidden" name="lang" id="nfLang" value="ja">
+      <div class="field"><label for="nfEmail" data-t="nf_email">メールアドレス（必須）</label><input id="nfEmail" name="email" type="email" autocomplete="email" required aria-describedby="nfEmailErr"><p class="err" id="nfEmailErr" hidden></p></div>
+      <p class="hint" data-t="nf_auto">スタジオのデザインから自動入力しています。必要に応じて修正できます。</p>
+      <div class="grid2">
+        <div class="field"><label for="nfProduct" data-t="nf_product">アイテム・ボディ</label><input id="nfProduct" name="product" data-nf></div>
+        <div class="field"><label for="nfQty" data-t="nf_qty">数量</label><input id="nfQty" name="qty" type="number" inputmode="numeric" min="1" step="1" data-nf></div>
+      </div>
+      <div class="field"><label for="nfContent" data-t="nf_content">刺繍の内容（文字・ロゴなど）</label><textarea id="nfContent" name="content" rows="3" data-nf></textarea></div>
+      <div class="grid2">
+        <div class="field"><label for="nfPos" data-t="nf_pos">位置</label><input id="nfPos" name="position" data-nf></div>
+        <div class="field"><label for="nfSize" data-t="nf_size">サイズ（幅×高さ mm）</label><input id="nfSize" name="size" data-nf></div>
+      </div>
+      <div class="field"><label for="nfRef" data-t="nf_ref">参考画像（任意・JPEG/PNG/WebP・4MBまで）</label><input id="nfRef" name="reference" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="nfRefErr"><p class="err" id="nfRefErr" hidden></p></div>
+      <div class="field"><label for="nfNote" data-t="nf_note">ご要望（糸色・書体・希望日など）</label><textarea id="nfNote" name="note" rows="3"></textarea></div>
+      <input type="file" name="design-preview" id="nfPrev" hidden tabindex="-1" aria-hidden="true">
+      <p class="hint" data-t="nf_prev">送信時、スタジオのデザイン画像（全面）を自動で添付します。</p>
+      <p class="hint" data-t="nf_privacy">ご入力内容は、お見積もりとご連絡のためにのみ使用します。この段階でご住所は不要です。</p>
+      <p class="err" id="nfErr" hidden role="alert"></p>
+      <button type="submit" class="btn pri" id="nfSend" data-t="nf_send">見積もりを依頼する</button>
+      <div class="notice ok" id="nfOk" hidden role="status" tabindex="-1"></div>
+    </form>
+    <details class="card alt-send" id="altSend"><summary data-t="nf_alt">LINE・メールで送る場合（文章を作成）</summary>
     <form class="card" id="qForm" novalidate>
       <div class="grid2">
         <div class="field"><label for="qName" data-t="q_name">お名前（必須）</label><input id="qName" autocomplete="name" aria-describedby="qNameErr"><p class="err" id="qNameErr" hidden></p></div>
@@ -699,6 +728,7 @@ dialog .btn{min-width:96px}
       <p class="hint" data-t="q_send_note">ボタンはアプリを開くだけです。送信はお客様ご自身の操作で行われ、このページからは送信されません。</p>
       <p class="hint" data-t="q_attach">書き出したPNG（各面）と、ロゴ・写真がある場合はデザインファイル（JSON）も添付してください。</p>
     </div>
+    </details>
   </div>
 </section>
 </main>
@@ -977,7 +1007,7 @@ window.SS_I18N = {
     fl2h: ['見積もり依頼', 'Gửi yêu cầu báo giá', 'Quote request'], fl2: ['作成した文章と書き出した画像を、メール・LINE・Zaloで送ってください。', 'Gửi nội dung đã tạo cùng ảnh đã xuất qua Email, LINE hoặc Zalo.', 'Send the generated text and exported images by email, LINE or Zalo.'],
     fl3h: ['正式見積もり・先払い', 'Báo giá chính thức · chuyển khoản trước', 'Final quote · prepayment'], fl3: ['刺繍イメージと金額をご確認のうえ、銀行振込でお支払いください。', 'Duyệt hình thêu và giá, rồi chuyển khoản ngân hàng.', 'Approve the design and price, then pay by bank transfer.'],
     fl4h: ['刺繍・発送', 'Thêu & giao hàng', 'Stitching & delivery'], fl4: ['職人が仕上げ、全国一律の送料でお届けします。', 'Thợ thêu hoàn thiện và gửi hàng, phí ship đồng giá toàn quốc.', 'We stitch and ship at a flat nationwide rate.'],
-    q_h: ['見積もり依頼', 'Yêu cầu báo giá', 'Quote request'], q_p: ['入力内容を確認して、メール・LINE・Zaloに貼り付ける文章を作成します。このページから自動送信はされません。', 'Kiểm tra thông tin rồi tạo đoạn văn để dán vào Email, LINE hoặc Zalo. Trang này không tự gửi đi đâu.', 'Check your details and generate text to paste into email, LINE or Zalo. Nothing is sent automatically from this page.'],
+    q_h: ['見積もり依頼', 'Yêu cầu báo giá', 'Quote request'], q_p: ['フォームで見積もりを依頼できます。LINE・メールで送りたい場合は、下の「文章を作成」から送信用の文章を作れます。', 'Gửi yêu cầu báo giá bằng form. Nếu muốn gửi qua LINE hoặc email, hãy dùng mục “Tạo đoạn văn” bên dưới.', 'Request a quote with the form. To send via LINE or email instead, use “Create text” below.'],
     q_name: ['お名前（必須）', 'Họ tên (bắt buộc)', 'Name (required)'], q_contact: ['連絡先（必須）', 'Liên hệ (bắt buộc)', 'Contact (required)'], q_contact_hint: ['メール、LINE ID、電話番号のいずれか', 'Email, LINE ID hoặc số điện thoại', 'Email, LINE ID or phone number'], q_sizes: ['サイズ・枚数の内訳', 'Size và số lượng mỗi size', 'Sizes and quantities'], q_pref: ['お届け先の都道府県（任意）', 'Tỉnh nhận hàng (không bắt buộc)', 'Delivery prefecture (optional)'],
     q_check: ['内容を確認して文章を作成', 'Kiểm tra & tạo nội dung', 'Check & generate text'], q_err_name: ['お名前を入力してください', 'Vui lòng nhập họ tên', 'Please enter your name'], q_err_contact: ['メール・LINE ID・電話番号のいずれかを入力してください', 'Vui lòng nhập email, LINE ID hoặc số điện thoại', 'Please enter an email, LINE ID or phone number'], q_err_email: ['メールアドレスの形式を確認してください', 'Kiểm tra lại định dạng email', 'Please check the email format'],
     q_err_layers: ['刺繍レイヤーがありません。スタジオで追加するか、メモにご要望を書いてください', 'Chưa có lớp thêu nào. Hãy thêm trong studio hoặc ghi yêu cầu vào ô ghi chú', 'No embroidery layers. Add one in the studio or describe your request in the notes'], q_err_qty: ['枚数を確認してください', 'Kiểm tra lại số lượng', 'Please check the quantity'],
@@ -1023,6 +1053,7 @@ window.SS_I18N = {
     q_stale: ['デザイン・数量・お客様情報が変更されました。この文章は古い内容です。作り直してください。', 'Thiết kế, số lượng hoặc thông tin liên hệ đã thay đổi. Nội dung này đã cũ — hãy tạo lại.', 'The design, quantity or your details changed. This text is out of date — please regenerate.'], q_regen: ['作り直す', 'Tạo lại', 'Regenerate'],
     q_send_mail: ['メールアプリで開く', 'Mở bằng ứng dụng Email', 'Open in email app'], q_send_line: ['LINEで送る', 'Gửi qua LINE', 'Send via LINE'], q_send_note: ['ボタンはアプリを開くだけです。送信はお客様ご自身の操作で行われ、このページからは送信されません。', 'Nút chỉ mở ứng dụng. Bạn tự bấm gửi trong ứng dụng; trang này không gửi gì.', 'The buttons only open the app. You send the message yourself; nothing is sent from this page.'], q_line_hint: ['LINEの送信先で当店（{line}）を選んでください。Zaloの場合は文章をコピーして {zalo} へ送ってください。', 'Trong LINE, chọn tiệm ({line}) làm người nhận. Với Zalo, sao chép nội dung và gửi đến {zalo}.', 'In LINE, choose our account ({line}). For Zalo, copy the text and send it to {zalo}.'],
     cal_note: ['※画面のサイズは目安です。実物で採寸のうえ確定します。', '※ Kích thước trên màn hình là tham khảo; tiệm sẽ đo trên đồ thật rồi xác nhận.', '* On-screen sizes are approximate; we confirm on the real item.'],
+    nf_notorder: ['これはお見積もりのご依頼です。ご注文・お支払いはまだ確定しません。', 'Đây là yêu cầu báo giá, chưa phải đơn hàng và chưa cần thanh toán.', 'This is a quote request, not an order. Nothing is charged yet.'], nf_email: ['メールアドレス（必須）', 'Email (bắt buộc)', 'Email (required)'], nf_auto: ['スタジオのデザインから自動入力しています。必要に応じて修正できます。', 'Tự điền từ thiết kế trong Studio. Bạn có thể sửa.', 'Filled in from your Studio design. You can edit it.'], nf_product: ['アイテム・ボディ', 'Sản phẩm · phôi', 'Item · blank'], nf_qty: ['数量', 'Số lượng', 'Quantity'], nf_content: ['刺繍の内容（文字・ロゴなど）', 'Nội dung thêu (chữ, logo…)', 'Embroidery content (text, logo…)'], nf_pos: ['位置', 'Vị trí', 'Placement'], nf_size: ['サイズ（幅×高さ mm）', 'Kích thước (rộng×cao mm)', 'Size (W×H mm)'], nf_ref: ['参考画像（任意・JPEG/PNG/WebP・4MBまで）', 'Ảnh tham khảo (tuỳ chọn, JPEG/PNG/WebP, tối đa 4MB)', 'Reference image (optional, JPEG/PNG/WebP, up to 4MB)'], nf_note: ['ご要望（糸色・書体・希望日など）', 'Ghi chú (màu chỉ, font, ngày mong muốn…)', 'Notes (thread colour, font, preferred date…)'], nf_prev: ['送信時、スタジオのデザイン画像（全面）を自動で添付します。', 'Khi gửi, ảnh thiết kế (mọi mặt) trong Studio được tự đính kèm.', 'Your Studio design image (all sides) is attached automatically.'], nf_privacy: ['ご入力内容は、お見積もりとご連絡のためにのみ使用します。この段階でご住所は不要です。', 'Thông tin chỉ dùng để báo giá và liên hệ. Chưa cần địa chỉ ở bước này.', 'Your details are used only to quote and contact you. No address is needed at this step.'], nf_send: ['見積もりを依頼する', 'Gửi yêu cầu báo giá', 'Send quote request'], nf_sending: ['送信中…', 'Đang gửi…', 'Sending…'], nf_sent: ['送信済み', 'Đã gửi', 'Sent'], nf_ok: ['送信しました。受付番号：{id}。内容を確認し、ご入力のメールアドレスにご連絡します。', 'Đã gửi. Mã yêu cầu: {id}. Tiệm sẽ xem và liên hệ qua email bạn đã nhập.', 'Sent. Request ID: {id}. We will review it and reply to the email you entered.'], nf_err: ['送信できませんでした。通信状況を確認して、もう一度お試しください。入力内容は残っています。', 'Gửi không thành công. Kiểm tra kết nối rồi thử lại; nội dung vẫn được giữ.', 'Could not send. Check your connection and try again; your entries are kept.'], nf_err_content: ['刺繍の内容かご要望を入力してください', 'Hãy nhập nội dung thêu hoặc ghi chú', 'Enter the embroidery content or a note'], nf_err_file: ['参考画像はJPEG・PNG・WebP形式、4MBまでです', 'Ảnh tham khảo phải là JPEG/PNG/WebP, tối đa 4MB', 'Reference image must be JPEG/PNG/WebP, up to 4MB'], nf_alt: ['LINE・メールで送る場合（文章を作成）', 'Gửi qua LINE hoặc email (tạo đoạn văn)', 'Send via LINE or email (create text)'], nf_own: ['お持ち込み', 'đồ tự gửi', 'your own item'], nf_shopb: ['当店ボディ', 'phôi của tiệm', 'our blank'],
     quote_req: ['要見積もり', 'Cần báo giá', 'Quote required'], est_total_pending: ['合計', 'Tổng', 'Total'],
     est_known_sub: ['確定済みの金額は {v}（ボディ代・送料など）', 'Phần đã có giá: {v} (phôi, phí ship…)', 'Confirmed part: {v} (blank, shipping, etc.)'],
     pr_example_tba: ['黒Tシャツ1枚＋左胸の名前（50×20mm）＝ ボディ {b} ＋ 刺繍代（要見積もり）＋ 送料 {sh}', 'Áo thun đen ×1 + tên ngực trái (50×20mm) = phôi {b} + tiền thêu (cần báo giá) + ship {sh}', 'Black tee ×1 + left-chest name (50×20mm) = blank {b} + stitching (quote required) + shipping {sh}'],
@@ -1789,7 +1820,7 @@ const qtyIn = $('#qty');
 qtyIn.addEventListener('input', () => {
   const v = qtyIn.value.trim(), ok = /^\d+$/.test(v) && +v >= 1 && +v <= C.prices.qtyMax;
   S.qtyOk = ok; qtyIn.setAttribute('aria-invalid', !ok); const e = $('#qtyErr'); e.hidden = ok; e.textContent = t('qty_err', { m: C.prices.qtyMax });
-  if (ok) S.qty = +v; renderEst();
+  if (ok) S.qty = +v; renderEst(); nfSync();
 });
 
 /* ---------------- Upload ---------------- */
@@ -1942,7 +1973,7 @@ async function applyStyle(s) { const lays = s.layers.map(o => styleLayerPos(o, s
 /* ---------------- Báo giá (B01, B02, B05, B06, B07) ---------------- */
 function nearestPos(l, vc) { let best = null, bd = 1e9; for (const p of vc.pos) { const d = Math.hypot(p[1] - l.x, p[2] - l.y); if (d < bd) { bd = d; best = p[0] } } return best ? t(best) : '' }
 const quoteSig = () => JSON.stringify([S.prod, S.qty, S.qtyOk, D.prods[S.prod], $('#note').value.trim(), L, S.method, ...['#qName', '#qContact', '#qSizes', '#qPref'].map(q => $(q).value.trim())]);
-function onDesignChanged() { checkStale() }
+function onDesignChanged() { checkStale(); nfSync() }
 function checkStale() {
   const rv = $('#review'); if (!rv || rv.hidden || !S.quoteSig) return;
   const stale = S.quoteSig !== quoteSig(); rv.classList.toggle('stale', stale); $('#qStale').hidden = !stale;
@@ -2006,6 +2037,50 @@ $('#qForm').addEventListener('submit', ev => { ev.preventDefault(); if (buildQuo
 $('#qRegen').addEventListener('click', () => buildQuote());
 $('#note').addEventListener('input', checkStale);
 $('#qForm').addEventListener('input', checkStale);
+/* ---------------- Form báo giá (Netlify Forms, YC-007 P1 / B15) ---------------- */
+const nfF = $('#nfForm'), REF_MAX = 4 * 1024 * 1024, REF_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+let nfBusy = false, nfSentSig = null;
+const nfSig = () => JSON.stringify([...new FormData(nfF)].filter(([k]) => k !== 'request-id' && k !== 'design-preview').map(([k, v]) => [k, typeof v === 'string' ? v : v.name + v.size]).concat([[JSON.stringify(D.prods[S.prod])]]));
+function nfSync() {
+  if (!nfF) return; const pid = S.prod, p = C.products[pid], ps = D.prods[pid], cont = [], pos = [], size = [];
+  for (const v of p.views) for (const l of ps.layers[v]) {
+    if (!l.visible) continue; const vc = C.views[pid][v];
+    cont.push(l.type === 'text' ? `“${l.text.replace(/\n/g, ' / ')}” ${l.font} ${l.color}` : l.type === 'motif' ? `${tr(C.motifs[l.motif].name)} ${l.color}` : t('el_' + l.type));
+    pos.push(`${viewName(v)} ${nearestPos(l, vc)}`); size.push(`${l.wMm}×${l.hMm}`);
+  }
+  const val = { nfProduct: `${tr(p.name)}（${p.supply === 'own' || ps.bring ? t('nf_own') : t('nf_shopb')}）`, nfQty: S.qtyOk ? S.qty : '', nfContent: cont.join('\n'), nfPos: pos.join(' / '), nfSize: size.join(' / ') };
+  for (const id in val) { const el = $('#' + id); if (!el.dataset.touched) el.value = val[id] }
+  $('#nfLang').value = I.langs[L]; nfState();
+}
+function nfState() { const b = $('#nfSend'); if (nfBusy) return; const sent = nfSentSig && nfSentSig === nfSig(); b.disabled = !!sent; b.textContent = t(sent ? 'nf_sent' : 'nf_send') }
+nfF.addEventListener('input', e => { if (e.target.hasAttribute('data-nf')) e.target.dataset.touched = '1'; nfState() });
+nfF.addEventListener('change', nfState);
+async function nfPreview() {
+  const pid = S.prod, views = C.products[pid].views.filter(v => D.prods[pid].layers[v].some(l => l.visible)), vs = views.length ? views : [S.view];
+  const cols = vs.length > 1 ? 2 : 1, rows = Math.ceil(vs.length / cols), cell = 800, cv = document.createElement('canvas'); cv.width = cols * cell; cv.height = rows * cell;
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#F7F6F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < vs.length; i++) { const c = await renderViewToCanvas(pid, vs[i], 'jpeg', cell, 'emb'); ctx.drawImage(c, (i % cols) * cell, Math.floor(i / cols) * cell); ctx.fillStyle = '#62625F'; ctx.font = '600 22px sans-serif'; ctx.fillText(viewName(vs[i]), (i % cols) * cell + 20, Math.floor(i / cols) * cell + 36) }
+  return new Promise(res => cv.toBlob(b => res(b), 'image/jpeg', .85));
+}
+const nfId = () => { const d = new Date(), p = n => String(n).padStart(2, '0'), r = new Uint8Array(4); crypto.getRandomValues(r); return `Q-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${[...r].map(x => (x % 36).toString(36)).join('').toUpperCase()}` };
+nfF.addEventListener('submit', async ev => {
+  ev.preventDefault(); if (nfBusy) return;
+  const em = $('#nfEmail'), ee = $('#nfEmailErr'), er = $('#nfErr'), fe = $('#nfRefErr'), f = $('#nfRef').files[0];
+  const ce = U.validContact('email', em.value); em.setAttribute('aria-invalid', !!ce); ee.hidden = !ce; ee.textContent = ce ? t(ce === 'empty' ? 'q_err_contact' : ce) : '';
+  const fErr = !!f && (!REF_TYPES.includes(f.type) || f.size > REF_MAX); fe.hidden = !fErr; fe.textContent = fErr ? t('nf_err_file') : '';
+  const noContent = !$('#nfContent').value.trim() && !$('#nfNote').value.trim(); er.hidden = !noContent; er.textContent = noContent ? t('nf_err_content') : '';
+  if (ce) { em.focus(); return } if (fErr || noContent) return;
+  const b = $('#nfSend'); nfBusy = true; b.disabled = true; b.textContent = t('nf_sending'); $('#nfOk').hidden = true;
+  try {
+    const id = nfId(); $('#nfReq').value = id; const fd = new FormData(nfF);
+    const pv = await nfPreview().catch(() => null); if (pv) fd.set('design-preview', pv, `${id}.jpg`);
+    const r = await fetch('/', { method: 'POST', body: fd });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    nfSentSig = nfSig(); const ok = $('#nfOk'); ok.textContent = t('nf_ok', { id }); ok.hidden = false; ok.focus();
+  } catch (e) { er.textContent = t('nf_err'); er.hidden = false }
+  finally { nfBusy = false; nfState() }
+});
+
 $('#review').addEventListener('click', e => {
   const a = e.target.closest('[data-send]'); if (!a) return;
   if (a.hasAttribute('disabled') || $('#review').classList.contains('stale')) { e.preventDefault(); return }
@@ -2211,6 +2286,7 @@ function applyLang() {
   if (!S.qtyOk) $('#qtyErr').textContent = t('qty_err', { m: C.prices.qtyMax });
   setMethod(S.method); renderLibrary(); renderStudio(); renderCollection(); renderFonts(); renderGallery(); renderPrices(); renderFaq(); renderHow(); renderLegal();
   if (!$('#review').hidden) $('#review').hidden = true; S.quoteSig = null;
+  nfSync();
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { L = +b.dataset.lang; try { localStorage.setItem('ss_lang', L) } catch (e) {} applyLang() }));
 
