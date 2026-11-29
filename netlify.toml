@@ -1,4 +1,5 @@
 # YC-007 (giao diện): chỉ publish thư mục dist (sửa B14 — không lộ docs/ hay bản cũ).
-# Phần headers/bảo mật do dự án BẢO MẬT WEB phụ trách; thêm vào tệp này khi gộp nhánh.
+# Header bảo mật (YC-007 BẢO MẬT WEB) nằm ở dist/_headers, không đặt ở đây: deploy kéo-thả thư mục dist
+# không mang theo netlify.toml, còn _headers trong dist thì có. Đừng khai báo trùng header ở tệp này.
 [build]
   publish = "dist"

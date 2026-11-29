@@ -1882,7 +1882,7 @@ async function sanitize(obj) {
     if (C.products[pid].supply !== 'own') p.bring = !!s.bring;
     if (U.HEX.test(s.fab)) p.fab = s.fab;
     for (const v of C.products[pid].views) {
-      if (s.bg && assets[s.bg[v]]) p.bg[v] = s.bg[v];
+      if (s.bg && typeof s.bg[v] === 'string' && Object.hasOwn(assets, s.bg[v])) p.bg[v] = s.bg[v];
       const arr = (s.layers && Array.isArray(s.layers[v])) ? s.layers[v].slice(0, 40) : [];
       for (const x of arr) {
         if (!x || !LTYPES.includes(x.type)) continue;
@@ -1890,8 +1890,8 @@ async function sanitize(obj) {
         const l = { id: uid(), type: x.type, name: String(x.name || '').slice(0, 40), x: cl(fin(x.x, 300), 0, 600), y: cl(fin(x.y, 300), 0, 600), rot: cl(Math.round(fin(x.rot, 0)), -180, 180), wMm: cl(fin(x.wMm, 40), 3, 600), hMm: cl(fin(x.hMm, 40), 3, 600), ratio: x.ratio !== false, locked: !!x.locked, visible: x.visible !== false, fit: !!x.fit };
         if (l.type === 'text' || l.type === 'motif') { const st0 = x.stitch || {}; l.stitch = { type: STYPES.includes(st0.type) ? st0.type : 'satin', angle: cl(fin(st0.angle, l.type === 'motif' ? 58 : 35), 0, 180), density: cl(fin(st0.density, 1), .6, 1.6), sheen: cl(fin(st0.sheen, .6), 0, 1), depth: cl(fin(st0.depth, .5), 0, 1) } }
         if (l.type === 'text') { l.text = String(x.text || '').split('\n').slice(0, C.text.maxLines).map(s2 => graphemes(s2).slice(0, C.text.maxGraphemes).join('')).join('\n') || 'Name'; l.font = C.fonts.some(f => f.name === x.font) ? x.font : 'Dancing Script'; l.color = U.HEX.test(x.color) ? x.color : '#FFFFFF'; l.vert = !!x.vert; l.align = ['left', 'center', 'right'].includes(x.align) ? x.align : 'center'; l.ls = cl(fin(x.ls, 0), -10, 40); l.lh = cl(fin(x.lh, 1.15), .8, 2); l.bold = !!x.bold; l.italic = !!x.italic; l.shape = ['straight', 'arch', 'circle'].includes(x.shape) ? x.shape : 'straight'; l.curve = cl(fin(x.curve, 40), -100, 100) }
-        else if (l.type === 'motif') { if (!C.motifs[x.motif]) continue; l.motif = x.motif; l.color = U.HEX.test(x.color) ? x.color : '#FFFFFF' }
-        else { if (!assets[x.asset]) continue; l.asset = x.asset; l.ar = cl(fin(x.ar, 1), .02, 50) }
+        else if (l.type === 'motif') { if (typeof x.motif !== 'string' || !Object.hasOwn(C.motifs, x.motif)) continue; l.motif = x.motif; l.color = U.HEX.test(x.color) ? x.color : '#FFFFFF' }
+        else { if (typeof x.asset !== 'string' || !Object.hasOwn(assets, x.asset)) continue; l.asset = x.asset; l.ar = cl(fin(x.ar, 1), .02, 50) }
         p.layers[v].push(l);
       }
     }
@@ -1904,7 +1904,7 @@ async function applyLoaded(r) {
   const fonts = new Set(); for (const pid in D.prods) for (const v in D.prods[pid].layers) D.prods[pid].layers[v].forEach(l => l.type === 'text' && fonts.add(l.font));
   await Promise.all([...fonts].map(f => U.fontLoad(f)));
   for (const pid in D.prods) for (const v in D.prods[pid].layers) D.prods[pid].layers[v].forEach(l => measure(l));
-  if (r.cur && C.products[r.cur.product] && C.products[r.cur.product].views.includes(r.cur.view)) { S.prod = r.cur.product; S.view = r.cur.view }
+  if (r.cur && typeof r.cur.product === 'string' && Object.hasOwn(C.products, r.cur.product) && C.products[r.cur.product].views.includes(r.cur.view)) { S.prod = r.cur.product; S.view = r.cur.view }
   if (r.qty) { S.qty = r.qty; S.qtyOk = true; qtyIn.value = r.qty; qtyIn.removeAttribute('aria-invalid'); $('#qtyErr').hidden = true }
   S.sel = null; S.multi.clear(); commit(); renderStudio(); renderEst();
 }
