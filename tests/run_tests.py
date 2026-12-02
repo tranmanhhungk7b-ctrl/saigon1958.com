@@ -142,6 +142,15 @@ with sync_playwright() as p:
         rec('B01', 'Báo giá cũ bị vô hiệu khi đổi thiết kế/số lượng', fresh == [False, True, False] and stale == [False, True, True] and regen == [True, False] and '× 2' in txt and stale2,
             f'mới tạo={fresh}; sau đổi số lượng: cảnh báo hiện, nút sao chép bị khoá; tạo lại → hết cảnh báo, nội dung có "× 2"; thêm lớp → cảnh báo lại={stale2}')
 
+    @safe('B08', 'Đổi tên/liên hệ/size/khu vực → báo giá cũ bị khoá')
+    def _():
+        c2, p2 = new(b); p2.goto(URL); p2.wait_for_timeout(1500); p2.evaluate(ADD_TEXT, [50, 20, 'front', 'tee', None])
+        p2.evaluate("document.querySelector('#altSend').open = true"); p2.fill('#qName', 'Test'); p2.fill('#qContact', 'a@b.jp'); out = {}
+        for sel, val in (('#qName', 'Test 2'), ('#qContact', 'c@d.jp'), ('#qSizes', 'M×1'), ('#qPref', '兵庫県')):
+            p2.click('#qForm button[type=submit]'); p2.wait_for_timeout(150); p2.fill(sel, val); p2.wait_for_timeout(150)
+            out[sel] = p2.evaluate("[!document.querySelector('#qStale').hidden, document.querySelector('#qCopy').disabled]")
+        c2.close(); rec('B08', 'Đổi tên/liên hệ/size/khu vực → báo giá cũ bị khoá', all(v == [True, True] for v in out.values()), str(out))
+
     @safe('B07', 'Cách gửi dự phòng (LINE/email) trung thực')
     def _():
         mail = ev("document.querySelector('#qMail').href"); line = ev("document.querySelector('#qLine').href"); txt = ev("document.querySelector('#qText').value")

@@ -1,6 +1,6 @@
 # Kết quả kiểm thử tự động
 
-Trình duyệt: chromium 153.0.8010.12 (headless). Thời điểm: 2026-12-02 10:16
+Trình duyệt: chromium 153.0.8010.12 (headless). Thời điểm: 2026-12-02 10:20
 
 | ID | Kiểm thử | Kết quả | Bằng chứng |
 |---|---|---|---|
@@ -10,11 +10,12 @@ Trình duyệt: chromium 153.0.8010.12 (headless). Thời điểm: 2026-12-02 10
 | B01 | Báo giá cũ bị vô hiệu khi đổi thiết kế/số lượng | PASS | mới tạo=[False, True, False]; sau đổi số lượng: cảnh báo hiện, nút sao chép bị khoá; tạo lại → hết cảnh báo, nội dung có "× 2"; thêm lớp → cảnh báo lại=True |
 | B02 | Kiểm tra liên hệ theo kênh | PASS | [('email', 'abc@', True), ('email', 'a@b.jp', True), ('phone', '12345', True), ('phone', '090-1234-5678', True), ('line', 'ab', True), ('line', 'saigon.stitch', True), ('zalo', 'abc', True), ('zalo', '+84 90 123 4567', True)] |
 | B03 | Nhập JSON giữ toạ độ X/Y = 0 (và chuyển đổi từ V2) | PASS | x,y=[0, 0]; file V2 được bổ sung mặc định stitch=satin, shape=straight |
-| B04 | Kiểm thử chạy độc lập từ gói | PASS | fixture trong tests/fixtures, file lớn tạo tạm ở /tmp/ss-v3-s_x6o_jf, máy chủ HTTP nội bộ cổng 45533 |
+| B04 | Kiểm thử chạy độc lập từ gói | PASS | fixture trong tests/fixtures, file lớn tạo tạm ở /tmp/ss-v3-8h_db_vj, máy chủ HTTP nội bộ cổng 46379 |
 | B05 | Kích thước chưa hiệu chuẩn được ghi là tham khảo | PASS | badge="イラスト表示・サイズは目安（未校正）"; nội dung báo giá có ghi chú 目安. Chưa có số đo phôi thật để hiệu chuẩn (cần chủ tiệm). |
 | B06 | Giá chưa xác nhận không hiện như giá chính thức; thuế ghi đang xác nhận | PASS | bảng bậc: 5×要見積もり, có ¥=False; ghi chú thuế ở ước tính=True, ở bảng giá=True; FAQ không còn khẳng định 税込=True |
 | B07 | Cách gửi dự phòng (LINE/email) trung thực | PASS | nút mailto: và LINE (line.me/R/msg/text) chỉ mở ứng dụng; có ghi "まだ送信されていません"; không có thông báo đã gửi. Không có backend. |
-| F01 | Form báo giá: chỉ báo thành công khi máy chủ trả trang xác nhận | PASS | gửi 1 lần; mã=Q-261202-8NP8; trường có trong yêu cầu=['form-name', 'email', 'product', 'qty', 'content', 'position', 'size', 'note', 'request-id', 'design-preview', 'bot-field']; ảnh thiết kế đính kèm=True; nút sau gửi="送信済み" |
+| B08 | Đổi tên/liên hệ/size/khu vực → báo giá cũ bị khoá | PASS | {'#qName': [True, True], '#qContact': [True, True], '#qSizes': [True, True], '#qPref': [True, True]} |
+| F01 | Form báo giá: chỉ báo thành công khi máy chủ trả trang xác nhận | PASS | gửi 1 lần; mã=Q-261202-N2GV; trường có trong yêu cầu=['form-name', 'email', 'product', 'qty', 'content', 'position', 'size', 'note', 'request-id', 'design-preview', 'bot-field']; ảnh thiết kế đính kèm=True; nút sau gửi="送信済み" |
 | F02 | Form: bấm 2 lần nhanh chỉ gửi 1 lần | PASS | số lần máy chủ nhận=1 (máy chủ chậm 1,5 giây) |
 | F03 | Form: máy chủ lỗi 500 → báo lỗi, giữ dữ liệu, không báo thành công | PASS | [True, '送信できませんでした。通信状況を確認して、もう一度お試しください。入力内容は残っています。', 'test.customer@example.jp', 'ghi chú thử', False] |
 | F04 | Form: HTTP 200 nhưng không có dấu xác nhận → KHÔNG báo đã gửi | PASS | [True, '送信を確認できませんでした。お手数ですが、少し時間をおいて再度お試しいただくか、メール・LINEでご連絡ください。入力内容は残っています。'] |
@@ -53,11 +54,11 @@ Trình duyệt: chromium 153.0.8010.12 (headless). Thời điểm: 2026-12-02 10
 | S23 | Upload rồi đổi mặt ngay | PASS | {'front': 1, 'back': 0, 'sl': 0, 'sr': 0} |
 | S24 | Số lượng không hợp lệ | PASS | {'0': True, '-1': True, '1.5': True, 'abc': True, '99999': True, '': True, '3': False} |
 | S28 | Bàn phím: thêm chữ, mũi tên, Ctrl+D | PASS | dịch 15 đơn vị; Ctrl+D → 2 lớp |
-| S29 | 20 lớp, kéo liên tục, không dựng lại panel | PASS | 60 lần di chuyển 1220ms (headless, gồm độ trễ Playwright); panel giữ nguyên=True |
+| S29 | 20 lớp, kéo liên tục, không dựng lại panel | PASS | 60 lần di chuyển 1078ms (headless, gồm độ trễ Playwright); panel giữ nguyên=True |
 | S30 | Hộp thoại có màu cố định | PASS | ['rgb(255, 255, 255)', 'rgb(18, 18, 18)', 'rgb(180, 35, 24)'] |
 | S31 | Phong cách mẫu → studio | PASS | ['tee', 'back', 2, False] |
 | S32 | Không còn Before/After trang chủ, không có anchor chết | PASS | phần tử ba=0, anchor chết=[] |
 | S33 | Chống XSS ở nội dung chữ | PASS | thẻ img chèn vào trang=0; lệnh mạng khác=[]; fetch duy nhất là gửi form tới /quote-received=True |
 | X01 | Chrome/Edge/Firefox/Safari/iOS/Android thật | NOT TESTED | Chỉ chạy chromium 153.0.8010.12 (headless, Linux). Chế độ điện thoại là giả lập Chromium (is_mobile, touch qua CDP), không phải Safari iOS hay Android thật. |
-| X02 | Lighthouse / Core Web Vitals production | NOT TESTED | Không có Lighthouse trong môi trường. Đo cục bộ (máy chủ nội bộ, không giới hạn mạng): LCP≈136ms, CLS=0 — không đại diện cho production. |
+| X02 | Lighthouse / Core Web Vitals production | NOT TESTED | Không có Lighthouse trong môi trường. Đo cục bộ (máy chủ nội bộ, không giới hạn mạng): LCP≈168ms, CLS=0 — không đại diện cho production. |
 | X03 | Gõ IME tiếng Nhật thật | NOT TESTED | Headless không mô phỏng được composition IME; mã đã xử lý compositionstart/compositionend. |

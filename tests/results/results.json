@@ -1,6 +1,6 @@
 {
  "browser": "chromium 153.0.8010.12",
- "url": "http://127.0.0.1:45533/",
+ "url": "http://127.0.0.1:46379/",
  "results": {
   "R01": {
    "name": "Mở trang, JA mặc định, không có mẫu tự tính tiền",
@@ -27,6 +27,11 @@
    "status": "PASS",
    "note": "mới tạo=[False, True, False]; sau đổi số lượng: cảnh báo hiện, nút sao chép bị khoá; tạo lại → hết cảnh báo, nội dung có \"× 2\"; thêm lớp → cảnh báo lại=True"
   },
+  "B08": {
+   "name": "Đổi tên/liên hệ/size/khu vực → báo giá cũ bị khoá",
+   "status": "PASS",
+   "note": "{'#qName': [True, True], '#qContact': [True, True], '#qSizes': [True, True], '#qPref': [True, True]}"
+  },
   "B07": {
    "name": "Cách gửi dự phòng (LINE/email) trung thực",
    "status": "PASS",
@@ -45,7 +50,7 @@
   "B04": {
    "name": "Kiểm thử chạy độc lập từ gói",
    "status": "PASS",
-   "note": "fixture trong tests/fixtures, file lớn tạo tạm ở /tmp/ss-v3-s_x6o_jf, máy chủ HTTP nội bộ cổng 45533"
+   "note": "fixture trong tests/fixtures, file lớn tạo tạm ở /tmp/ss-v3-8h_db_vj, máy chủ HTTP nội bộ cổng 46379"
   },
   "S01": {
    "name": "Quần 4 mặt, lớp độc lập theo mặt",
@@ -160,7 +165,7 @@
   "S29": {
    "name": "20 lớp, kéo liên tục, không dựng lại panel",
    "status": "PASS",
-   "note": "60 lần di chuyển 1220ms (headless, gồm độ trễ Playwright); panel giữ nguyên=True"
+   "note": "60 lần di chuyển 1078ms (headless, gồm độ trễ Playwright); panel giữ nguyên=True"
   },
   "S31": {
    "name": "Phong cách mẫu → studio",
@@ -210,7 +215,7 @@
   "F01": {
    "name": "Form báo giá: chỉ báo thành công khi máy chủ trả trang xác nhận",
    "status": "PASS",
-   "note": "gửi 1 lần; mã=Q-261202-8NP8; trường có trong yêu cầu=['form-name', 'email', 'product', 'qty', 'content', 'position', 'size', 'note', 'request-id', 'design-preview', 'bot-field']; ảnh thiết kế đính kèm=True; nút sau gửi=\"送信済み\""
+   "note": "gửi 1 lần; mã=Q-261202-N2GV; trường có trong yêu cầu=['form-name', 'email', 'product', 'qty', 'content', 'position', 'size', 'note', 'request-id', 'design-preview', 'bot-field']; ảnh thiết kế đính kèm=True; nút sau gửi=\"送信済み\""
   },
   "F02": {
    "name": "Form: bấm 2 lần nhanh chỉ gửi 1 lần",
@@ -280,7 +285,7 @@
   "X02": {
    "name": "Lighthouse / Core Web Vitals production",
    "status": "NOT TESTED",
-   "note": "Không có Lighthouse trong môi trường. Đo cục bộ (máy chủ nội bộ, không giới hạn mạng): LCP≈136ms, CLS=0 — không đại diện cho production."
+   "note": "Không có Lighthouse trong môi trường. Đo cục bộ (máy chủ nội bộ, không giới hạn mạng): LCP≈168ms, CLS=0 — không đại diện cho production."
   },
   "X03": {
    "name": "Gõ IME tiếng Nhật thật",
