@@ -1,0 +1,17 @@
+# SAIGON STITCH – header bảo mật (YC-007). Nằm trong dist/ để Netlify đọc được cả khi deploy kéo-thả thư mục dist lẫn deploy bằng CLI.
+# Quay lại bản cũ: xoá tệp này rồi deploy lại, hoặc bấm "Publish deploy" một deploy cũ trên Netlify.
+# HSTS: Netlify đã tự gửi "Strict-Transport-Security: max-age=31536000" cho tên miền này,
+#       nên KHÔNG khai báo lại ở đây; chưa dùng includeSubDomains/preload khi chưa rà soát subdomain.
+# CSP (bắt buộc) chỉ gồm các chỉ thị không thể làm hỏng trang. CSP đầy đủ chạy ở chế độ Report-Only:
+#   - script-src dùng hash các khối <script> trong dist/*.html (không có 'unsafe-inline').
+#     Sau khi sửa script: chạy  python3 tools/csp-hashes.py  để tính lại hash.
+#     Khi index.html đổi script, hash cũ sẽ báo vi phạm trong Console (chỉ báo, KHÔNG chặn).
+#   - style-src cần 'unsafe-inline' vì V3 dùng nhiều style="" và <style>.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-BOb3a8oYd13JnS7TATB/xIKkIhpGmvJl1GL+v+CE8tY=' 'sha256-qaK2c4k8zErX3+AsX76SNFwyUO2LtNi9myYIJhNc7+o=' 'sha256-Qn36l/kr3gC+AxPszTzZejXxPgNSZa3PJn6uBKefupU=' 'sha256-k2F+ywAre9pGfNvTgLlX5Of61iAoOPCpsyKvpZLPnJQ=' 'sha256-f2TFo+R/poobrl1l8br4Fj34COeA6nEW62w4w1cIxbs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

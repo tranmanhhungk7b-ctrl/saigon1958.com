@@ -1,0 +1,3 @@
+# Ảnh chụp do tests/run_tests.py tạo ra: không đưa vào repo (nằm trong ZIP bàn giao)
+docs/screenshots/
+__pycache__/

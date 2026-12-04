@@ -6,13 +6,21 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#121212">
 <title>SAIGON STITCH｜伊丹のオーダー刺繍</title>
-<meta name="description" content="兵庫県伊丹市のオーダー刺繍工房。名入れ刺繍・デニム刺繍・オリジナルTシャツを1点から。画面上でデザインして刺繍イメージと概算を確認し、そのまま見積もり依頼できます。">
+<meta name="description" content="兵庫県伊丹市のオーダー刺繍工房。名入れ刺繍・デニム刺繍・オリジナルTシャツを1点から。画面上でデザインして刺繍イメージを確認し、見積もり依頼の内容をまとめられます。">
+<link rel="canonical" href="https://saigon1958.com/">
 <meta property="og:title" content="SAIGON STITCH｜世界にひとつ、あなただけの刺繍。">
 <meta property="og:description" content="名前もロゴも、刺繍で一点ものに。兵庫県伊丹市のオーダー刺繍工房。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://saigon1958.com/">
+<meta property="og:site_name" content="SAIGON STITCH">
+<meta property="og:image" content="https://saigon1958.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SAIGON STITCH 伊丹のオーダー刺繍">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%2216%22 fill=%22%23121212%22/%3E%3Cpath d=%22M8 20 Q17 6 26 20%22 fill=%22none%22 stroke=%22%23A66E38%22 stroke-width=%222%22 stroke-dasharray=%223 2.4%22/%3E%3Ccircle cx=%2217%22 cy=%2221%22 r=%222.4%22 fill=%22%23F7F6F2%22/%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Bebas+Neue&family=Dancing+Script:wght@600&family=Pacifico&family=Great+Vibes&family=Playfair+Display:wght@700&family=Lobster&family=Kaushan+Script&family=UnifrakturMaguntia&family=Yuji+Syuku&display=swap" rel="stylesheet">
@@ -278,26 +286,18 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .totline span{font-size:13.5px;font-weight:600}
 .totline strong{font-size:26px;font-variant-numeric:tabular-nums;transition:opacity var(--t-fast)}
 .totline strong.tick{opacity:.5}
+.totline strong.tba{font-size:20px;color:var(--bronze-ink)}
 .est .btn.full{margin-top:14px}
 /* toàn màn hình */
 .studio.fs{position:fixed;inset:0;z-index:70;background:var(--studio);padding:12px;grid-template-columns:300px minmax(0,1fr) 352px;overflow:auto}
 .studio.fs .col-c{position:static}
 .studio.fs #stage{max-height:calc(100vh - 170px);width:auto;margin:auto}
 
-/* ---------- Gallery / Before-After / Fonts ---------- */
+/* ---------- Gallery / Fonts ---------- */
 .sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .scard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow var(--t),transform var(--t) var(--ease)}
 .scard:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
 .scard .bd{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.ba-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:48px;align-items:center}
-.ba{position:relative;aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;background:#ECE8E1;box-shadow:var(--sh-3)}
-.ba-pane{position:absolute;inset:0}.ba-pane svg{width:100%;height:100%}
-.ba-handle{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:50%;transform:translateX(-1px);box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
-.ba-handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:18px;box-shadow:var(--sh-2)}
-.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba input[type=range]:focus-visible+.ba-handle,.ba:focus-within .ba-handle{box-shadow:0 0 0 3px var(--bronze)}
-.ba-lbl{position:absolute;top:12px;font-size:12px;font-weight:600;background:rgba(18,18,18,.75);color:#fff;padding:3px 10px;border-radius:999px;pointer-events:none}
-.ba-lbl.l{left:12px}.ba-lbl.r{right:12px}
 .fn-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:end;margin-bottom:20px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .fcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -337,6 +337,8 @@ details p{color:var(--muted);padding:0 0 18px}
 .about .eyebrow{color:var(--bronze)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,3vw,28px)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+#nfForm .field{margin-bottom:16px}#nfForm textarea,#nfForm input[type=file]{width:100%}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.notice.ok{background:#EEF7F1;border-color:#B9DCC7;color:var(--ok)}.alt-send{margin-top:20px}.alt-send>summary{cursor:pointer;font-weight:600}.alt-send>.card{border:0;padding:16px 0 0}
 .review{margin-top:16px;transition:opacity var(--t)}
 .review h3{margin-bottom:8px;font-size:17px}
 .review textarea{font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);margin-bottom:12px}
@@ -355,6 +357,7 @@ details p{color:var(--muted);padding:0 0 18px}
 .legal .pend{font-size:11px;border:1px dashed var(--line2);border-radius:4px;padding:1px 6px;margin-left:4px}
 
 /* ---------- Toast / dialog ---------- */
+.ckbar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:95;max-width:560px;margin:0 auto;background:#fff;color:#1B1B1B;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.18)}.ckbar p{margin:0 0 10px;font-size:14px}.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .toasts{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;display:grid;gap:8px;max-width:min(380px,calc(100vw - 32px))}
 .toast{display:flex;align-items:center;gap:12px;background:var(--obsidian);color:#fff;border-radius:var(--r-sm);padding:10px 10px 10px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:tin .18s var(--ease)}
 .toast.err{background:var(--error)}
@@ -399,7 +402,7 @@ dialog .btn{min-width:96px}
   .hero-in{grid-template-columns:1fr}
   .hero-art{max-width:560px}
   .how{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .prgrid,.ftr-in,.ba-wrap,.about-in{grid-template-columns:1fr}
+  .prgrid,.ftr-in,.about-in{grid-template-columns:1fr}
   .fn-ctl{grid-template-columns:1fr}
 }
 /* Điện thoại: canvas lớn, thanh công cụ dưới, bottom sheet */
@@ -458,11 +461,11 @@ dialog .btn{min-width:96px}
 }
 
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SAIGON STITCH","email":"mailto:tranmanhhungk7b@gmail.com","address":{"@type":"PostalAddress","addressLocality":"伊丹市","addressRegion":"兵庫県","addressCountry":"JP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SAIGON STITCH","email":"mailto:tranmanhhungk7b@gmail.com","address":{"@type":"PostalAddress","addressLocality":"伊丹市","addressRegion":"兵庫県","addressCountry":"JP"},"url":"https://saigon1958.com/"}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#main" data-t="skip"></a>
+<a class="skip" href="#main" data-t="skip">本文へ移動</a>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs id="pdefs">
   <filter id="sd0" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx=".3" dy=".4" stdDeviation=".4" flood-color="#000" flood-opacity=".25"/></filter>
   <filter id="sd1" x="-12%" y="-12%" width="124%" height="124%"><feDropShadow dx=".4" dy=".8" stdDeviation=".6" flood-color="#000" flood-opacity=".38"/></filter>
@@ -480,11 +483,11 @@ dialog .btn{min-width:96px}
       <span>SAIGON STITCH</span>
     </a>
     <nav class="nav" id="nav" aria-label="main">
-      <a href="#collection" data-t="nav_collection"></a><a href="#studio" data-t="nav_studio2"></a><a href="#gallery" data-t="nav_gallery"></a><a href="#how" data-t="nav_how"></a><a href="#price" data-t="nav_price"></a><a href="#faq" data-t="nav_faq"></a><a href="#about" data-t="nav_about"></a><a href="#contact" data-t="nav_contact"></a>
+      <a href="#collection" data-t="nav_collection">コレクション</a><a href="#studio" data-t="nav_studio2">デザインスタジオ</a><a href="#gallery" data-t="nav_gallery">ギャラリー</a><a href="#how" data-t="nav_how">ご利用の流れ</a><a href="#price" data-t="nav_price">料金</a><a href="#faq" data-t="nav_faq">よくある質問</a><a href="#about" data-t="nav_about">私たちについて</a><a href="#contact" data-t="nav_contact">お問い合わせ</a>
     </nav>
     <div class="hdr-r">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="0" lang="ja">日本語</button><button type="button" data-lang="1" lang="vi">VI</button><button type="button" data-lang="2" lang="en">EN</button></div>
-      <a class="btn pri sm hide-s" href="#studio" data-t="cta_design"></a>
+      <a class="btn pri sm hide-s" href="#studio" data-t="cta_design">デザインする</a>
       <button type="button" class="btn icon menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
     </div>
   </div>
@@ -494,20 +497,21 @@ dialog .btn{min-width:96px}
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="kicker reveal" data-t="hero_k"></p>
-      <h1 class="reveal" data-t="hero_h"></h1>
-      <p class="lead reveal" data-t="hero_p"></p>
-      <div class="row gap reveal"><a class="btn pri lg" href="#studio" data-t="hero_b1"></a><a class="btn lg ghostline" href="#collection" data-t="hero_b2"></a></div>
-      <ul class="bens reveal"><li data-t="ben1"></li><li data-t="ben2"></li><li data-t="ben3"></li></ul>
+      <p class="kicker reveal" data-t="hero_k">オーダー刺繍工房・兵庫県伊丹市</p>
+      <h1 class="reveal" data-t="hero_h">世界にひとつ、
+あなただけの刺繍。</h1>
+      <p class="lead reveal" data-t="hero_p">名前、数字、ロゴを一点から。画面上で位置とサイズを決めて、サテン刺繍のイメージをその場で確認できます。料金は内容を確認してお見積もりします。</p>
+      <div class="row gap reveal"><a class="btn pri lg" href="#studio" data-t="hero_b1">デザインを始める</a><a class="btn lg ghostline" href="#collection" data-t="hero_b2">アイテムを見る</a></div>
+      <ul class="bens reveal"><li data-t="ben1">文字・名前・数字のデザイン料 無料</li><li data-t="ben2">刺繍イメージをその場で確認</li><li data-t="ben3">お手持ちの品の郵送OK</li></ul>
     </div>
-    <figure class="hero-art reveal"><div id="heroArt" class="hero-media"></div><figcaption id="heroCap" data-t="hero_cap"></figcaption></figure>
+    <figure class="hero-art reveal"><div id="heroArt" class="hero-media"></div><figcaption id="heroCap" data-t="hero_cap">デニムに刺繍が縫い上がるイメージ（CG・イラスト）</figcaption></figure>
   </div>
 </section>
 
 <span id="products" class="anchor"></span>
 <section class="band" id="collection">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="eyebrow">01</p><h2 data-t="coll_h"></h2><p data-t="coll_p"></p></div>
+    <div class="sec-head reveal"><p class="eyebrow">01</p><h2 data-t="coll_h">コレクション</h2><p data-t="coll_p">刺繍するベースを選んでください。カーソルを合わせると背面を表示します。</p></div>
     <div class="cgrid" id="collCards"></div>
   </div>
 </section>
@@ -515,10 +519,10 @@ dialog .btn{min-width:96px}
 <span id="design" class="anchor"></span>
 <section class="band studio-band" id="studio" aria-labelledby="stH">
   <div class="wrap wide">
-    <div class="sec-head"><p class="eyebrow">02</p><h2 id="stH" data-t="nav_studio2"></h2><p data-t="st_p"></p></div>
+    <div class="sec-head"><p class="eyebrow">02</p><h2 id="stH" data-t="nav_studio2">デザインスタジオ</h2><p data-t="st_p">表示は配置確認用のイメージです。実際の糸の太さや素材によって、細部は調整してご提案します。</p></div>
     <div class="studio" id="studioEl" data-pane="add">
       <div class="tabs" role="tablist" id="stTabs">
-        <button type="button" role="tab" data-pane="add" data-t="tab_add"></button><button type="button" role="tab" data-pane="layers" data-t="tab_layers"></button><button type="button" role="tab" data-pane="props" data-t="tab_props"></button><button type="button" role="tab" data-pane="price" data-t="tab_price"></button>
+        <button type="button" role="tab" data-pane="add" data-t="tab_add">追加</button><button type="button" role="tab" data-pane="layers" data-t="tab_layers">レイヤー</button><button type="button" role="tab" data-pane="props" data-t="tab_props">編集</button><button type="button" role="tab" data-pane="price" data-t="tab_price">概算</button>
       </div>
 
       <div class="col-c">
@@ -526,7 +530,7 @@ dialog .btn{min-width:96px}
           <div class="tgrp"><button type="button" class="btn icon" data-act="undo" data-tt="tb_undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn icon" data-act="redo" data-tt="tb_redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l5 5-5 5M20 10H10a6 6 0 000 12h3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="tgrp"><button type="button" class="btn icon" id="zoomOut" data-tt="tb_zoomout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><span class="zoomv" id="zoomV" aria-live="polite">100%</span><button type="button" class="btn icon" id="zoomIn" data-tt="tb_zoomin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button type="button" class="btn icon" id="fit" data-tt="tb_fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></button><button type="button" class="btn icon" id="fitArea" data-tt="tb_fitarea"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="3 2"/><path d="M3 3l3 3M21 3l-3 3M3 21l3-3M21 21l-3-3" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="btn icon" id="pan" aria-pressed="false" data-tt="tb_pan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V5.5a1.5 1.5 0 013 0V11M11 10V4.5a1.5 1.5 0 013 0V11M14 10.5V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7-2.6 0-4-1.2-5.6-3.6L4 13.6a1.4 1.4 0 012.3-1.6L8 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="tgrp"><button type="button" class="btn icon" id="gridBtn" aria-pressed="false" data-tt="tb_grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></button><button type="button" class="btn icon" id="snapBtn" aria-pressed="true" data-tt="tb_snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v8a6 6 0 0012 0V4h-4v8a2 2 0 01-4 0V4z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button><button type="button" class="btn icon" id="lensBtn" aria-pressed="false" data-tt="tb_lens"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="btn sm lvl" id="lensLvl" hidden data-tt="lens_lvl">3×</button></div>
-          <div class="tgrp"><div class="seg mini" role="group" aria-label="mode"><button type="button" id="mFlat" aria-pressed="false" data-t="mode_flat"></button><button type="button" id="mEmb" aria-pressed="true" data-t="mode_emb"></button></div><button type="button" class="btn icon" id="playBtn" aria-pressed="false" data-tt="tb_play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button><button type="button" class="btn sm" id="preview" aria-pressed="false" data-t="tb_preview"></button></div>
+          <div class="tgrp"><div class="seg mini" role="group" aria-label="mode"><button type="button" id="mFlat" aria-pressed="false" data-t="mode_flat">フラット</button><button type="button" id="mEmb" aria-pressed="true" data-t="mode_emb">刺繍</button></div><button type="button" class="btn icon" id="playBtn" aria-pressed="false" data-tt="tb_play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button><button type="button" class="btn sm" id="preview" aria-pressed="false" data-t="tb_preview">プレビュー</button></div>
           <div class="tgrp end"><button type="button" class="btn icon" id="bgBtn" aria-pressed="false" data-tt="tb_bg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button><button type="button" class="btn icon hide-m" id="panelsBtn" aria-pressed="false" data-tt="tb_panels"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4v16M16 4v16" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="btn icon" id="fullBtn" aria-pressed="false" data-tt="tb_full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M9 9l-5-5M15 9l5-5M9 15l-5 5M15 15l5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button><button type="button" class="btn icon hide-m" id="helpBtn" data-tt="tb_help"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M6 11h2M10 11h2M14 11h2M7 14h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
         </div>
         <div class="canvas-wrap" id="cwrap">
@@ -541,74 +545,74 @@ dialog .btn{min-width:96px}
         <div class="sheet-head"><span class="grab" aria-hidden="true"></span><strong id="sheetTitle"></strong><button type="button" class="btn icon" id="sheetClose" data-tt="sheet_close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
         <aside class="col-l" aria-label="tools">
           <section class="pane" data-for="add">
-            <h3 data-t="sec_product"></h3>
+            <h3 data-t="sec_product">アイテム</h3>
             <div class="pminis" id="prodSeg"></div>
-            <label class="chk"><input type="checkbox" id="bring"><span data-t="bring"></span></label>
+            <label class="chk"><input type="checkbox" id="bring"><span data-t="bring">持ち込み・郵送の品に刺繍</span></label>
             <p class="tagline" id="onlyNote"></p>
             <div id="fabBox">
-              <p class="lbl" data-t="fabric_color"></p><div class="swatches" id="fabric"></div>
-              <p class="lbl" data-t="own_photo"></p>
-              <div class="row gap-s wrapr"><label class="btn sm file"><span data-t="own_photo_up"></span><input type="file" id="upBg" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="btn sm" id="rmBg" data-t="own_photo_rm"></button></div>
+              <p class="lbl" data-t="fabric_color">お持ちの品の色</p><div class="swatches" id="fabric"></div>
+              <p class="lbl" data-t="own_photo">この面にお持ちの品の写真を使う</p>
+              <div class="row gap-s wrapr"><label class="btn sm file"><span data-t="own_photo_up">写真を選ぶ</span><input type="file" id="upBg" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="btn sm" id="rmBg" data-t="own_photo_rm">写真を外す</button></div>
             </div>
           </section>
           <section class="pane" data-for="add">
-            <h3 data-t="sec_add"></h3>
+            <h3 data-t="sec_add">刺繍を追加</h3>
             <div class="addgrid">
-              <button type="button" class="btn add" id="addText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span data-t="add_text"></span></button>
-              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7 16l4-4 3 3 2-2 2 3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-t="add_logo"></span><input type="file" id="upLogo" accept="image/png,image/jpeg,image/webp"></label>
-              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg><span data-t="add_photo"></span><input type="file" id="upPhoto" accept="image/png,image/jpeg,image/webp"></label>
+              <button type="button" class="btn add" id="addText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span data-t="add_text">文字・名前・数字</span></button>
+              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7 16l4-4 3 3 2-2 2 3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-t="add_logo">ロゴ画像</span><input type="file" id="upLogo" accept="image/png,image/jpeg,image/webp"></label>
+              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg><span data-t="add_photo">写真刺繍（要相談）</span><input type="file" id="upPhoto" accept="image/png,image/jpeg,image/webp"></label>
             </div>
-            <p class="hint" data-t="up_hint"></p>
+            <p class="hint" data-t="up_hint">PNG・JPEG・WebP、10MB・2000万画素まで</p>
           </section>
           <section class="pane" data-for="add">
-            <h3 data-t="lib_h"></h3>
+            <h3 data-t="lib_h">デザインライブラリ</h3>
             <div class="libtop"><input id="libSearch" type="search" data-tp="lib_search" aria-label="search"><select id="libCx" aria-label="detail"></select></div>
             <div class="chips" id="libCats" role="group"></div>
             <div class="motifs" id="motifs"></div>
-            <p class="lbl" data-t="lib_text"></p>
+            <p class="lbl" data-t="lib_text">テキストスタイル</p>
             <div class="tstyles" id="textStyles"></div>
           </section>
           <section class="pane" data-for="add">
-            <h3 data-t="start_h"></h3>
-            <div class="row gap-s wrapr"><button type="button" class="btn sm" id="useSample" data-t="sample_use"></button><button type="button" class="btn sm ghost" id="clearAll" data-t="new_design"></button></div>
+            <h3 data-t="start_h">はじめ方</h3>
+            <div class="row gap-s wrapr"><button type="button" class="btn sm" id="useSample" data-t="sample_use">サンプルを使う</button><button type="button" class="btn sm ghost" id="clearAll" data-t="new_design">すべてクリア</button></div>
           </section>
         </aside>
         <aside class="col-r" aria-label="properties">
           <section class="pane" data-for="layers">
-            <h3><span data-t="layers_h"></span> <small id="msInfo" class="msinfo" aria-live="polite"></small></h3>
+            <h3><span data-t="layers_h">レイヤー</span> <small id="msInfo" class="msinfo" aria-live="polite"></small></h3>
             <div class="alignbar" id="alignBar" role="group" hidden>
               <button type="button" class="btn icon" data-al="l" data-tt="alg_l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 4v16M9 8h10M9 16h6"/></svg></button><button type="button" class="btn icon" data-al="c" data-tt="alg_c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v16M6 8h12M8 16h8"/></svg></button><button type="button" class="btn icon" data-al="r" data-tt="alg_r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 4v16M5 8h10M9 16h6"/></svg></button><button type="button" class="btn icon" data-al="t" data-tt="alg_t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 5h16M8 9v10M16 9v6"/></svg></button><button type="button" class="btn icon" data-al="m" data-tt="alg_m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12h16M8 6v12M16 8v8"/></svg></button><button type="button" class="btn icon" data-al="b" data-tt="alg_b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 19h16M8 5v10M16 9v6"/></svg></button>
             </div>
             <ol class="layers" id="layers" role="listbox" aria-multiselectable="true"></ol>
-            <p class="hint" data-t="ly_hidden_note"></p>
+            <p class="hint" data-t="ly_hidden_note">非表示のレイヤーは料金・見積もり・書き出しに含まれません。</p>
           </section>
-          <section class="pane" data-for="props"><h3 data-t="props_h"></h3><div id="props"></div></section>
-          <section class="pane" data-for="price"><label class="lbl strong" for="note" data-t="note_h"></label><textarea id="note" rows="3" data-tp="note_ph"></textarea></section>
+          <section class="pane" data-for="props"><h3 data-t="props_h">選択中のレイヤー</h3><div id="props"></div></section>
+          <section class="pane" data-for="price"><label class="lbl strong" for="note" data-t="note_h">ご要望・メモ</label><textarea id="note" rows="3" data-tp="note_ph"></textarea></section>
           <section class="pane est" data-for="price" aria-live="polite">
-            <h3 data-t="est_h"></h3>
-            <div class="qty-row"><label for="qty" data-t="qty"></label><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+            <h3 data-t="est_h">概算（目安）</h3>
+            <div class="qty-row"><label for="qty" data-t="qty">枚数</label><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
             <p class="err" id="qtyErr" hidden></p>
             <table class="lines" id="estLines"></table>
             <div id="estPending"></div>
             <div class="totline"><span id="totLbl"></span><strong id="totV"></strong></div>
             <p class="hint" id="estSample"></p>
-            <p class="hint" data-t="est_note"></p>
-            <a class="btn pri full" href="#contact" data-t="btn_quote"></a>
+            <p class="hint" data-t="est_note">概算です。サイズ・針数・素材を確認し、正式なお見積もりと先払い（銀行振込）のご案内をお送りします。</p>
+            <a class="btn pri full" href="#contact" data-t="btn_quote">見積もり依頼へ進む</a>
           </section>
           <section class="pane" data-for="price">
-            <h3 data-t="export_h"></h3>
-            <div class="row gap-s wrapr"><label class="lbl inl" for="exSize" data-t="ex_size"></label><select id="exSize" class="sm"><option value="2048">2K · 2048px</option><option value="4096">4K · 4096px</option></select></div>
-            <div class="row gap-s wrapr" style="margin-top:8px"><button type="button" class="btn sm" id="exPng" data-t="ex_png"></button><button type="button" class="btn sm" id="exJpg" data-t="ex_jpg"></button><button type="button" class="btn sm" id="exAll" data-t="ex_all"></button><button type="button" class="btn sm" id="exJson" data-t="ex_json"></button><label class="btn sm file"><span data-t="imp_json"></span><input type="file" id="impJson" accept="application/json,.json"></label></div>
-            <div class="row gap-s wrapr" style="margin-top:8px"><button type="button" class="btn sm" id="dSave" data-t="draft_save"></button><button type="button" class="btn sm" id="dOpen" data-t="draft_restore"></button><button type="button" class="btn sm ghost" id="dClear" data-t="draft_clear"></button></div>
-            <p class="hint" data-t="draft_info"></p>
+            <h3 data-t="export_h">書き出し・保存</h3>
+            <div class="row gap-s wrapr"><label class="lbl inl" for="exSize" data-t="ex_size">書き出しサイズ</label><select id="exSize" class="sm"><option value="2048">2K · 2048px</option><option value="4096">4K · 4096px</option></select></div>
+            <div class="row gap-s wrapr" style="margin-top:8px"><button type="button" class="btn sm" id="exPng" data-t="ex_png">この面をPNG</button><button type="button" class="btn sm" id="exJpg" data-t="ex_jpg">この面をJPEG</button><button type="button" class="btn sm" id="exAll" data-t="ex_all">全面まとめ（PNG）</button><button type="button" class="btn sm" id="exJson" data-t="ex_json">デザインファイル（JSON）</button><label class="btn sm file"><span data-t="imp_json">JSONを読み込む</span><input type="file" id="impJson" accept="application/json,.json"></label></div>
+            <div class="row gap-s wrapr" style="margin-top:8px"><button type="button" class="btn sm" id="dSave" data-t="draft_save">下書きを保存</button><button type="button" class="btn sm" id="dOpen" data-t="draft_restore">下書きを開く</button><button type="button" class="btn sm ghost" id="dClear" data-t="draft_clear">下書きを削除</button></div>
+            <p class="hint" data-t="draft_info">下書きはこの端末のブラウザにだけ保存され、お名前や連絡先は保存しません。</p>
           </section>
         </aside>
       </div>
 
       <nav class="mtb" id="mtb" aria-label="studio tools">
-        <button type="button" data-pane="add" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="tab_add"></span></button>
-        <button type="button" data-pane="layers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg><span data-t="tab_layers"></span></button>
-        <button type="button" data-pane="props" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="10" cy="17" r="2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-t="tab_props"></span></button>
+        <button type="button" data-pane="add" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="tab_add">追加</span></button>
+        <button type="button" data-pane="layers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg><span data-t="tab_layers">レイヤー</span></button>
+        <button type="button" data-pane="props" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="7" r="2" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="10" cy="17" r="2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-t="tab_props">編集</span></button>
         <button type="button" data-act="undo" data-tt="tb_undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" data-act="redo" data-tt="tb_redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l5 5-5 5M20 10H10a6 6 0 000 12h3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" data-pane="price" aria-pressed="false" class="mprice"><small data-price-lbl></small><strong data-price-now></strong></button>
@@ -620,31 +624,19 @@ dialog .btn{min-width:96px}
 <span id="works" class="anchor"></span><span id="ideas" class="anchor"></span>
 <section class="band" id="gallery">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="eyebrow">03</p><h2 data-t="show_h"></h2><p data-t="show_p"></p></div>
+    <div class="sec-head reveal"><p class="eyebrow">03</p><h2 data-t="show_h">刺繍スタイル</h2><p data-t="show_p">12のスタイル例。すべて当店のイラストで、まだ制作した商品ではありません。選ぶとスタジオに読み込まれます。</p></div>
     <div class="sgrid" id="styleGrid"></div>
-  </div>
-</section>
-
-<section class="band dark" id="beforeafter">
-  <div class="wrap ba-wrap">
-    <div class="sec-head reveal"><h2 data-t="ba_h"></h2><p data-t="ba_p"></p></div>
-    <div class="ba reveal">
-      <div class="ba-pane" id="baBefore"></div><div class="ba-pane after" id="baAfter"></div>
-      <span class="ba-lbl l" data-t="ba_before"></span><span class="ba-lbl r" data-t="ba_after"></span>
-      <span class="ba-handle" id="baHandle" aria-hidden="true"></span>
-      <input type="range" id="baRange" min="0" max="100" value="50" data-tt="ba_lbl">
-    </div>
   </div>
 </section>
 
 <span id="name" class="anchor"></span>
 <section class="band alt" id="fonts">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 data-t="fn_h"></h2><p data-t="fn_p"></p></div>
+    <div class="sec-head reveal"><h2 data-t="fn_h">書体を試す</h2><p data-t="fn_p">入力した文字で各書体のサテン刺繍イメージを表示します。「使う」でスタジオの文字に適用します。</p></div>
     <div class="fn-ctl">
-      <div class="field"><label for="fnText" data-t="fn_lbl"></label><input id="fnText" maxlength="30" value="Sakura"></div>
-      <div class="seg" role="group" id="fnFilter"><button type="button" data-f="all" aria-pressed="true" data-t="fn_all"></button><button type="button" data-f="latin" aria-pressed="false" data-t="fn_latin"></button><button type="button" data-f="ja" aria-pressed="false" data-t="fn_ja"></button></div>
-      <div><p class="lbl" data-t="f_thread"></p><div class="swatches" id="fnColors"></div></div>
+      <div class="field"><label for="fnText" data-t="fn_lbl">文字を入力</label><input id="fnText" maxlength="30" value="Sakura"></div>
+      <div class="seg" role="group" id="fnFilter"><button type="button" data-f="all" aria-pressed="true" data-t="fn_all">すべて</button><button type="button" data-f="latin" aria-pressed="false" data-t="fn_latin">欧文</button><button type="button" data-f="ja" aria-pressed="false" data-t="fn_ja">和文</button></div>
+      <div><p class="lbl" data-t="f_thread">糸の色</p><div class="swatches" id="fnColors"></div></div>
     </div>
     <div class="fgrid" id="fnGrid"></div>
   </div>
@@ -653,77 +645,107 @@ dialog .btn{min-width:96px}
 <span id="flow" class="anchor"></span>
 <section class="band" id="how">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="eyebrow">04</p><h2 data-t="hw_h"></h2></div>
+    <div class="sec-head reveal"><p class="eyebrow">04</p><h2 data-t="hw_h">ご利用の流れ</h2></div>
     <ol class="how" id="howList"></ol>
   </div>
 </section>
 
 <section class="band alt" id="price">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="eyebrow">05</p><h2 data-t="pr_h"></h2><p data-t="pr_p"></p></div>
+    <div class="sec-head reveal"><p class="eyebrow">05</p><h2 data-t="pr_h">料金</h2><p data-t="pr_p">刺繍代は1か所ごとに、長い方の辺の長さで決まります。文字・名前・数字・当店モチーフのデザイン料は無料です。</p></div>
     <div class="prgrid">
-      <table class="ptab reveal"><caption data-t="pr_tier_h"></caption><thead><tr><th scope="col" data-t="pr_tier_h"></th><th scope="col" class="n" data-t="price"></th></tr></thead><tbody id="tierT"></tbody></table>
+      <table class="ptab reveal"><caption data-t="pr_tier_h">刺繍代（1か所・長辺）</caption><thead><tr><th scope="col" data-t="pr_tier_h">刺繍代（1か所・長辺）</th><th scope="col" class="n" data-t="price">料金</th></tr></thead><tbody id="tierT"></tbody></table>
       <div class="stack">
-        <table class="ptab reveal"><caption data-t="pr_design_h"></caption><thead><tr><th scope="col" data-t="pr_design_h"></th><th scope="col" class="n" data-t="price"></th></tr></thead><tbody id="desT"></tbody></table>
-        <table class="ptab reveal"><caption data-t="pr_body_h"></caption><thead><tr><th scope="col" data-t="pr_body_h"></th><th scope="col" class="n" data-t="price"></th></tr></thead><tbody id="bodyT"></tbody></table>
-        <table class="ptab reveal"><caption data-t="pr_ship_h"></caption><thead><tr><th scope="col" data-t="pr_ship_h"></th><th scope="col" class="n" data-t="price"></th></tr></thead><tbody id="shipT"></tbody></table>
+        <table class="ptab reveal"><caption data-t="pr_design_h">デザイン料</caption><thead><tr><th scope="col" data-t="pr_design_h">デザイン料</th><th scope="col" class="n" data-t="price">料金</th></tr></thead><tbody id="desT"></tbody></table>
+        <table class="ptab reveal"><caption data-t="pr_body_h">ボディ代</caption><thead><tr><th scope="col" data-t="pr_body_h">ボディ代</th><th scope="col" class="n" data-t="price">料金</th></tr></thead><tbody id="bodyT"></tbody></table>
+        <table class="ptab reveal"><caption data-t="pr_ship_h">送料（全国一律）</caption><thead><tr><th scope="col" data-t="pr_ship_h">送料（全国一律）</th><th scope="col" class="n" data-t="price">料金</th></tr></thead><tbody id="shipT"></tbody></table>
       </div>
     </div>
-    <div class="example reveal"><strong data-t="pr_example_h"></strong><p id="example"></p><p class="hint" id="prSample"></p><p class="hint" data-t="cal_note"></p></div>
+    <div class="example reveal"><strong data-t="pr_example_h">計算例</strong><p id="example"></p><p class="hint" id="prSample"></p><p class="hint" data-t="cal_note">※画面のサイズは目安です。実物で採寸のうえ確定します。</p></div>
   </div>
 </section>
 
-<section class="band" id="faq"><div class="wrap narrow"><div class="sec-head"><h2 data-t="nav_faq"></h2></div><div id="faqs"></div></div></section>
+<section class="band" id="faq"><div class="wrap narrow"><div class="sec-head"><h2 data-t="nav_faq">よくある質問</h2></div><div id="faqs"></div></div></section>
 
 <section class="band about" id="about">
   <div class="wrap about-in">
-    <div class="reveal"><p class="eyebrow">SAIGON STITCH</p><h2 data-t="about_h"></h2></div>
-    <div class="reveal"><p data-t="about_p1"></p><p data-t="about_p2"></p></div>
+    <div class="reveal"><p class="eyebrow">SAIGON STITCH</p><h2 data-t="about_h">SAIGON STITCHについて</h2></div>
+    <div class="reveal"><p data-t="about_p1">兵庫県伊丹市の小さな刺繍工房です。名前ひとつ、モチーフひとつから、手元の一着を「自分だけのもの」に仕上げます。</p><p data-t="about_p2">日本語・ベトナム語・英語でご相談いただけます。データ作成から刺繍まで、仕上がりを確認しながら一点ずつ制作します。</p></div>
   </div>
 </section>
 
 <span id="quote" class="anchor"></span>
 <section class="band alt" id="contact">
   <div class="wrap narrow">
-    <div class="sec-head"><h2 data-t="q_h"></h2><p data-t="q_p"></p></div>
+    <div class="sec-head"><h2 data-t="q_h">見積もり依頼</h2><p data-t="q_p">フォームで見積もりを依頼できます。LINE・メールで送りたい場合は、下の「文章を作成」から送信用の文章を作れます。</p></div>
+    <form class="card" name="quote" id="nfForm" method="POST" action="/quote-received" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <p class="notice" data-t="nf_notorder">これはお見積もりのご依頼です。ご注文・お支払いはまだ確定しません。</p>
+      <input type="hidden" name="form-name" value="quote">
+      <p class="hp" aria-hidden="true"><label>bot <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="subject" value="[SAIGON STITCH] 見積もり依頼 %{submissionId}">
+      <input type="hidden" name="request-id" id="nfReq">
+      <input type="hidden" name="lang" id="nfLang" value="ja">
+      <div class="field"><label for="nfEmail" data-t="nf_email">メールアドレス（必須）</label><input id="nfEmail" name="email" type="email" autocomplete="email" required aria-describedby="nfEmailErr"><p class="err" id="nfEmailErr" hidden></p></div>
+      <p class="hint" data-t="nf_auto">スタジオのデザインから自動入力しています。必要に応じて修正できます。</p>
+      <div class="grid2">
+        <div class="field"><label for="nfProduct" data-t="nf_product">アイテム・ボディ</label><input id="nfProduct" name="product" data-nf></div>
+        <div class="field"><label for="nfQty" data-t="nf_qty">数量</label><input id="nfQty" name="qty" type="number" inputmode="numeric" min="1" step="1" data-nf></div>
+      </div>
+      <div class="field"><label for="nfContent" data-t="nf_content">刺繍の内容（文字・ロゴなど）</label><textarea id="nfContent" name="content" rows="3" data-nf></textarea></div>
+      <div class="grid2">
+        <div class="field"><label for="nfPos" data-t="nf_pos">位置</label><input id="nfPos" name="position" data-nf></div>
+        <div class="field"><label for="nfSize" data-t="nf_size">サイズ（幅×高さ mm）</label><input id="nfSize" name="size" data-nf></div>
+      </div>
+      <div class="field"><label for="nfRef" data-t="nf_ref">参考画像（任意・JPEG/PNG/WebP・4MBまで）</label><input id="nfRef" name="reference" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="nfRefErr"><p class="err" id="nfRefErr" hidden></p></div>
+      <div class="field"><label for="nfNote" data-t="nf_note">ご要望（糸色・書体・希望日など）</label><textarea id="nfNote" name="note" rows="3"></textarea></div>
+      <input type="file" name="design-preview" id="nfPrev" hidden tabindex="-1" aria-hidden="true">
+      <p class="hint" data-t="nf_prev">送信時、スタジオのデザイン画像（全面）を自動で添付します。</p>
+      <p class="hint" data-t="nf_privacy">ご入力内容は、お見積もりとご連絡のためにのみ使用します。この段階でご住所は不要です。</p>
+      <p class="err" id="nfErr" hidden role="alert"></p>
+      <button type="submit" class="btn pri" id="nfSend" data-t="nf_send">見積もりを依頼する</button>
+      <div class="notice ok" id="nfOk" hidden role="status" tabindex="-1"></div>
+    </form>
+    <details class="card alt-send" id="altSend"><summary data-t="nf_alt">LINE・メールで送る場合（文章を作成）</summary>
     <form class="card" id="qForm" novalidate>
       <div class="grid2">
-        <div class="field"><label for="qName" data-t="q_name"></label><input id="qName" autocomplete="name" aria-describedby="qNameErr"><p class="err" id="qNameErr" hidden></p></div>
-        <div class="field"><span class="flabel" data-t="q_method"></span><div class="seg wide" id="qMethod" role="group"><button type="button" data-m="email" aria-pressed="true" data-t="m_email"></button><button type="button" data-m="phone" aria-pressed="false" data-t="m_phone"></button><button type="button" data-m="line" aria-pressed="false" data-t="m_line"></button><button type="button" data-m="zalo" aria-pressed="false" data-t="m_zalo"></button></div></div>
-        <div class="field"><label for="qContact" data-t="q_value"></label><input id="qContact" type="email" autocomplete="email" aria-describedby="qContactErr"><p class="err" id="qContactErr" hidden></p></div>
-        <div class="field"><label for="qSizes" data-t="q_sizes"></label><input id="qSizes"></div>
-        <div class="field"><label for="qPref" data-t="q_pref"></label><input id="qPref" autocomplete="address-level1"></div>
+        <div class="field"><label for="qName" data-t="q_name">お名前（必須）</label><input id="qName" autocomplete="name" aria-describedby="qNameErr"><p class="err" id="qNameErr" hidden></p></div>
+        <div class="field"><span class="flabel" data-t="q_method">連絡方法</span><div class="seg wide" id="qMethod" role="group"><button type="button" data-m="email" aria-pressed="true" data-t="m_email">メール</button><button type="button" data-m="phone" aria-pressed="false" data-t="m_phone">電話</button><button type="button" data-m="line" aria-pressed="false" data-t="m_line">LINE</button><button type="button" data-m="zalo" aria-pressed="false" data-t="m_zalo">Zalo</button></div></div>
+        <div class="field"><label for="qContact" data-t="q_value">連絡先（必須）</label><input id="qContact" type="email" autocomplete="email" aria-describedby="qContactErr"><p class="err" id="qContactErr" hidden></p></div>
+        <div class="field"><label for="qSizes" data-t="q_sizes">サイズ・枚数の内訳</label><input id="qSizes"></div>
+        <div class="field"><label for="qPref" data-t="q_pref">お届け先の都道府県（任意）</label><input id="qPref" autocomplete="address-level1"></div>
       </div>
       <p class="err" id="qErr" hidden></p>
-      <button type="submit" class="btn pri" data-t="q_check"></button>
+      <button type="submit" class="btn pri" data-t="q_check">内容を確認して文章を作成</button>
     </form>
     <div class="card review" id="review" hidden tabindex="-1">
-      <h3 data-t="q_review_h"></h3>
+      <h3 data-t="q_review_h">確認</h3>
       <div id="rvWarn"></div>
-      <div class="stale-box" id="qStale" hidden role="alert"><p data-t="q_stale"></p><button type="button" class="btn sm pri" id="qRegen" data-t="q_regen"></button></div>
-      <p class="notice" data-t="q_notsent"></p>
-      <label class="lbl strong" for="qText" data-t="q_text_h"></label>
+      <div class="stale-box" id="qStale" hidden role="alert"><p data-t="q_stale">デザイン・数量・お客様情報が変更されました。この文章は古い内容です。作り直してください。</p><button type="button" class="btn sm pri" id="qRegen" data-t="q_regen">作り直す</button></div>
+      <p class="notice" data-t="q_notsent">まだ送信されていません。文章をコピーして、下記の連絡先に送ってください。</p>
+      <p class="notice" id="qLong" hidden data-t="q_long">内容が長いため、アプリには短い文章だけが入ります。ボタンを押すと全文がコピーされるので、本文に貼り付けてください。</p>
+      <label class="lbl strong" for="qText" data-t="q_text_h">送信用の文章</label>
       <textarea id="qText" rows="12" readonly></textarea>
-      <div class="row gap-s wrapr"><button type="button" class="btn pri" id="qCopy" data-send data-t="q_copy"></button><a class="btn" id="qMail" data-send href="#" data-t="q_send_mail"></a><a class="btn" id="qLine" data-send href="#" target="_blank" rel="noopener" data-t="q_send_line"></a><a class="btn ghost" href="#studio" data-t="q_edit"></a></div>
+      <div class="row gap-s wrapr"><button type="button" class="btn pri" id="qCopy" data-send data-t="q_copy">文章をコピー</button><a class="btn" id="qMail" data-send href="#" data-t="q_send_mail">メールアプリで開く</a><a class="btn" id="qLine" data-send href="#" target="_blank" rel="noopener" data-t="q_send_line">LINEで送る</a><a class="btn ghost" href="#studio" data-t="q_edit">スタジオに戻って修正</a></div>
       <p class="hint" id="qLineHint"></p>
-      <p class="hint" data-t="q_send_note"></p>
-      <p class="hint" data-t="q_attach"></p>
+      <p class="hint" data-t="q_send_note">ボタンはアプリを開くだけです。送信はお客様ご自身の操作で行われ、このページからは送信されません。</p>
+      <p class="hint" data-t="q_attach">書き出したPNG（各面）と、ロゴ・写真がある場合はデザインファイル（JSON）も添付してください。</p>
     </div>
+    </details>
   </div>
 </section>
 </main>
 
 <footer class="ftr">
   <div class="wrap ftr-in">
-    <div><p class="brand"><span>SAIGON STITCH</span></p><p data-t="ft"></p><p class="hint" data-t="ft_illus"></p></div>
+    <div><p class="brand"><span>SAIGON STITCH</span></p><p data-t="ft">日本語・Tiếng Việt・English で対応します。</p><p class="hint" data-t="ft_illus">サイト内の商品画像はイラストです。実物写真は準備中です。</p></div>
     <dl>
-      <dt data-t="ft_loc"></dt><dd>兵庫県伊丹市</dd>
+      <dt data-t="ft_loc">所在地</dt><dd>兵庫県伊丹市</dd>
       <dt>Email</dt><dd><a href="mailto:tranmanhhungk7b@gmail.com">tranmanhhungk7b@gmail.com</a></dd>
       <dt>LINE</dt><dd>070-4382-7184</dd>
       <dt>Zalo</dt><dd>+81 70-4382-7184</dd>
-      <dt data-t="ft_pay"></dt><dd data-t="ft_pay2"></dd>
+      <dt data-t="ft_pay">お支払い</dt><dd data-t="ft_pay2">先払い（銀行振込）・口座情報は準備中</dd>
     </dl>
-    <div><p class="fh" data-t="legal_h"></p><ul class="legal" id="legal"></ul></div>
+    <div><p class="fh" data-t="legal_h">ポリシー</p><ul class="legal" id="legal"></ul></div>
   </div>
 </footer>
 
@@ -747,21 +769,32 @@ window.SS_CONFIG = {
     name: 'SAIGON STITCH', area: '兵庫県伊丹市',
     email: 'tranmanhhungk7b@gmail.com', line: '070-4382-7184', zalo: '+81 70-4382-7184',
     // Thông tin pháp lý/chính sách chưa có → hiển thị "準備中" (chờ chủ tiệm bổ sung)
-    legal: { tokushoho: null, privacy: null, returns: null }
+    legal: { tokushoho: '/tokushoho.html', privacy: '/privacy.html', returns: null }
   },
   assets: {
     hero: null,          // ví dụ 'assets/hero/hero-embroidery-macro.webp'
     heroAlt: ['', '', '']
   },
   prices: {
-    tiersMm: [50, 100, 150, 200, 250, 300],
-    tierYen: [500, 800, 1200, 1600, 2000, 2500],
-    tierSample: true,
-    logoDesignYen: 2000, logoSample: true,
+    // YC-007 P0.4: bậc ≤5/10/15/20/25cm theo chủ tiệm. Giá CHƯA CHỐT → null = 「要見積もり」.
+    // Khi chủ tiệm duyệt giá: điền số (JPY) vào tierYen / logoDesignYen; không cần sửa chỗ khác.
+    tiersMm: [50, 100, 150, 200, 250],
+    tierYen: [null, null, null, null, null],
+    tierSample: false,
+    logoDesignYen: null, logoSample: false,
     ship: [{ upTo: 1, yen: 430 }, { upTo: 2, yen: 600 }, { upTo: Infinity, yen: 660 }],
     shipSample: false,
+    // V4: trạng thái thuế của MỌI số tiền hiển thị (phôi, ship, giá thêu khi có).
+    // 'unconfirmed' = chủ chưa xác nhận đã gồm thuế hay chưa → hiện ghi chú, KHÔNG ghi 税込.
+    // 'included'    = chủ đã xác nhận mọi số là tổng tiền khách trả (税込) → hiện 「税込」.
+    taxStatus: 'unconfirmed',
     qtyMax: 300
   },
+  // V4: Analytics TẮT mặc định. Chỉ bật khi chủ cấp Measurement ID thật (G-XXXX) và đã duyệt chính sách.
+  // Khi bật cần thêm domain Google vào CSP trong dist/_headers (xem docs/ANALYTICS_EVENT_MAP.md).
+  analytics: { enabled: false, measurementId: null },
+  // V4: Netlify Forms trả về trang này khi đã nhận yêu cầu; trang chứa dấu ss-quote-received để xác minh.
+  quoteForm: { successPath: '/quote-received', successMarker: 'ss-quote-received', maxTotalBytes: 7 * 1024 * 1024 },
   upload: { maxBytes: 10 * 1024 * 1024, maxPixels: 20000000, types: ['image/png', 'image/jpeg', 'image/webp'] },
   text: { maxGraphemes: 30, maxLines: 3 },
   history: { max: 50 },
@@ -896,16 +929,16 @@ window.SS_I18N = {
   langs: ['ja', 'vi', 'en'],
   t: {
     title: ['SAIGON STITCH｜伊丹のオーダー刺繍', 'SAIGON STITCH｜Xưởng thêu theo yêu cầu', 'SAIGON STITCH｜Custom embroidery'],
-    desc: ['兵庫県伊丹市のオーダー刺繍工房。画面上でデザインして刺繍イメージと概算を確認、そのまま見積もり依頼。', 'Xưởng thêu theo yêu cầu tại Itami, Hyogo. Thiết kế trên trang, xem hình thêu và giá ước tính, rồi gửi yêu cầu báo giá.', 'Custom embroidery studio in Itami, Hyogo. Design on screen, preview the stitching and estimate, then request a quote.'],
+    desc: ['兵庫県伊丹市のオーダー刺繍工房。名入れ刺繍・デニム刺繍・オリジナルTシャツを1点から。画面上でデザインして刺繍イメージを確認し、見積もり依頼の内容をまとめられます。', 'Xưởng thêu theo yêu cầu tại Itami, Hyogo. Nhận từ 1 sản phẩm. Thiết kế trên trang, xem hình thêu rồi tạo nội dung yêu cầu báo giá.', 'Custom embroidery studio in Itami, Hyogo, from a single piece. Design on screen, preview the stitching and prepare a quote request.'],
     skip: ['本文へ移動', 'Chuyển đến nội dung', 'Skip to content'],
     nav_products: ['アイテム', 'Sản phẩm', 'Products'], nav_studio: ['スタジオ', 'Thiết kế', 'Studio'], nav_fonts: ['書体', 'Kiểu chữ', 'Fonts'], nav_price: ['料金', 'Bảng giá', 'Prices'], nav_faq: ['よくある質問', 'Hỏi đáp', 'FAQ'],
     cta_design: ['デザインする', 'Thiết kế ngay', 'Design now'], menu: ['メニュー', 'Menu', 'Menu'], close: ['閉じる', 'Đóng', 'Close'],
     hero_k: ['オーダー刺繍工房・兵庫県伊丹市', 'Xưởng thêu theo yêu cầu · Itami, Hyogo', 'Custom embroidery studio · Itami, Hyogo'],
     hero_h: ['世界にひとつ、\nあなただけの刺繍。', 'Thêu riêng cho bạn — chỉ một trên đời.', 'Make it yours. One of one.'],
-    hero_p: ['名前、数字、ロゴを一点から。画面上で位置とサイズを決めて、サテン刺繍のイメージと概算をその場で確認できます。', 'Tên, số, logo — nhận từ 1 sản phẩm. Đặt vị trí, kích thước ngay trên màn hình và xem hình thêu satin cùng giá ước tính.', 'Names, numbers and logos from a single piece. Set placement and size on screen and see the satin-stitch look and estimate instantly.'],
+    hero_p: ['名前、数字、ロゴを一点から。画面上で位置とサイズを決めて、サテン刺繍のイメージをその場で確認できます。料金は内容を確認してお見積もりします。', 'Tên, số, logo — nhận từ 1 sản phẩm. Đặt vị trí, kích thước ngay trên màn hình và xem hình thêu satin. Giá sẽ được báo sau khi tiệm xem nội dung.', 'Names, numbers and logos from a single piece. Set placement and size on screen and see the satin-stitch look. We quote after checking your design.'],
     hero_b1: ['デザインを始める', 'Bắt đầu thiết kế', 'Start designing'], hero_b2: ['アイテムを見る', 'Xem sản phẩm', 'Explore products'],
     ben1: ['文字・名前・数字のデザイン料 無料', 'Thiết kế chữ, tên, số miễn phí', 'Free design for text, names, numbers'],
-    ben2: ['その場で概算を確認', 'Xem giá ước tính ngay', 'Instant estimate'],
+    ben2: ['刺繍イメージをその場で確認', 'Xem ngay hình thêu mô phỏng', 'Instant stitch preview'],
     ben3: ['お手持ちの品の郵送OK', 'Nhận đồ bạn gửi đến', 'Send us your own items'],
     hero_cap: ['デニムに刺繍が縫い上がるイメージ（CG・イラスト）', 'Mô phỏng hình thêu hình thành trên vải denim (minh họa)', 'Embroidery forming on denim (illustration)'],
     prod_h: ['刺繍するアイテムを選ぶ', 'Chọn món đồ để thêu', 'Choose what to stitch'],
@@ -937,7 +970,7 @@ window.SS_I18N = {
     f_max: ['最大 {w}×{h}mm', 'Tối đa {w}×{h}mm', 'Max {w}×{h}mm'], f_free_area: ['標準の範囲はありません。30cm超は要相談です。', 'Không có giới hạn chuẩn. Trên 30cm cần tư vấn.', 'No standard limit. Over 30cm needs a consultation.'],
     f_stitch: ['このレイヤーの刺繍代', 'Tiền thêu lớp này', 'Stitching for this layer'],
     note_h: ['ご要望・メモ', 'Ghi chú của bạn', 'Your notes'], note_ph: ['糸色の希望、仕上がりのイメージ、希望納期など', 'Ví dụ: màu chỉ mong muốn, cảm giác thành phẩm, ngày cần nhận…', 'e.g. thread wishes, the look you want, needed-by date…'],
-    est_h: ['概算（税込）', 'Giá ước tính', 'Estimate'], qty: ['枚数', 'Số lượng', 'Quantity'], qty_err: ['1〜{m}の整数で入力してください', 'Nhập số nguyên từ 1 đến {m}', 'Enter a whole number from 1 to {m}'],
+    est_h: ['概算（目安）', 'Giá ước tính', 'Estimate'], qty: ['枚数', 'Số lượng', 'Quantity'], qty_err: ['1〜{m}の整数で入力してください', 'Nhập số nguyên từ 1 đến {m}', 'Enter a whole number from 1 to {m}'],
     est_total: ['概算合計', 'Tổng ước tính', 'Estimated total'], est_known: ['確定できる金額の小計', 'Tạm tính phần đã biết', 'Known subtotal'],
     est_pending_h: ['別途お見積もりの項目', 'Mục chờ báo giá riêng', 'Items quoted separately'],
     est_note: ['概算です。サイズ・針数・素材を確認し、正式なお見積もりと先払い（銀行振込）のご案内をお送りします。', 'Đây là giá ước tính. Tiệm xem kích thước, số mũi, chất liệu rồi gửi báo giá chính thức kèm hướng dẫn chuyển khoản trước.', 'Estimate only. We check size, stitch count and fabric, then send a final quote with prepayment (bank transfer) details.'],
@@ -950,7 +983,7 @@ window.SS_I18N = {
     w_out: ['刺繍可能範囲からはみ出しています', 'Nằm ngoài vùng thêu được', 'Outside the stitchable area'],
     w_small: ['小さすぎる可能性があります（高さ5mm未満）', 'Có thể quá nhỏ (cao dưới 5mm)', 'May be too small (under 5mm tall)'],
     w_contrast: ['生地と糸の色が近く、見えにくい可能性があります', 'Màu chỉ gần với màu vải, có thể khó nhìn', 'Thread is close to the fabric colour and may be hard to see'],
-    w_big: ['30cm超のため要相談', 'Trên 30cm, cần tư vấn', 'Over 30cm — ask us'], w_photo: ['写真刺繍は要相談', 'Thêu ảnh cần tư vấn', 'Photo embroidery: ask us'],
+    w_big: ['25cm超のため要相談', 'Trên 25cm, cần tư vấn', 'Over 25cm — ask us'], w_photo: ['写真刺繍は要相談', 'Thêu ảnh cần tư vấn', 'Photo embroidery: ask us'],
     w_glyph: ['この書体にない文字は別の書体で表示されます', 'Ký tự font không có sẽ hiển thị bằng font khác', 'Characters missing from this font fall back to another font'],
     w_hidden: ['非表示のレイヤーがあります（見積もりに含まれません）', 'Có lớp đang ẩn (không tính vào báo giá)', 'Some layers are hidden (not included in the quote)'],
     li_body: ['ボディ代 {p} × {q}', 'Giá phôi {p} × {q}', 'Blank {p} × {q}'], li_body_tba: ['ボディ代：お見積りが必要です', 'Giá phôi: cần báo giá', 'Blank: quote required'],
@@ -976,16 +1009,16 @@ window.SS_I18N = {
     fn_lbl: ['文字を入力', 'Nhập chữ', 'Type your text'], fn_all: ['すべて', 'Tất cả', 'All'], fn_latin: ['欧文', 'Chữ Latin', 'Latin'], fn_ja: ['和文', 'Tiếng Nhật', 'Japanese'], fn_apply: ['使う', 'Dùng', 'Use'], fn_vi: ['ベトナム語対応', 'Có tiếng Việt', 'Vietnamese'], fn_jp: ['日本語対応', 'Có tiếng Nhật', 'Japanese'], fn_missing: ['一部の文字は代替書体で表示', 'Một số ký tự dùng font thay thế', 'Some characters use a fallback font'],
     id_h: ['デザインのヒント', 'Gợi ý thiết kế', 'Design ideas'], id_p: ['よくある配置のサンプルです。適用してからスタジオで自由に変更できます。', 'Một số bố cục thường gặp. Áp dụng rồi tự chỉnh tiếp trong studio.', 'Common layouts. Apply one, then change it freely in the studio.'], id_apply: ['このサンプルを使う', 'Dùng mẫu này', 'Use this sample'], illus: ['イラスト・サンプル', 'Minh họa mẫu', 'Sample illustration'],
     pr_h: ['料金', 'Bảng giá', 'Prices'], pr_p: ['刺繍代は1か所ごとに、長い方の辺の長さで決まります。文字・名前・数字・当店モチーフのデザイン料は無料です。', 'Tiền thêu tính cho từng vị trí, theo cạnh dài nhất. Chữ, tên, số và họa tiết của tiệm miễn phí thiết kế.', 'Stitching is charged per placement by the longest side. Text, names, numbers and our motifs have no design fee.'],
-    price: ['料金（税込）', 'Giá', 'Price'], pr_tier_h: ['刺繍代（1か所・長辺）', 'Tiền thêu (mỗi vị trí, cạnh dài)', 'Stitching (per placement, longest side)'], up_to: ['〜{n}cm', 'Đến {n}cm', 'Up to {n}cm'], over30: ['30cm超', 'Trên 30cm', 'Over 30cm'], consult: ['要相談', 'Cần tư vấn', 'Ask us'],
+    price: ['料金', 'Giá', 'Price'], pr_tier_h: ['刺繍代（1か所・長辺）', 'Tiền thêu (mỗi vị trí, cạnh dài)', 'Stitching (per placement, longest side)'], up_to: ['〜{n}cm', 'Đến {n}cm', 'Up to {n}cm'], over30: ['25cm超', 'Trên 25cm', 'Over 25cm'], consult: ['要相談', 'Cần tư vấn', 'Ask us'],
     pr_design_h: ['デザイン料', 'Phí thiết kế', 'Design fee'], r_text: ['文字・名前・数字', 'Chữ, tên, số', 'Text, names, numbers'], r_motif: ['当店モチーフ', 'Họa tiết của tiệm', 'Our motifs'], r_logo: ['お客様のロゴ・画像（1点ごと）', 'Logo, hình của khách (mỗi mẫu)', 'Your logo or image (each)'], r_photo: ['写真刺繍', 'Thêu từ ảnh', 'Photo embroidery'], free: ['無料', 'Miễn phí', 'Free'],
-    pr_body_h: ['ボディ代', 'Giá phôi', 'Blanks'], tba: ['お見積りが必要です', 'Cần báo giá', 'Quote required'], pr_ship_h: ['送料（全国一律・税込）', 'Phí ship (đồng giá toàn quốc)', 'Shipping (flat, nationwide)'], s1: ['1点', '1 cái', '1 item'], s2: ['2点', '2 cái', '2 items'], s3: ['3点以上（宅急便・箱）', 'Từ 3 cái (Yamato, đóng hộp)', '3+ items (Yamato, boxed)'],
+    pr_body_h: ['ボディ代', 'Giá phôi', 'Blanks'], tba: ['お見積りが必要です', 'Cần báo giá', 'Quote required'], pr_ship_h: ['送料（全国一律）', 'Phí ship (đồng giá toàn quốc)', 'Shipping (flat, nationwide)'], s1: ['1点', '1 cái', '1 item'], s2: ['2点', '2 cái', '2 items'], s3: ['3点以上（宅急便・箱）', 'Từ 3 cái (Yamato, đóng hộp)', '3+ items (Yamato, boxed)'],
     pr_example_h: ['計算例', 'Ví dụ cách tính', 'Worked example'], pr_example: ['黒Tシャツ1枚＋左胸の名前（50×20mm）＝ ボディ {b} ＋ 刺繍 {s} ＋ 送料 {sh} ＝ {t}', 'Áo thun đen ×1 + tên ngực trái (50×20mm) = phôi {b} + thêu {s} + ship {sh} = {t}', 'Black tee ×1 + left-chest name (50×20mm) = blank {b} + stitching {s} + shipping {sh} = {t}'],
     fl_h: ['ご注文の流れ', 'Quy trình đặt hàng', 'How to order'],
-    fl1h: ['デザイン・概算', 'Thiết kế & xem giá', 'Design & estimate'], fl1: ['スタジオで位置とサイズを決め、メモを入力します。', 'Đặt vị trí, kích thước và ghi chú trong studio.', 'Set placement, size and notes in the studio.'],
+    fl1h: ['デザイン・内容確認', 'Thiết kế & kiểm tra', 'Design & review'], fl1: ['スタジオで位置とサイズを決め、メモを入力します。', 'Đặt vị trí, kích thước và ghi chú trong studio.', 'Set placement, size and notes in the studio.'],
     fl2h: ['見積もり依頼', 'Gửi yêu cầu báo giá', 'Quote request'], fl2: ['作成した文章と書き出した画像を、メール・LINE・Zaloで送ってください。', 'Gửi nội dung đã tạo cùng ảnh đã xuất qua Email, LINE hoặc Zalo.', 'Send the generated text and exported images by email, LINE or Zalo.'],
     fl3h: ['正式見積もり・先払い', 'Báo giá chính thức · chuyển khoản trước', 'Final quote · prepayment'], fl3: ['刺繍イメージと金額をご確認のうえ、銀行振込でお支払いください。', 'Duyệt hình thêu và giá, rồi chuyển khoản ngân hàng.', 'Approve the design and price, then pay by bank transfer.'],
     fl4h: ['刺繍・発送', 'Thêu & giao hàng', 'Stitching & delivery'], fl4: ['職人が仕上げ、全国一律の送料でお届けします。', 'Thợ thêu hoàn thiện và gửi hàng, phí ship đồng giá toàn quốc.', 'We stitch and ship at a flat nationwide rate.'],
-    q_h: ['見積もり依頼', 'Yêu cầu báo giá', 'Quote request'], q_p: ['入力内容を確認して、メール・LINE・Zaloに貼り付ける文章を作成します。このページから自動送信はされません。', 'Kiểm tra thông tin rồi tạo đoạn văn để dán vào Email, LINE hoặc Zalo. Trang này không tự gửi đi đâu.', 'Check your details and generate text to paste into email, LINE or Zalo. Nothing is sent automatically from this page.'],
+    q_h: ['見積もり依頼', 'Yêu cầu báo giá', 'Quote request'], q_p: ['フォームで見積もりを依頼できます。LINE・メールで送りたい場合は、下の「文章を作成」から送信用の文章を作れます。', 'Gửi yêu cầu báo giá bằng form. Nếu muốn gửi qua LINE hoặc email, hãy dùng mục “Tạo đoạn văn” bên dưới.', 'Request a quote with the form. To send via LINE or email instead, use “Create text” below.'],
     q_name: ['お名前（必須）', 'Họ tên (bắt buộc)', 'Name (required)'], q_contact: ['連絡先（必須）', 'Liên hệ (bắt buộc)', 'Contact (required)'], q_contact_hint: ['メール、LINE ID、電話番号のいずれか', 'Email, LINE ID hoặc số điện thoại', 'Email, LINE ID or phone number'], q_sizes: ['サイズ・枚数の内訳', 'Size và số lượng mỗi size', 'Sizes and quantities'], q_pref: ['お届け先の都道府県（任意）', 'Tỉnh nhận hàng (không bắt buộc)', 'Delivery prefecture (optional)'],
     q_check: ['内容を確認して文章を作成', 'Kiểm tra & tạo nội dung', 'Check & generate text'], q_err_name: ['お名前を入力してください', 'Vui lòng nhập họ tên', 'Please enter your name'], q_err_contact: ['メール・LINE ID・電話番号のいずれかを入力してください', 'Vui lòng nhập email, LINE ID hoặc số điện thoại', 'Please enter an email, LINE ID or phone number'], q_err_email: ['メールアドレスの形式を確認してください', 'Kiểm tra lại định dạng email', 'Please check the email format'],
     q_err_layers: ['刺繍レイヤーがありません。スタジオで追加するか、メモにご要望を書いてください', 'Chưa có lớp thêu nào. Hãy thêm trong studio hoặc ghi yêu cầu vào ô ghi chú', 'No embroidery layers. Add one in the studio or describe your request in the notes'], q_err_qty: ['枚数を確認してください', 'Kiểm tra lại số lượng', 'Please check the quantity'],
@@ -1005,7 +1038,7 @@ window.SS_I18N = {
     nav_collection: ['コレクション', 'Bộ sưu tập', 'Collection'], nav_gallery: ['ギャラリー', 'Phong cách', 'Gallery'], nav_how: ['ご利用の流れ', 'Cách đặt', 'How it works'], nav_about: ['私たちについて', 'Về chúng tôi', 'About'], nav_contact: ['お問い合わせ', 'Liên hệ', 'Contact'], nav_studio2: ['デザインスタジオ', 'Studio thiết kế', 'Design studio'],
     coll_h: ['コレクション', 'Bộ sưu tập', 'Collection'], coll_p: ['刺繍するベースを選んでください。カーソルを合わせると背面を表示します。', 'Chọn món đồ để thêu. Rê chuột để xem mặt sau.', 'Choose a base. Hover to see the back.'],
     show_h: ['刺繍スタイル', 'Phong cách thêu', 'Embroidery styles'], show_p: ['12のスタイル例。すべて当店のイラストで、まだ制作した商品ではありません。選ぶとスタジオに読み込まれます。', '12 phong cách mẫu. Tất cả là hình minh họa của tiệm, chưa phải sản phẩm đã làm. Chọn để mở trong studio.', '12 example styles. All are illustrations, not finished products. Pick one to open it in the studio.'], show_apply: ['このスタイルで作る', 'Dùng phong cách này', 'Use this style'],
-    ba_h: ['Before / After', 'Trước / Sau', 'Before / After'], ba_p: ['スライダーを動かして、刺繍前と刺繍後を比べてみてください（イラスト）。', 'Kéo thanh trượt để so sánh trước và sau khi thêu (minh họa).', 'Drag the slider to compare before and after (illustration).'], ba_before: ['刺繍前', 'Trước', 'Before'], ba_after: ['刺繍後', 'Sau', 'After'], ba_lbl: ['比較スライダー', 'Thanh so sánh', 'Comparison slider'],
+    
     hw_h: ['ご利用の流れ', 'Cách đặt hàng', 'How it works'],
     hw1: ['アイテムを選ぶ', 'Chọn sản phẩm', 'Choose an item'], hw2: ['刺繍の位置を選ぶ', 'Chọn vị trí thêu', 'Choose a placement'], hw3: ['デザインを作る', 'Tạo thiết kế', 'Create your design'], hw4: ['サイズと糸色を決める', 'Chọn kích thước, màu chỉ', 'Set size and thread'], hw5: ['概算を確認', 'Xem giá ước tính', 'Check the estimate'], hw6: ['見積もり依頼を送る', 'Gửi yêu cầu báo giá', 'Send a request'], hw7: ['当店が確認・制作', 'Tiệm xác nhận & thêu', 'We confirm & stitch'], hw8: ['お届け', 'Giao hàng', 'Delivery'],
     hw1d: ['Tシャツ、ジーンズ、またはお手持ちの品', 'Áo thun, quần jean hoặc đồ của bạn', 'A tee, jeans or your own item'], hw2d: ['胸・背中・袖・脚など', 'Ngực, lưng, tay áo, ống quần…', 'Chest, back, sleeve, leg…'], hw3d: ['文字・モチーフ・ロゴを配置', 'Đặt chữ, họa tiết, logo', 'Place text, motifs, logos'], hw4d: ['mm単位で調整、糸色は約45色', 'Chỉnh theo mm, khoảng 45 màu chỉ', 'Adjust in mm, ~45 thread colours'], hw5d: ['サイズに合わせて自動計算', 'Tự tính theo kích thước', 'Calculated from size'], hw6d: ['メール・LINE・Zaloで送信', 'Gửi qua Email, LINE, Zalo', 'By email, LINE or Zalo'], hw7d: ['正式見積もり・先払い後に制作', 'Báo giá chính thức, chuyển khoản trước rồi thêu', 'Final quote, prepayment, then stitching'], hw8d: ['全国一律の送料でお届け', 'Giao hàng, phí ship đồng giá', 'Flat-rate nationwide shipping'],
@@ -1028,9 +1061,22 @@ window.SS_I18N = {
     q_method: ['連絡方法', 'Kênh liên hệ', 'Contact method'], m_email: ['メール', 'Email', 'Email'], m_phone: ['電話', 'Điện thoại', 'Phone'], m_line: ['LINE', 'LINE', 'LINE'], m_zalo: ['Zalo', 'Zalo', 'Zalo'], q_value: ['連絡先（必須）', 'Thông tin liên hệ (bắt buộc)', 'Contact detail (required)'],
     ph_email: ['example@mail.com', 'example@mail.com', 'example@mail.com'], ph_phone: ['090-1234-5678', '090-1234-5678', '090-1234-5678'], ph_line: ['LINE ID', 'LINE ID', 'LINE ID'], ph_zalo: ['+84 90 123 4567', '+84 90 123 4567', '+84 90 123 4567'],
     q_err_phone: ['電話番号の形式を確認してください（例：090-1234-5678）', 'Kiểm tra số điện thoại (ví dụ 090-1234-5678)', 'Check the phone number (e.g. 090-1234-5678)'], q_err_line: ['LINE IDは4〜20文字の半角英数字と . _ - です', 'LINE ID gồm 4–20 ký tự chữ, số, . _ -', 'LINE ID: 4–20 letters, digits, . _ -'], q_err_zalo: ['Zaloの電話番号を確認してください（例：+84 90 123 4567）', 'Kiểm tra số Zalo (ví dụ +84 90 123 4567)', 'Check the Zalo number (e.g. +84 90 123 4567)'],
-    q_stale: ['デザインまたは数量が変更されました。この文章は古い内容です。作り直してください。', 'Thiết kế hoặc số lượng đã thay đổi. Nội dung này đã cũ — hãy tạo lại.', 'The design or quantity changed. This text is out of date — please regenerate.'], q_regen: ['作り直す', 'Tạo lại', 'Regenerate'],
+    q_stale: ['デザイン・数量・お客様情報が変更されました。この文章は古い内容です。作り直してください。', 'Thiết kế, số lượng hoặc thông tin liên hệ đã thay đổi. Nội dung này đã cũ — hãy tạo lại.', 'The design, quantity or your details changed. This text is out of date — please regenerate.'], q_regen: ['作り直す', 'Tạo lại', 'Regenerate'],
     q_send_mail: ['メールアプリで開く', 'Mở bằng ứng dụng Email', 'Open in email app'], q_send_line: ['LINEで送る', 'Gửi qua LINE', 'Send via LINE'], q_send_note: ['ボタンはアプリを開くだけです。送信はお客様ご自身の操作で行われ、このページからは送信されません。', 'Nút chỉ mở ứng dụng. Bạn tự bấm gửi trong ứng dụng; trang này không gửi gì.', 'The buttons only open the app. You send the message yourself; nothing is sent from this page.'], q_line_hint: ['LINEの送信先で当店（{line}）を選んでください。Zaloの場合は文章をコピーして {zalo} へ送ってください。', 'Trong LINE, chọn tiệm ({line}) làm người nhận. Với Zalo, sao chép nội dung và gửi đến {zalo}.', 'In LINE, choose our account ({line}). For Zalo, copy the text and send it to {zalo}.'],
     cal_note: ['※画面のサイズは目安です。実物で採寸のうえ確定します。', '※ Kích thước trên màn hình là tham khảo; tiệm sẽ đo trên đồ thật rồi xác nhận.', '* On-screen sizes are approximate; we confirm on the real item.'],
+    nf_notorder: ['これはお見積もりのご依頼です。ご注文・お支払いはまだ確定しません。', 'Đây là yêu cầu báo giá, chưa phải đơn hàng và chưa cần thanh toán.', 'This is a quote request, not an order. Nothing is charged yet.'], nf_email: ['メールアドレス（必須）', 'Email (bắt buộc)', 'Email (required)'], nf_auto: ['スタジオのデザインから自動入力しています。必要に応じて修正できます。', 'Tự điền từ thiết kế trong Studio. Bạn có thể sửa.', 'Filled in from your Studio design. You can edit it.'], nf_product: ['アイテム・ボディ', 'Sản phẩm · phôi', 'Item · blank'], nf_qty: ['数量', 'Số lượng', 'Quantity'], nf_content: ['刺繍の内容（文字・ロゴなど）', 'Nội dung thêu (chữ, logo…)', 'Embroidery content (text, logo…)'], nf_pos: ['位置', 'Vị trí', 'Placement'], nf_size: ['サイズ（幅×高さ mm）', 'Kích thước (rộng×cao mm)', 'Size (W×H mm)'], nf_ref: ['参考画像（任意・JPEG/PNG/WebP・4MBまで）', 'Ảnh tham khảo (tuỳ chọn, JPEG/PNG/WebP, tối đa 4MB)', 'Reference image (optional, JPEG/PNG/WebP, up to 4MB)'], nf_note: ['ご要望（糸色・書体・希望日など）', 'Ghi chú (màu chỉ, font, ngày mong muốn…)', 'Notes (thread colour, font, preferred date…)'], nf_prev: ['送信時、スタジオのデザイン画像（全面）を自動で添付します。', 'Khi gửi, ảnh thiết kế (mọi mặt) trong Studio được tự đính kèm.', 'Your Studio design image (all sides) is attached automatically.'], nf_privacy: ['ご入力内容は、お見積もりとご連絡のためにのみ使用します。この段階でご住所は不要です。', 'Thông tin chỉ dùng để báo giá và liên hệ. Chưa cần địa chỉ ở bước này.', 'Your details are used only to quote and contact you. No address is needed at this step.'], nf_send: ['見積もりを依頼する', 'Gửi yêu cầu báo giá', 'Send quote request'], nf_sending: ['送信中…', 'Đang gửi…', 'Sending…'], nf_sent: ['送信済み', 'Đã gửi', 'Sent'], nf_ok: ['送信しました。受付番号：{id}。内容を確認し、ご入力のメールアドレスにご連絡します。', 'Đã gửi. Mã yêu cầu: {id}. Tiệm sẽ xem và liên hệ qua email bạn đã nhập.', 'Sent. Request ID: {id}. We will review it and reply to the email you entered.'], nf_err: ['送信できませんでした。通信状況を確認して、もう一度お試しください。入力内容は残っています。', 'Gửi không thành công. Kiểm tra kết nối rồi thử lại; nội dung vẫn được giữ.', 'Could not send. Check your connection and try again; your entries are kept.'], nf_err_content: ['刺繍の内容かご要望を入力してください', 'Hãy nhập nội dung thêu hoặc ghi chú', 'Enter the embroidery content or a note'], nf_err_file: ['参考画像はJPEG・PNG・WebP形式、4MBまでです', 'Ảnh tham khảo phải là JPEG/PNG/WebP, tối đa 4MB', 'Reference image must be JPEG/PNG/WebP, up to 4MB'], nf_alt: ['LINE・メールで送る場合（文章を作成）', 'Gửi qua LINE hoặc email (tạo đoạn văn)', 'Send via LINE or email (create text)'], nf_own: ['お持ち込み', 'đồ tự gửi', 'your own item'], nf_shopb: ['当店ボディ', 'phôi của tiệm', 'our blank'],
+    quote_req: ['要見積もり', 'Cần báo giá', 'Quote required'], est_total_pending: ['合計', 'Tổng', 'Total'],
+    tax_note: ['※表示金額が税込か税抜かは確認中です。お支払い総額は正式なお見積もりでご案内します。', '※ Đang xác nhận các số tiền hiển thị đã gồm thuế hay chưa. Tổng tiền thanh toán sẽ có trong báo giá chính thức.', '* Whether displayed amounts include tax is being confirmed. The total you pay is given in the formal quote.'],
+    tax_incl: ['表示金額はすべて税込です。', 'Mọi số tiền hiển thị đã gồm thuế.', 'All displayed amounts include tax.'],
+    nf_unverified: ['送信を確認できませんでした。お手数ですが、少し時間をおいて再度お試しいただくか、メール・LINEでご連絡ください。入力内容は残っています。', 'Chưa xác nhận được yêu cầu đã gửi tới tiệm. Vui lòng thử lại sau ít phút, hoặc liên hệ qua email/LINE. Nội dung vẫn được giữ.', 'We could not confirm that your request arrived. Please try again shortly or contact us by email/LINE. Your entries are kept.'],
+    nf_too_big: ['添付ファイルの合計が大きすぎます。参考画像を小さくしてください。', 'Tổng dung lượng tệp đính kèm quá lớn. Hãy dùng ảnh tham khảo nhỏ hơn.', 'Attachments are too large in total. Please use a smaller reference image.'],
+    ck_text: ['サイト改善のため、アクセス解析（Google アナリティクス）を利用してもよろしいですか？氏名・メール・デザイン内容は送信しません。', 'Cho phép dùng Google Analytics để cải thiện trang? Không gửi tên, email hay nội dung thiết kế.', 'May we use Google Analytics to improve this site? No names, emails or design content are sent.'],
+    ck_yes: ['許可する', 'Đồng ý', 'Allow'], ck_no: ['許可しない', 'Không', 'Decline'], ck_settings: ['アクセス解析の設定', 'Cài đặt phân tích truy cập', 'Analytics settings'],
+    est_known_sub: ['金額が決まっている項目は {v}（ボディ代・送料など）', 'Phần đã có giá: {v} (phôi, phí ship…)', 'Items with a set price: {v} (blank, shipping, etc.)'],
+    pr_example_tba: ['黒Tシャツ1枚＋左胸の名前（50×20mm）＝ ボディ {b} ＋ 刺繍代（要見積もり）＋ 送料 {sh}', 'Áo thun đen ×1 + tên ngực trái (50×20mm) = phôi {b} + tiền thêu (cần báo giá) + ship {sh}', 'Black tee ×1 + left-chest name (50×20mm) = blank {b} + stitching (quote required) + shipping {sh}'],
+    q_long: ['内容が長いため、アプリには短い文章だけが入ります。ボタンを押すと全文がコピーされるので、本文に貼り付けてください。', 'Nội dung dài nên ứng dụng chỉ nhận lời nhắn ngắn. Khi bấm nút, toàn văn được sao chép — hãy dán vào tin nhắn.', 'The text is long, so the app opens with a short note. Pressing the button copies the full text — paste it into the message.'],
+    q_long_body: ['見積もり依頼です。内容はコピーした文章を貼り付けます。', 'Yêu cầu báo giá. Tôi sẽ dán nội dung đã sao chép.', 'Quote request. I will paste the copied details.'],
+    q_long_copied: ['全文をコピーしました。メッセージに貼り付けてください', 'Đã sao chép toàn văn. Hãy dán vào tin nhắn', 'Full text copied. Paste it into your message'],
     tag_sample: ['仮', 'Giá mẫu', 'Sample'], est_ref: ['参考概算（仮の金額を含む）', 'Ước tính tham khảo (có giá mẫu)', 'Reference estimate (includes sample prices)'],
     t_fav_add: ['お気に入りに追加しました', 'Đã thêm vào yêu thích', 'Added to favourites'], t_fav_rm: ['お気に入りから外しました', 'Đã bỏ khỏi yêu thích', 'Removed from favourites'], t_style: ['スタイルを読み込みました', 'Đã mở phong cách', 'Style loaded'], t_full_off: ['全画面を終了しました', 'Đã thoát toàn màn hình', 'Exited fullscreen'],
     lens_lvl: ['倍率', 'Độ phóng', 'Zoom'], play_note: ['再生は見た目の演出です。実際の縫い順ではありません。', 'Hiệu ứng chỉ để minh họa, không phải thứ tự may thật.', 'Visual effect only — not the real stitch order.'],
@@ -1043,7 +1089,7 @@ window.SS_I18N = {
     [['どのアイテムに刺繍できますか？', 'Thêu được lên những gì?', 'What can you stitch on?'], ['当店の黒Tシャツとグレーのバギージーンズ、またはお手持ちの品です。パーカー・バッグ・靴は持ち込み（郵送）のみです。ジーンズは前・後ろ・左右の各面に対応します。', 'Áo thun đen và quần jean baggy xám của tiệm, hoặc đồ của bạn. Hoodie, túi, giày chỉ nhận đồ khách gửi. Quần jean thêu được mặt trước, sau, hai bên.', 'Our black tee and grey baggy jeans, or your own items. Hoodies, bags and shoes: own items only. Jeans can be stitched front, back and both sides.']],
     [['Tシャツの最大サイズは？', 'Áo thun thêu tối đa bao lớn?', 'Largest size on a T-shirt?'], ['前面・背面は最大290×300mm、袖は最大70×70mmです。画面のサイズは目安で、実物に合わせて確認します。', 'Mặt trước, sau tối đa 290×300mm; tay áo tối đa 70×70mm. Kích thước trên màn hình là tham khảo, tiệm sẽ xác nhận với đồ thật.', 'Front and back up to 290×300mm; sleeves up to 70×70mm. On-screen sizes are approximate; we confirm on the real item.']],
     [['お支払い方法は？', 'Thanh toán thế nào?', 'How do I pay?'], ['正式見積もりの後、先払い（銀行振込）でお願いしています。', 'Sau khi xác nhận báo giá, bạn chuyển khoản trước.', 'After you confirm the quote, by bank transfer in advance.']],
-    [['送料はいくらですか？', 'Phí ship bao nhiêu?', 'What does shipping cost?'], ['全国一律で、1点¥430、2点¥600、3点以上は宅急便（箱）で¥660です（税込）。', 'Đồng giá toàn quốc: 1 cái ¥430, 2 cái ¥600, từ 3 cái đóng hộp Yamato ¥660.', 'Flat nationwide: 1 item ¥430, 2 items ¥600, 3+ boxed by Yamato ¥660.']],
+    [['送料はいくらですか？', 'Phí ship bao nhiêu?', 'What does shipping cost?'], ['全国一律で、1点¥430、2点¥600、3点以上は宅急便（箱）で¥660です。税込・税抜の区分は確認中のため、お支払い総額はお見積もりでご案内します。', 'Đồng giá toàn quốc: 1 cái ¥430, 2 cái ¥600, từ 3 cái đóng hộp Yamato ¥660. Đang xác nhận đã gồm thuế hay chưa; tổng tiền sẽ có trong báo giá.', 'Flat nationwide: 1 item ¥430, 2 items ¥600, 3+ boxed by Yamato ¥660. Tax treatment is being confirmed; the total is given in your quote.']],
     [['このページから注文は送信されますか？', 'Trang này có tự gửi đơn không?', 'Does this page send my order?'], ['送信されません。作成した文章と画像を、メール・LINE・Zaloでお送りください。', 'Không. Bạn sao chép nội dung và ảnh rồi gửi cho tiệm qua Email, LINE hoặc Zalo.', 'No. Copy the text and images and send them to us by email, LINE or Zalo.']]
   ]
 };
@@ -1336,12 +1382,13 @@ function clampSize(l, vc) {
 function corners(l, k) { const w = l.wMm * k / 2, h = l.hMm * k / 2, r = l.rot * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => [l.x + x * c - y * s, l.y + x * s + y * c]) }
 function bounds(l, k) { const p = corners(l, k), xs = p.map(q => q[0]), ys = p.map(q => q[1]); return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) } }
 function outOfArea(l, vc) { if (!vc.area) return false; const a = vc.area; return corners(l, vc.pxPerMm).some(([x, y]) => x < a.x0 - .5 || x > a.x1 + .5 || y < a.y0 - .5 || y > a.y1 + .5) }
-function tierYen(l) { if (l.type === 'photo') return null; const m = Math.max(l.wMm, l.hMm), i = C.prices.tiersMm.findIndex(x => m <= x); return i < 0 ? null : C.prices.tierYen[i] }
+function tierIdx(l) { if (l.type === 'photo') return -1; const m = Math.max(l.wMm, l.hMm); return C.prices.tiersMm.findIndex(x => m <= x) }
+function tierYen(l) { const i = tierIdx(l); return i < 0 || C.prices.tierYen[i] == null ? null : C.prices.tierYen[i] }
 const fabricOf = pid => { const ps = D.prods[pid]; return ps.bring ? ps.fab : C.products[pid].color };
 function warnings(l, pid, view) {
   const w = [], vc = C.views[pid][view];
   if (outOfArea(l, vc)) w.push('w_out');
-  if (l.type === 'photo') w.push('w_photo'); else if (tierYen(l) == null) w.push('w_big');
+  if (l.type === 'photo') w.push('w_photo'); else if (tierIdx(l) < 0) w.push('w_big');
   if ((l.type === 'text' || l.type === 'motif') && Math.min(l.wMm, l.hMm) < 5) w.push('w_small');
   if ((l.type === 'text' || l.type === 'motif') && !D.prods[pid].bg[view] && Math.abs(U.lum(l.color) - U.lum(fabricOf(pid))) < .08) w.push('w_contrast');
   if (l.type === 'text') { const f = C.fonts.find(x => x.name === l.font); if (f && ((U.JP.test(l.text) && !f.scripts.includes('ja')) || (U.VI.test(l.text) && !f.scripts.includes('vi')))) w.push('w_glyph') }
@@ -1564,6 +1611,7 @@ async function addLayer(o, target) {
   const tg = target || { prod: S.prod, view: S.view };
   const l = await makeLayer(o, tg.prod, tg.view);
   D.prods[tg.prod].layers[tg.view].push(l); commit();
+  if (!AN.designStarted) { AN.designStarted = true; track('design_start', { product_id: tg.prod, view: tg.view }) }
   if (tg.prod === S.prod && tg.view === S.view) { S.sel = l.id; S.multi.clear(); renderStudio(); setPane('props', true) }
   else { renderStudio(); toast(t('t_up_ok', { view: tr(C.products[tg.prod].name) + ' · ' + viewName(tg.view) })) }
   return l;
@@ -1704,7 +1752,7 @@ function liveProps(l) {
   if (!l || l.id !== S.sel) return; const vc = VC(), k = vc.pxPerMm, [ax, ay] = originOf(vc);
   const set = (id, v) => { const e = document.getElementById(id); if (e && document.activeElement !== e) e.value = v };
   set('pW', l.wMm); set('pH', l.hMm); set('pX', Math.round((l.x - ax) / k)); set('pY', Math.round((l.y - ay) / k)); set('pRot', l.rot); set('pRotN', l.rot);
-  const p = tierYen(l), sEl = $('#pStitch'); if (sEl) sEl.textContent = p == null ? t('consult') : yen(p) + (C.prices.tierSample ? ' (' + t('tag_sample') + ')' : '');
+  const p = tierYen(l), sEl = $('#pStitch'); if (sEl) sEl.textContent = p == null ? t(tierIdx(l) >= 0 ? 'quote_req' : 'consult') : yen(p) + (C.prices.tierSample ? ' (' + t('tag_sample') + ')' : '');
   const w = $('#pWarn'); if (w) w.innerHTML = warnings(l, S.prod, S.view).map(k2 => `<p class="${isHard(k2) ? '' : 'info'}">${esc(t(k2))}</p>`).join('');
 }
 const pBox = $('#props'); let composing = false;
@@ -1763,25 +1811,26 @@ function calc(pid = S.prod, q = S.qty) {
   for (const v of p.views) for (const l of ps.layers[v]) {
     if (!l.visible) continue; count++;
     const lab = t('li_layer', { name: defName(l), view: viewName(v), w: l.wMm, h: l.hMm, q }), y = tierYen(l);
-    if (y == null) pend.push(lab.replace(/ × \d+$/, '') + ' — ' + t(l.type === 'photo' ? 'w_photo' : 'w_big'));
+    if (y == null) pend.push(lab.replace(/ × \d+$/, '') + ' — ' + t(l.type === 'photo' ? 'w_photo' : tierIdx(l) >= 0 ? 'quote_req' : 'w_big'));
     else { lines.push([lab, y * q, C.prices.tierSample ? 'sample' : '']); known += y * q; if (C.prices.tierSample) sample = true }
     if (l.type === 'logo') logos++; if (l.type === 'text' || l.type === 'motif') free = true;
   }
   if (free) lines.push([t('li_free'), 0, 'free']);
-  if (logos) { lines.push([t('li_logo', { n: logos }), C.prices.logoDesignYen * logos, C.prices.logoSample ? 'sample' : '']); known += C.prices.logoDesignYen * logos; if (C.prices.logoSample) sample = true }
+  if (logos && C.prices.logoDesignYen == null) pend.push(t('li_logo', { n: logos }) + ' — ' + t('quote_req'));
+  else if (logos) { lines.push([t('li_logo', { n: logos }), C.prices.logoDesignYen * logos, C.prices.logoSample ? 'sample' : '']); known += C.prices.logoDesignYen * logos; if (C.prices.logoSample) sample = true }
   const sh = shipYen(q); lines.push([t('li_ship', { q }), sh, C.prices.shipSample ? 'sample' : '']); known += sh; if (C.prices.shipSample) sample = true;
   return { q, lines, pend, known, logos, count, sample };
 }
 let lastTot = '';
-function totLabel(c) { return c.pend.length ? t('est_known') : c.sample ? t('est_ref') : t('est_total') }
+function totLabel(c) { return c.pend.length ? t('est_total_pending') : c.sample ? t('est_ref') : t('est_total') }
 function renderEst() {
   const c = calc(), tag = `<span class="stag">${esc(t('tag_sample'))}</span>`;
   $('#estLines').innerHTML = c.lines.map(([a, b, cls]) => `<tr class="${cls || ''}"><td>${esc(a)}</td><td>${cls === 'free' ? esc(t('free')) : yen(b)}${cls === 'sample' ? tag : ''}</td></tr>`).join('');
   $('#estPending').innerHTML = c.pend.length ? `<div class="pending"><strong>${esc(t('est_pending_h'))}</strong><ul>${c.pend.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-  const lbl = totLabel(c), v = yen(c.known); $('#totLbl').textContent = lbl;
+  const lbl = totLabel(c), v = c.pend.length ? t('quote_req') : yen(c.known); $('#totLbl').textContent = lbl;
   const tv = $('#totV'); if (v !== lastTot && !RM.matches && !drag) { tv.classList.add('tick'); setTimeout(() => tv.classList.remove('tick'), 160) }
-  tv.textContent = v; lastTot = v;
-  $('#estSample').textContent = c.sample ? t('est_sample') : '';
+  tv.textContent = v; tv.classList.toggle('tba', !!c.pend.length); lastTot = v;
+  $('#estSample').textContent = [c.pend.length && c.known ? t('est_known_sub', { v: yen(c.known) }) : '', c.sample ? t('est_sample') : '', taxNote()].filter(Boolean).join(' ');
   $$('[data-price-now]').forEach(e => e.textContent = v); $$('[data-price-lbl]').forEach(e => e.textContent = lbl);
   checkStale();
 }
@@ -1789,7 +1838,7 @@ const qtyIn = $('#qty');
 qtyIn.addEventListener('input', () => {
   const v = qtyIn.value.trim(), ok = /^\d+$/.test(v) && +v >= 1 && +v <= C.prices.qtyMax;
   S.qtyOk = ok; qtyIn.setAttribute('aria-invalid', !ok); const e = $('#qtyErr'); e.hidden = ok; e.textContent = t('qty_err', { m: C.prices.qtyMax });
-  if (ok) S.qty = +v; renderEst();
+  if (ok) S.qty = +v; renderEst(); nfSync();
 });
 
 /* ---------------- Upload ---------------- */
@@ -1842,13 +1891,14 @@ async function exportImage(fmt, all) {
   try {
     let cv;
     if (all) {
-      const vs = C.products[S.prod].views, n = vs.length, cols = n > 1 ? 2 : 1, rows = Math.ceil(n / cols), cell = 1024;
+      const vs = C.products[S.prod].views, n = vs.length, cols = n > 1 ? 2 : 1, rows = Math.ceil(n / cols), cell = Math.round(size / cols), fs = Math.round(28 * cell / 1024);
       cv = document.createElement('canvas'); cv.width = cols * cell; cv.height = rows * cell + 0; const ctx = cv.getContext('2d'); ctx.fillStyle = '#F7F6F2'; ctx.fillRect(0, 0, cv.width, cv.height);
-      for (let i = 0; i < n; i++) { const c = await renderViewToCanvas(S.prod, vs[i], 'png', cell); ctx.drawImage(c, (i % cols) * cell, Math.floor(i / cols) * cell); ctx.fillStyle = '#62625F'; ctx.font = '600 28px "Be Vietnam Pro", "Noto Sans JP", sans-serif'; ctx.fillText(viewName(vs[i]), (i % cols) * cell + 28, Math.floor(i / cols) * cell + 48) }
+      for (let i = 0; i < n; i++) { const c = await renderViewToCanvas(S.prod, vs[i], 'png', cell); ctx.drawImage(c, (i % cols) * cell, Math.floor(i / cols) * cell); ctx.fillStyle = '#62625F'; ctx.font = `600 ${fs}px "Be Vietnam Pro", "Noto Sans JP", sans-serif`; ctx.fillText(viewName(vs[i]), (i % cols) * cell + fs, Math.floor(i / cols) * cell + fs * 1.7) }
     } else cv = await renderViewToCanvas(S.prod, S.view, fmt, size);
     const mime = fmt === 'png' || all ? 'image/png' : 'image/jpeg', url = cv.toDataURL(mime, .92);
     const name = `saigon-stitch_${S.prod}_${all ? 'all' : S.view}_${stamp()}.${mime === 'image/png' ? 'png' : 'jpg'}`;
     const box = document.createElement('div'); box.innerHTML = `<img alt="${esc(tr(C.products[S.prod].name) + ' ' + (all ? t('ex_all') : viewName(S.view)))}" src="${url}"><p><a class="btn pri" download="${name}" href="${url}">${esc(t('exp_dl'))} (${cv.width}×${cv.height})</a></p><p class="hint">${esc(t('exp_hint'))}</p>`;
+    track('design_export', { product_id: S.prod, format: mime === 'image/png' ? 'png' : 'jpeg', resolution: String(size) });
     await dialog(t('exp_h'), box, [['close', t('close')]]);
   } catch (e) { console.error(e); toast(t('t_export_fail'), { err: true }) }
   finally { b.disabled = false; b.textContent = old }
@@ -1865,6 +1915,7 @@ function designJSON() {
   return out;
 }
 function exportJSON() {
+  track('design_export', { product_id: S.prod, format: 'json', resolution: 'none' });
   const blob = new Blob([JSON.stringify(designJSON(), null, 1)], { type: 'application/json' }), url = URL.createObjectURL(blob); (window.__ssBlobs = window.__ssBlobs || {})[url] = blob;
   const box = document.createElement('div'); box.innerHTML = `<p><a class="btn pri" download="saigon-stitch-design_${stamp()}.json" href="${url}">${esc(t('exp_dl'))} (JSON, ${(blob.size / 1024).toFixed(0)} KB)</a></p><p class="hint">${esc(t('exp_json_hint'))}</p>`;
   dialog(t('ex_json'), box, [['close', t('close')]]).then(() => setTimeout(() => URL.revokeObjectURL(url), 60000));
@@ -1882,7 +1933,7 @@ async function sanitize(obj) {
     if (C.products[pid].supply !== 'own') p.bring = !!s.bring;
     if (U.HEX.test(s.fab)) p.fab = s.fab;
     for (const v of C.products[pid].views) {
-      if (s.bg && assets[s.bg[v]]) p.bg[v] = s.bg[v];
+      if (s.bg && typeof s.bg[v] === 'string' && Object.hasOwn(assets, s.bg[v])) p.bg[v] = s.bg[v];
       const arr = (s.layers && Array.isArray(s.layers[v])) ? s.layers[v].slice(0, 40) : [];
       for (const x of arr) {
         if (!x || !LTYPES.includes(x.type)) continue;
@@ -1890,21 +1941,23 @@ async function sanitize(obj) {
         const l = { id: uid(), type: x.type, name: String(x.name || '').slice(0, 40), x: cl(fin(x.x, 300), 0, 600), y: cl(fin(x.y, 300), 0, 600), rot: cl(Math.round(fin(x.rot, 0)), -180, 180), wMm: cl(fin(x.wMm, 40), 3, 600), hMm: cl(fin(x.hMm, 40), 3, 600), ratio: x.ratio !== false, locked: !!x.locked, visible: x.visible !== false, fit: !!x.fit };
         if (l.type === 'text' || l.type === 'motif') { const st0 = x.stitch || {}; l.stitch = { type: STYPES.includes(st0.type) ? st0.type : 'satin', angle: cl(fin(st0.angle, l.type === 'motif' ? 58 : 35), 0, 180), density: cl(fin(st0.density, 1), .6, 1.6), sheen: cl(fin(st0.sheen, .6), 0, 1), depth: cl(fin(st0.depth, .5), 0, 1) } }
         if (l.type === 'text') { l.text = String(x.text || '').split('\n').slice(0, C.text.maxLines).map(s2 => graphemes(s2).slice(0, C.text.maxGraphemes).join('')).join('\n') || 'Name'; l.font = C.fonts.some(f => f.name === x.font) ? x.font : 'Dancing Script'; l.color = U.HEX.test(x.color) ? x.color : '#FFFFFF'; l.vert = !!x.vert; l.align = ['left', 'center', 'right'].includes(x.align) ? x.align : 'center'; l.ls = cl(fin(x.ls, 0), -10, 40); l.lh = cl(fin(x.lh, 1.15), .8, 2); l.bold = !!x.bold; l.italic = !!x.italic; l.shape = ['straight', 'arch', 'circle'].includes(x.shape) ? x.shape : 'straight'; l.curve = cl(fin(x.curve, 40), -100, 100) }
-        else if (l.type === 'motif') { if (!C.motifs[x.motif]) continue; l.motif = x.motif; l.color = U.HEX.test(x.color) ? x.color : '#FFFFFF' }
-        else { if (!assets[x.asset]) continue; l.asset = x.asset; l.ar = cl(fin(x.ar, 1), .02, 50) }
+        else if (l.type === 'motif') { if (typeof x.motif !== 'string' || !Object.hasOwn(C.motifs, x.motif)) continue; l.motif = x.motif; l.color = U.HEX.test(x.color) ? x.color : '#FFFFFF' }
+        else { if (typeof x.asset !== 'string' || !Object.hasOwn(assets, x.asset)) continue; l.asset = x.asset; l.ar = cl(fin(x.ar, 1), .02, 50) }
         p.layers[v].push(l);
       }
     }
   }
-  return { d, assets, cur: obj.current };
+  const q0 = obj.quoteSnapshot && obj.quoteSnapshot.qty, qty = Number.isInteger(q0) && q0 >= 1 && q0 <= C.prices.qtyMax ? q0 : null;
+  return { d, assets, cur: obj.current, qty };
 }
 async function applyLoaded(r) {
   Object.assign(A, r.assets); D = r.d;
   const fonts = new Set(); for (const pid in D.prods) for (const v in D.prods[pid].layers) D.prods[pid].layers[v].forEach(l => l.type === 'text' && fonts.add(l.font));
   await Promise.all([...fonts].map(f => U.fontLoad(f)));
   for (const pid in D.prods) for (const v in D.prods[pid].layers) D.prods[pid].layers[v].forEach(l => measure(l));
-  if (r.cur && C.products[r.cur.product] && C.products[r.cur.product].views.includes(r.cur.view)) { S.prod = r.cur.product; S.view = r.cur.view }
-  S.sel = null; S.multi.clear(); commit(); renderStudio();
+  if (r.cur && typeof r.cur.product === 'string' && Object.hasOwn(C.products, r.cur.product) && C.products[r.cur.product].views.includes(r.cur.view)) { S.prod = r.cur.product; S.view = r.cur.view }
+  if (r.qty) { S.qty = r.qty; S.qtyOk = true; qtyIn.value = r.qty; qtyIn.removeAttribute('aria-invalid'); $('#qtyErr').hidden = true }
+  S.sel = null; S.multi.clear(); commit(); renderStudio(); renderEst();
 }
 $('#impJson').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -1918,7 +1971,7 @@ const DB = {
   async op(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('drafts', mode), q = fn(tx.objectStore('drafts')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error) }) },
   put(v) { return this.op('readwrite', s => s.put(v, 'current')) }, get() { return this.op('readonly', s => s.get('current')) }, del() { return this.op('readwrite', s => s.delete('current')) }
 };
-async function saveDraft() { try { await DB.put({ schemaVersion: 3, savedAt: Date.now(), design: JSON.parse(JSON.stringify(D)), assets: usedAssets(D), current: { product: S.prod, view: S.view } }); toast(t('t_saved')) } catch (e) { toast(t('t_save_fail'), { err: true }) } }
+async function saveDraft() { try { await DB.put({ schemaVersion: 3, savedAt: Date.now(), design: JSON.parse(JSON.stringify(D)), assets: usedAssets(D), current: { product: S.prod, view: S.view }, quoteSnapshot: { qty: S.qty } }); toast(t('t_saved')) } catch (e) { toast(t('t_save_fail'), { err: true }) } }
 async function openDraft() { try { const v = await DB.get(); if (!v) { toast(t('t_nodraft')); return } await applyLoaded(await sanitize(v)); toast(t('t_restored')) } catch (e) { toast(t('t_import_bad'), { err: true }) } }
 async function clearDraft() { try { await DB.del(); toast(t('t_cleared')) } catch (e) { toast(t('t_save_fail'), { err: true }) } }
 
@@ -1939,8 +1992,46 @@ async function applyStyle(s) { const lays = s.layers.map(o => styleLayerPos(o, s
 
 /* ---------------- Báo giá (B01, B02, B05, B06, B07) ---------------- */
 function nearestPos(l, vc) { let best = null, bd = 1e9; for (const p of vc.pos) { const d = Math.hypot(p[1] - l.x, p[2] - l.y); if (d < bd) { bd = d; best = p[0] } } return best ? t(best) : '' }
-const quoteSig = () => JSON.stringify([S.prod, S.qty, S.qtyOk, D.prods[S.prod], $('#note').value.trim(), L]);
-function onDesignChanged() { checkStale() }
+const quoteSig = () => JSON.stringify([S.prod, S.qty, S.qtyOk, D.prods[S.prod], $('#note').value.trim(), L, S.method, ...['#qName', '#qContact', '#qSizes', '#qPref'].map(q => $(q).value.trim())]);
+function onDesignChanged() { checkStale(); nfSync() }
+/* ---------------- Analytics (V4) — TẮT mặc định ----------------
+   Chỉ gửi đi khi: C.analytics.enabled = true, measurementId dạng G-XXXX thật, và khách bấm 「許可する」.
+   Tên sự kiện và giá trị tham số đều theo danh sách cho phép; không bao giờ gửi tên, email, nội dung thêu, ảnh, JSON. */
+const AN_EVENTS = { view_item: ['product_id', 'category'], studio_open: ['product_id', 'language'], design_start: ['product_id', 'view'], design_export: ['product_id', 'format', 'resolution'], quote_created: ['product_id', 'quote_status'], quote_submit_attempt: ['product_id', 'language'], quote_submit_success: ['product_id', 'language'], quote_submit_error: ['error_category'], contact_click: ['channel'] };
+const AN_VALUES = { product_id: PIDS, category: ['shop', 'own'], language: ['ja', 'vi', 'en'], view: [...new Set(PIDS.flatMap(id => C.products[id].views))], format: ['png', 'jpeg', 'json'], resolution: ['2048', '4096', 'none'], quote_status: ['pending', 'estimated'], error_category: ['network', 'http_4xx', 'http_5xx', 'unverified', 'too_big', 'other'], channel: ['email', 'line', 'other'] };
+const AN = { log: [], loaded: false, designStarted: false, studioSeen: false };
+function anConsent() { try { return localStorage.getItem('ss_consent') } catch (e) { return null } }
+function anReady() { const a = C.analytics; return !!(a && a.enabled && /^G-[A-Z0-9]{6,12}$/.test(a.measurementId || '')) }
+function anActive() { return anReady() && anConsent() === 'granted' }
+function track(ev, params) {
+  const keys = AN_EVENTS[ev]; if (!keys) return; const clean = {};
+  for (const k of keys) { const v = params && params[k]; if (v == null) continue; const sv = String(v); if (AN_VALUES[k].includes(sv)) clean[k] = sv }
+  AN.log.push([ev, clean]); if (AN.log.length > 200) AN.log.shift();
+  if (anActive() && AN.loaded && typeof window.gtag === 'function') window.gtag('event', ev, clean);
+}
+function anLoad() {
+  if (AN.loaded || !anActive()) return; AN.loaded = true; const id = C.analytics.measurementId;
+  window['ga-disable-' + id] = false; window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments) };
+  window.gtag('js', new Date()); window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(sc);
+}
+function anSet(v) { try { localStorage.setItem('ss_consent', v) } catch (e) {} const b = $('#ckBar'); if (b) b.hidden = true; if (v === 'granted') anLoad(); else if (anReady()) window['ga-disable-' + C.analytics.measurementId] = true }
+function anBanner(force) {
+  if (!anReady()) return; let b = $('#ckBar');
+  if (!b) { b = document.createElement('div'); b.id = 'ckBar'; b.className = 'ckbar'; b.setAttribute('role', 'region'); b.innerHTML = `<p id="ckTxt"></p><div class="row gap-s"><button type="button" class="btn sm pri" id="ckYes"></button><button type="button" class="btn sm" id="ckNo"></button></div>`; document.body.appendChild(b); $('#ckYes').addEventListener('click', () => anSet('granted')); $('#ckNo').addEventListener('click', () => anSet('denied')) }
+  $('#ckTxt').textContent = t('ck_text'); $('#ckYes').textContent = t('ck_yes'); $('#ckNo').textContent = t('ck_no'); b.setAttribute('aria-label', t('ck_settings'));
+  b.hidden = !(force || anConsent() === null);
+}
+function anLegal() {
+  if (!anReady()) return; const f = $('#legal'); if (!f) return;
+  if (!$('#ckOpen')) { const li = document.createElement('li'); li.innerHTML = '<button type="button" class="linkbtn" id="ckOpen"></button>'; f.appendChild(li); $('#ckOpen').addEventListener('click', () => anBanner(true)) }
+  $('#ckOpen').textContent = t('ck_settings'); const b = $('#ckBar'); if (b && !b.hidden) anBanner(true);
+}
+function anInit() {
+  if (anReady()) { anBanner(false); anLoad(); anLegal() }
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href') || ''; if (h.startsWith('mailto:')) track('contact_click', { channel: 'email' }); else if (/^https:\/\/line\.me\//.test(h)) track('contact_click', { channel: 'line' }) }, true);
+  const sEl = $('#studio'); if (sEl && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting) && !AN.studioSeen) { AN.studioSeen = true; track('studio_open', { product_id: S.prod, language: I.langs[L] }); io.disconnect() } }, { threshold: .3 }); io.observe(sEl) }
+}
 function checkStale() {
   const rv = $('#review'); if (!rv || rv.hidden || !S.quoteSig) return;
   const stale = S.quoteSig !== quoteSig(); rv.classList.toggle('stale', stale); $('#qStale').hidden = !stale;
@@ -1966,13 +2057,14 @@ function quoteText(f) {
   if ($('#note').value.trim()) out.push('', `${t('note_h')}: ${$('#note').value.trim()}`);
   out.push('', ...c.lines.map(([a, b, cls]) => `${a}: ${cls === 'free' ? t('free') : yen(b)}${cls === 'sample' ? ' (' + t('tag_sample') + ')' : ''}`));
   if (c.pend.length) out.push(`${t('est_pending_h')}:`, ...c.pend.map(x => ' - ' + x));
-  out.push(`${totLabel(c)}: ${yen(c.known)}`);
+  out.push(c.pend.length ? `${totLabel(c)}: ${t('quote_req')}` + (c.known ? ` (${t('est_known_sub', { v: yen(c.known) })})` : '') : `${totLabel(c)}: ${yen(c.known)}`);
   if (c.sample) out.push(t('est_sample'));
-  out.push(t('cal_note'), '', t('q_attach'));
+  out.push(taxNote(), t('cal_note'), '', t('q_attach'));
   return out.join('\n');
 }
+const SEND_MAX = 1800;
 function setMethod(m) { S.method = m; $$('#qMethod [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); const i = $('#qContact'); i.placeholder = t('ph_' + m); i.type = m === 'email' ? 'email' : m === 'phone' || m === 'zalo' ? 'tel' : 'text'; i.autocomplete = m === 'email' ? 'email' : m === 'phone' ? 'tel' : 'off'; $('#qContactErr').hidden = true; i.removeAttribute('aria-invalid') }
-$('#qMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) setMethod(b.dataset.m) });
+$('#qMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { setMethod(b.dataset.m); checkStale() } });
 function buildQuote() {
   const f = { name: $('#qName').value.trim(), method: S.method, contact: $('#qContact').value.trim(), sizes: $('#qSizes').value.trim(), pref: $('#qPref').value.trim() };
   const errs = []; const setErr = (inp, el, msg) => { inp.setAttribute('aria-invalid', !!msg); el.hidden = !msg; el.textContent = msg || ''; if (msg) errs.push(inp) };
@@ -1990,16 +2082,81 @@ function buildQuote() {
   if (others.length) warn.push(t('q_other', { list: others.join('、') }));
   $('#rvWarn').innerHTML = `<p class="hint">${esc(t('q_for', { p: tr(C.products[S.prod].name) }))}</p><div class="rv-warn"><strong>${esc(t('q_warn_h'))}</strong><ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
   const txt = quoteText(f); $('#qText').value = txt;
-  $('#qMail').href = `mailto:${C.shop.email}?subject=${encodeURIComponent(t('qt_title'))}&body=${encodeURIComponent(txt.slice(0, 1800))}`;
-  $('#qLine').href = `https://line.me/R/msg/text/?${encodeURIComponent(txt.slice(0, 1800))}`;
+  // B10: không cắt giữa chừng. Nếu quá dài cho URL, mở app với lời nhắn ngắn và tự chép toàn văn vào clipboard khi bấm.
+  const long = txt.length > SEND_MAX, body = long ? t('q_long_body') : txt; S.quoteLong = long;
+  $('#qMail').href = `mailto:${C.shop.email}?subject=${encodeURIComponent(t('qt_title'))}&body=${encodeURIComponent(body)}`;
+  $('#qLine').href = `https://line.me/R/msg/text/?${encodeURIComponent(body)}`;
+  $('#qLong').hidden = !long;
   $('#qLineHint').textContent = t('q_line_hint', { line: C.shop.line, zalo: C.shop.zalo });
+  track('quote_created', { product_id: S.prod, quote_status: calc().pend.length ? 'pending' : 'estimated' });
   S.quoteSig = quoteSig(); const rv = $('#review'); rv.hidden = false; rv.classList.remove('stale'); $('#qStale').hidden = true; $$('#review [data-send]').forEach(b => { b.removeAttribute('disabled'); b.setAttribute('aria-disabled', 'false') });
   return true;
 }
 $('#qForm').addEventListener('submit', ev => { ev.preventDefault(); if (buildQuote()) { const rv = $('#review'); rv.focus({ preventScroll: true }); rv.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }) } });
 $('#qRegen').addEventListener('click', () => buildQuote());
 $('#note').addEventListener('input', checkStale);
-$('#review').addEventListener('click', e => { const a = e.target.closest('[data-send]'); if (a && (a.hasAttribute('disabled') || $('#review').classList.contains('stale'))) e.preventDefault() });
+$('#qForm').addEventListener('input', checkStale);
+/* ---------------- Form báo giá (Netlify Forms, YC-007 P1 / B15) ---------------- */
+const nfF = $('#nfForm'), REF_MAX = 4 * 1024 * 1024, REF_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+let nfBusy = false, nfSentSig = null;
+const nfSig = () => JSON.stringify([...new FormData(nfF)].filter(([k]) => k !== 'request-id' && k !== 'design-preview').map(([k, v]) => [k, typeof v === 'string' ? v : v.name + v.size]).concat([[JSON.stringify(D.prods[S.prod])]]));
+function nfSync() {
+  if (!nfF) return; const pid = S.prod, p = C.products[pid], ps = D.prods[pid], cont = [], pos = [], size = [];
+  for (const v of p.views) for (const l of ps.layers[v]) {
+    if (!l.visible) continue; const vc = C.views[pid][v];
+    cont.push(l.type === 'text' ? `“${l.text.replace(/\n/g, ' / ')}” ${l.font} ${l.color}` : l.type === 'motif' ? `${tr(C.motifs[l.motif].name)} ${l.color}` : t('el_' + l.type));
+    pos.push(`${viewName(v)} ${nearestPos(l, vc)}`); size.push(`${l.wMm}×${l.hMm}`);
+  }
+  const val = { nfProduct: `${tr(p.name)}（${p.supply === 'own' || ps.bring ? t('nf_own') : t('nf_shopb')}）`, nfQty: S.qtyOk ? S.qty : '', nfContent: cont.join('\n'), nfPos: pos.join(' / '), nfSize: size.join(' / ') };
+  for (const id in val) { const el = $('#' + id); if (!el.dataset.touched) el.value = val[id] }
+  $('#nfLang').value = I.langs[L]; nfState();
+}
+function nfState() { const b = $('#nfSend'); if (nfBusy) return; const sent = nfSentSig && nfSentSig === nfSig(); b.disabled = !!sent; b.textContent = t(sent ? 'nf_sent' : 'nf_send') }
+nfF.addEventListener('input', e => { if (e.target.hasAttribute('data-nf')) e.target.dataset.touched = '1'; nfState() });
+nfF.addEventListener('change', nfState);
+async function nfPreview() {
+  const pid = S.prod, views = C.products[pid].views.filter(v => D.prods[pid].layers[v].some(l => l.visible)), vs = views.length ? views : [S.view];
+  const cols = vs.length > 1 ? 2 : 1, rows = Math.ceil(vs.length / cols), cell = 800, cv = document.createElement('canvas'); cv.width = cols * cell; cv.height = rows * cell;
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#F7F6F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < vs.length; i++) { const c = await renderViewToCanvas(pid, vs[i], 'jpeg', cell, 'emb'); ctx.drawImage(c, (i % cols) * cell, Math.floor(i / cols) * cell); ctx.fillStyle = '#62625F'; ctx.font = '600 22px sans-serif'; ctx.fillText(viewName(vs[i]), (i % cols) * cell + 20, Math.floor(i / cols) * cell + 36) }
+  return new Promise(res => cv.toBlob(b => res(b), 'image/jpeg', .85));
+}
+// V4: kiểm tra chữ ký tệp thật (không tin phần mở rộng/MIME do trình duyệt đoán).
+async function imgMagic(f) { try { const b = new Uint8Array(await f.slice(0, 12).arrayBuffer()), h = (...a) => a.every((x, i) => b[i] === x); return h(0x89, 0x50, 0x4E, 0x47) || h(0xFF, 0xD8, 0xFF) || (h(0x52, 0x49, 0x46, 0x46) && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) } catch (e) { return false } }
+const nfId = () => { const d = new Date(), p = n => String(n).padStart(2, '0'), r = new Uint8Array(4); crypto.getRandomValues(r); return `Q-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${[...r].map(x => (x % 36).toString(36)).join('').toUpperCase()}` };
+nfF.addEventListener('submit', async ev => {
+  ev.preventDefault(); if (nfBusy) return;
+  const em = $('#nfEmail'), ee = $('#nfEmailErr'), er = $('#nfErr'), fe = $('#nfRefErr'), f = $('#nfRef').files[0];
+  const ce = U.validContact('email', em.value); em.setAttribute('aria-invalid', !!ce); ee.hidden = !ce; ee.textContent = ce ? t(ce === 'empty' ? 'q_err_contact' : ce) : '';
+  const fErr = !!f && (!REF_TYPES.includes(f.type) || f.size > REF_MAX || !(await imgMagic(f))); fe.hidden = !fErr; fe.textContent = fErr ? t('nf_err_file') : '';
+  const noContent = !$('#nfContent').value.trim() && !$('#nfNote').value.trim(); er.hidden = !noContent; er.textContent = noContent ? t('nf_err_content') : '';
+  if (ce) { em.focus(); return } if (fErr || noContent) return;
+  const b = $('#nfSend'); nfBusy = true; b.disabled = true; b.textContent = t('nf_sending'); $('#nfOk').hidden = true;
+  try {
+    const id = nfId(); $('#nfReq').value = id; const fd = new FormData(nfF);
+    const QF = C.quoteForm, pv = await nfPreview().catch(() => null), refB = f ? f.size : 0;
+    if (pv && refB + pv.size <= QF.maxTotalBytes) fd.set('design-preview', pv, `${id}.jpg`);
+    else if (refB > QF.maxTotalBytes) { const e = new Error('too_big'); e.cat = 'too_big'; throw e }
+    track('quote_submit_attempt', { product_id: S.prod, language: I.langs[L] });
+    // V4: HTTP 200 chưa đủ. Chỉ báo thành công khi Netlify trả về đúng trang xác nhận (có dấu successMarker).
+    let r; try { r = await fetch(QF.successPath, { method: 'POST', body: fd }) } catch (e0) { const e = new Error('network'); e.cat = 'network'; throw e }
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.cat = 'http_' + (r.status >= 500 ? '5xx' : '4xx'); throw e }
+    const body = await r.text().catch(() => '');
+    if (!body.includes(QF.successMarker)) { const e = new Error('unverified'); e.cat = 'unverified'; throw e }
+    nfSentSig = nfSig(); const ok = $('#nfOk'); ok.textContent = t('nf_ok', { id }); ok.hidden = false; ok.focus();
+    track('quote_submit_success', { product_id: S.prod, language: I.langs[L] });
+  } catch (e) {
+    const cat = e && e.cat || 'other'; er.textContent = t(cat === 'unverified' ? 'nf_unverified' : cat === 'too_big' ? 'nf_too_big' : 'nf_err'); er.hidden = false;
+    track('quote_submit_error', { error_category: cat });
+  }
+  finally { nfBusy = false; nfState() }
+});
+
+$('#review').addEventListener('click', e => {
+  const a = e.target.closest('[data-send]'); if (!a) return;
+  if (a.hasAttribute('disabled') || $('#review').classList.contains('stale')) { e.preventDefault(); return }
+  if (S.quoteLong && a.tagName === 'A') { const v = $('#qText').value; if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => toast(t('q_long_copied')), () => toast(t('t_copy_fail'), { err: true })); else toast(t('t_copy_fail'), { err: true }) }
+});
 $('#qCopy').addEventListener('click', async () => {
   if ($('#review').classList.contains('stale')) return;
   const ta = $('#qText');
@@ -2071,7 +2228,7 @@ if (window.visualViewport) { visualViewport.addEventListener('resize', vv); visu
 
 /* ---------------- Studio: render & nút ---------------- */
 function renderStudio(fade) { renderProdSeg(); renderViews(); drawCanvas(fade); renderLayers(); renderProps(); renderEst(); updUndo() }
-$('#prodSeg').addEventListener('click', e => { const b = e.target.closest('[data-prod]'); if (!b || b.dataset.prod === S.prod) return; S.prod = b.dataset.prod; S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); onDesignChanged() });
+$('#prodSeg').addEventListener('click', e => { const b = e.target.closest('[data-prod]'); if (!b || b.dataset.prod === S.prod) return; S.prod = b.dataset.prod; track('view_item', { product_id: S.prod, category: C.products[S.prod].supply }); S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); onDesignChanged() });
 $('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b || b.dataset.view === S.view) return; S.view = b.dataset.view; S.sel = null; S.multi.clear(); autoView(); renderStudio(true) });
 $('#bring').addEventListener('change', e => { if (C.products[S.prod].supply === 'own') return; P().bring = e.target.checked; commit(); renderStudio() });
 $('#fabric').addEventListener('click', e => { const b = e.target.closest('[data-fab]'); if (!b) return; P().fab = b.dataset.fab; commit(); renderStudio() });
@@ -2122,7 +2279,7 @@ const heroBox = $('#heroArt');
 heroBox.addEventListener('pointermove', e => { if (RM.matches || COARSE.matches) return; const r = heroBox.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, g = $('#heroPar'); if (g) g.setAttribute('transform', `translate(${(x * 12).toFixed(1)} ${(y * 12).toFixed(1)})`) });
 heroBox.addEventListener('pointerleave', () => { const g = $('#heroPar'); if (g) g.setAttribute('transform', '') });
 
-/* ---------------- Trang: collection, gallery, before/after ---------------- */
+/* ---------------- Trang: collection, gallery ---------------- */
 function prodArt(id, v, col) { const vc = C.views[id][v]; return (vc.img && imgOk[vc.img]) ? `<image href="${esc(vc.img)}" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>` : C.svg[vc.svg].replace(/"F"/g, `"${col || C.products[id].color}"`) }
 function renderCollection() {
   $('#collCards').innerHTML = PIDS.map(id => {
@@ -2132,7 +2289,7 @@ function renderCollection() {
   }).join('');
   observeReveal();
 }
-$('#collCards').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; S.prod = b.dataset.open; S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); $('#studio').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }) });
+$('#collCards').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; S.prod = b.dataset.open; track('view_item', { product_id: S.prod, category: C.products[S.prod].supply }); S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); $('#studio').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }) });
 async function styleSvg(s, ctx) {
   const vc = C.views[s.product][s.view], k = vc.pxPerMm, lays = [];
   for (const o of s.layers) { const l = await makeLayer(Object.assign({ id: uid() }, styleLayerPos(o, s.product, s.view)), s.product, s.view).catch(() => null); if (l) lays.push(l) }
@@ -2149,15 +2306,6 @@ async function renderGallery() {
   $('#styleGrid').innerHTML = out.join(''); observeReveal();
 }
 $('#styleGrid').addEventListener('click', e => { const b = e.target.closest('[data-style]'); if (b) applyStyle(C.styles.find(s => s.id === b.dataset.style)) });
-async function renderBA() {
-  const s = C.styles.find(x => x.id === 'luxury') || C.styles[0], r = await styleSvg(s, 'ba'), d = C.svg[r.vc.svg].replace(/"F"/g, `"${s.fabric}"`);
-  const base = `<rect x="-300" y="-300" width="1200" height="1200" fill="#ECE8E1"/><g>${d}</g>`;
-  $('#baBefore').innerHTML = `<svg viewBox="${r.vb}" aria-hidden="true">${base}</svg>`;
-  $('#baAfter').innerHTML = `<svg viewBox="${r.vb}" aria-hidden="true">${base}${r.body}</svg>`;
-  setBA(+$('#baRange').value);
-}
-function setBA(v) { $('#baAfter').style.clipPath = `inset(0 0 0 ${v}%)`; $('#baHandle').style.left = v + '%' }
-$('#baRange').addEventListener('input', e => setBA(+e.target.value));
 
 /* ---------------- Trang: font, giá, FAQ, chân trang ---------------- */
 let fnFilter = 'all', fnColor = '#FFFFFF';
@@ -2185,14 +2333,15 @@ $('#fnGrid').addEventListener('click', async e => {
 });
 function renderPrices() {
   const pr = C.prices, tag = s => s ? ` <span class="stag">${esc(t('tag_sample'))}</span>` : '';
-  $('#tierT').innerHTML = pr.tiersMm.map((m, i) => `<tr><td>${esc(t('up_to', { n: m / 10 }))}</td><td class="n">${yen(pr.tierYen[i])}${tag(pr.tierSample)}</td></tr>`).join('') + `<tr><td>${esc(t('over30'))}</td><td class="n">${esc(t('consult'))}</td></tr>`;
-  $('#desT').innerHTML = `<tr><td>${esc(t('r_text'))}</td><td class="n free">${esc(t('free'))}</td></tr><tr><td>${esc(t('r_motif'))}</td><td class="n free">${esc(t('free'))}</td></tr><tr><td>${esc(t('r_logo'))}</td><td class="n">${yen(pr.logoDesignYen)}${tag(pr.logoSample)}</td></tr><tr><td>${esc(t('r_photo'))}</td><td class="n">${esc(t('consult'))}</td></tr>`;
+  $('#tierT').innerHTML = pr.tiersMm.map((m, i) => `<tr><td>${esc(t('up_to', { n: m / 10 }))}</td><td class="n">${pr.tierYen[i] == null ? esc(t('quote_req')) : yen(pr.tierYen[i]) + tag(pr.tierSample)}</td></tr>`).join('') + `<tr><td>${esc(t('over30'))}</td><td class="n">${esc(t('consult'))}</td></tr>`;
+  $('#desT').innerHTML = `<tr><td>${esc(t('r_text'))}</td><td class="n free">${esc(t('free'))}</td></tr><tr><td>${esc(t('r_motif'))}</td><td class="n free">${esc(t('free'))}</td></tr><tr><td>${esc(t('r_logo'))}</td><td class="n">${pr.logoDesignYen == null ? esc(t('quote_req')) : yen(pr.logoDesignYen) + tag(pr.logoSample)}</td></tr><tr><td>${esc(t('r_photo'))}</td><td class="n">${esc(t('consult'))}</td></tr>`;
   $('#bodyT').innerHTML = PIDS.map(id => { const p = C.products[id]; return `<tr><td>${esc(tr(p.name))}</td><td class="n">${esc(p.supply === 'own' ? t('tag_own') : p.bodyYen == null ? t('tba') : yen(p.bodyYen))}</td></tr>` }).join('');
   $('#shipT').innerHTML = [1, 2, 3].map(q => `<tr><td>${esc(t('s' + q))}</td><td class="n">${yen(shipYen(q))}${tag(pr.shipSample)}</td></tr>`).join('');
   const b = C.products.tee.bodyYen, s = pr.tierYen[0], sh = shipYen(1);
-  $('#example').textContent = t('pr_example', { b: yen(b), s: yen(s), sh: yen(sh), t: yen(b + s + sh) });
-  $('#prSample').textContent = (pr.tierSample || pr.logoSample) ? t('est_sample') : '';
+  $('#example').textContent = s == null ? t('pr_example_tba', { b: yen(b), sh: yen(sh) }) : t('pr_example', { b: yen(b), s: yen(s), sh: yen(sh), t: yen(b + s + sh) });
+  $('#prSample').textContent = [(pr.tierSample || pr.logoSample) ? t('est_sample') : '', taxNote()].filter(Boolean).join(' ');
 }
+function taxNote() { return C.prices.taxStatus === 'included' ? t('tax_incl') : t('tax_note') }
 function renderFaq() { $('#faqs').innerHTML = I.faq.map(([q, a]) => `<details><summary>${esc(tr(q))}</summary><p>${esc(tr(a))}</p></details>`).join('') }
 function renderHow() { $('#howList').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(i => `<li class="reveal"><span class="hn">${String(i).padStart(2, '0')}</span><h3>${esc(t('hw' + i))}</h3><p>${esc(t('hw' + i + 'd'))}</p></li>`).join(''); observeReveal() }
 function renderLegal() { const L2 = C.shop.legal; $('#legal').innerHTML = [['tokushoho', 'l_tokushoho'], ['privacy', 'l_privacy'], ['returns', 'l_returns']].map(([k, key]) => L2[k] ? `<li><a href="${esc(L2[k])}">${esc(t(key))}</a></li>` : `<li><span>${esc(t(key))}</span> <span class="pend">${esc(t('l_pending'))}</span></li>`).join('') }
@@ -2207,8 +2356,9 @@ function applyLang() {
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lang === L));
   $('#menuBtn').setAttribute('aria-label', t('menu'));
   if (!S.qtyOk) $('#qtyErr').textContent = t('qty_err', { m: C.prices.qtyMax });
-  setMethod(S.method); renderLibrary(); renderStudio(); renderCollection(); renderFonts(); renderGallery(); renderBA(); renderPrices(); renderFaq(); renderHow(); renderLegal();
+  setMethod(S.method); renderLibrary(); renderStudio(); renderCollection(); renderFonts(); renderGallery(); renderPrices(); renderFaq(); renderHow(); renderLegal(); anLegal();
   if (!$('#review').hidden) $('#review').hidden = true; S.quoteSig = null;
+  nfSync();
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { L = +b.dataset.lang; try { localStorage.setItem('ss_lang', L) } catch (e) {} applyLang() }));
 
@@ -2228,16 +2378,16 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(
 
 /* ---------------- Khởi động ---------------- */
 try { const s = localStorage.getItem('ss_lang'); if (s !== null && /^[012]$/.test(s)) L = +s } catch (e) {}
-preloadConfigImages(); setViewBox(); applyLang(); renderHero(); observeReveal(); $('#studioEl').dataset.pane = 'add'; $$('#stTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.pane === 'add')); autoView(); vv();
+preloadConfigImages(); setViewBox(); applyLang(); anInit(); renderHero(); observeReveal(); $('#studioEl').dataset.pane = 'add'; $$('#stTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.pane === 'add')); autoView(); vv();
 snap = JSON.stringify(D); updUndo();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
   for (const pid in D.prods) for (const v in D.prods[pid].layers) D.prods[pid].layers[v].forEach(l => { if (l.type === 'text') { measure(l); if (l.fit && l.ratio) l.wMm = l.hMm * l.bw / l.bh; clampSize(l, C.views[pid][v]) } });
-  snap = JSON.stringify(D); renderStudio(); renderFonts(); renderGallery(); renderBA();
+  snap = JSON.stringify(D); renderStudio(); renderFonts(); renderGallery();
 });
 DB.get().then(v => { if (v) toast(t('draft_found'), { action: { label: t('draft_restore'), fn: openDraft } }) }).catch(() => {});
 addEventListener('resize', () => { if (!isMobile() && S.sheet) closeSheet() });
 /* Móc kiểm thử (chỉ đọc state và gọi hàm; không chứa dữ liệu nhạy cảm) */
-window.__SS = { S, get D() { return D }, A, calc, tierYen, warnings, outOfArea, undo, redo, commit, addLayer, renderStudio, sanitize, applyLoaded, renderViewToCanvas, H, align, toggleMulti, fitArea, setZoom, buildQuote, quoteSig, designJSON, playStitch };
+window.__SS = { AN, track, anBanner, S, get D() { return D }, A, calc, tierYen, warnings, outOfArea, undo, redo, commit, addLayer, renderStudio, sanitize, applyLoaded, renderViewToCanvas, H, align, toggleMulti, fitArea, setZoom, buildQuote, quoteSig, designJSON, playStitch };
 })();
 
 /* Khi chạy trong trình xem artifact của Claude, link tải thường bị chặn → dùng capability "downloads".
