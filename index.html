@@ -157,6 +157,14 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 
 /* ---------- Hero ---------- */
 .hero{padding:clamp(28px,5vw,72px) 0 clamp(56px,7vw,104px)}
+/* Nền phần đầu trang chủ: data-bg="warm" (mặc định) | "dark" | "plain" */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero[data-bg=warm]{background:radial-gradient(ellipse 55% 75% at 88% 35%,rgba(166,110,56,.20),transparent 70%),radial-gradient(ellipse 45% 60% at 0% 100%,rgba(166,110,56,.10),transparent 70%),linear-gradient(180deg,#F4EEE4,#EDE3D3)}
+.hero[data-bg=warm]::before,.hero[data-bg=dark]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M0 44L44 0' stroke='%23A66E38' stroke-width='1' stroke-dasharray='4 5' opacity='.22'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 75%);mask-image:linear-gradient(100deg,transparent 30%,#000 75%)}
+.hero[data-bg=dark]{background:radial-gradient(ellipse 55% 75% at 85% 35%,rgba(166,110,56,.28),transparent 70%),linear-gradient(180deg,#171513,#0F0E0D);color:#F3EEE6}
+.hero[data-bg=dark] h1{color:#FFF}.hero[data-bg=dark] .lead,.hero[data-bg=dark] figcaption{color:#BDB6AA}
+.hero[data-bg=dark] .kicker{color:#D39A5E}.hero[data-bg=dark] .bens li{color:#E8E2D8}.hero[data-bg=dark] .bens{border-color:rgba(255,255,255,.14)}
+.hero[data-bg=dark] .btn.pri{background:#F3EEE6;color:#121212;border-color:#F3EEE6}.hero[data-bg=dark] .btn.ghostline{background:transparent;color:#F3EEE6;border-color:rgba(255,255,255,.35)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,6vw,96px);align-items:center}
 .kicker{font-size:12.5px;font-weight:600;letter-spacing:.2em;color:var(--bronze-ink);margin-bottom:20px}
 .hero .lead{font-size:17px;color:var(--muted);margin:22px 0 32px;max-width:48ch}
@@ -585,7 +593,7 @@ dialog .btn{min-width:96px}
 </header>
 
 <main id="main">
-<section class="hero" id="top" data-page="home">
+<section class="hero" id="top" data-page="home" data-bg="warm">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="kicker hx" data-t="hero_k"></p>
