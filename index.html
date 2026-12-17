@@ -886,7 +886,7 @@ window.SS_CONFIG = {
   fabrics: ['#FFFFFF', '#F3EEDC', '#F7C6D0', '#BCD7EA', '#BFE3D0', '#6B7A3A', '#1F2A44', '#1B1B1B', '#8B9198', '#3B5B85'],
   products: {
     tee:   { name: ['黒Tシャツ', 'Áo thun đen', 'Black T-shirt'], supply: 'shop', bodyYen: 1100, color: '#1B1B1B', views: ['front', 'back'], desc: ['定番の黒。胸・背中に刺繍できます。', 'Áo đen cơ bản. Thêu ngực và lưng.', 'Classic black. Chest and back.'] },
-    shoe:  { name: ['靴', 'Giày', 'Shoes'], supply: 'own', bodyYen: null, color: '#F2F2F2', views: ['side'], desc: ['お手持ちのスニーカーを郵送してください。素材を確認してから刺繍します。', 'Gửi giày của bạn đến tiệm. Tiệm kiểm tra chất liệu trước khi thêu.', 'Send us your sneakers. We check the material before stitching.'] }
+    shoe:  { name: ['靴', 'Giày', 'Shoes'], supply: 'own', bodyYen: null, color: '#F2F2F2', views: ['side', 'side2'], desc: ['お手持ちのスニーカーを郵送してください。素材を確認してから刺繍します。', 'Gửi giày của bạn đến tiệm. Tiệm kiểm tra chất liệu trước khi thêu.', 'Send us your sneakers. We check the material before stitching.'] }
   },
   /* area: {x0,y0,x1,y1}=vùng thân hợp lệ trên canvas; wMm×hMm = kích thước tối đa. null = không có giới hạn chuẩn. */
   views: {
@@ -909,7 +909,10 @@ window.SS_CONFIG = {
       sr:    { img: null, imgPath: 'assets/products/hoodie/sleeve-right.webp', svg: 'sleeve', pxPerMm: 2.6, calibrated: false, area: { x0: 160, y0: 130, x1: 440, y1: 425, wMm: 70, hMm: 70 }, pos: [['p_sl', 300, 280]] }
     },
     tote: { front: { img: null, imgPath: 'assets/products/bags/tote-front.webp', svg: 'tote', pxPerMm: 0.8, calibrated: false, area: { x0: 160, y0: 215, x1: 440, y1: 530, wMm: 290, hMm: 300 }, pos: [['p_cc', 300, 350]] } },
-    shoe: { side: { img: null, imgPath: 'assets/products/shoes/side.webp', svg: 'shoe', pxPerMm: 1.6, calibrated: false, area: null, pos: [['p_heel', 450, 345], ['p_quarter', 360, 320]] } }
+    shoe: {
+      side:  { img: 'assets/products/shoes/side.webp', imgPath: 'assets/products/shoes/side.webp', svg: 'shoe', pxPerMm: 1.6, calibrated: false, area: null, pos: [['p_heel', 538, 230], ['p_quarter', 475, 325]] },
+      side2: { img: 'assets/products/shoes/side2.webp', imgPath: 'assets/products/shoes/side2.webp', svg: 'shoe', pxPerMm: 1.6, calibrated: false, area: null, pos: [['p_heel', 130, 262], ['p_quarter', 215, 285]] }
+    }
   },
   /* Hình minh họa SVG (dùng khi chưa có ảnh). "F" = màu vải. */
   svg: {
@@ -1045,7 +1048,7 @@ window.SS_I18N = {
     li_body: ['ボディ代 {p} × {q}', 'Giá phôi {p} × {q}', 'Blank {p} × {q}'], li_body_tba: ['ボディ代：お見積りが必要です', 'Giá phôi: cần báo giá', 'Blank: quote required'],
     li_layer: ['{name}・{view}・{w}×{h}mm × {q}', '{name} · {view} · {w}×{h}mm × {q}', '{name} · {view} · {w}×{h}mm × {q}'],
     li_logo: ['ロゴデザイン料 × {n}', 'Phí thiết kế logo × {n}', 'Logo design × {n}'], li_ship: ['送料（{q}点）', 'Phí ship ({q} cái)', 'Shipping ({q} items)'], li_free: ['デザイン料（文字・モチーフ）', 'Phí thiết kế (chữ, họa tiết)', 'Design (text, motifs)'],
-    v_front: ['前面', 'Mặt trước', 'Front'], v_back: ['背面', 'Mặt sau', 'Back'], v_sl: ['左袖', 'Tay áo trái', 'Left sleeve'], v_sr: ['右袖', 'Tay áo phải', 'Right sleeve'], v_left: ['左側面', 'Bên trái', 'Left side'], v_right: ['右側面', 'Bên phải', 'Right side'], v_side: ['側面', 'Mặt bên', 'Side'],
+    v_front: ['前面', 'Mặt trước', 'Front'], v_back: ['背面', 'Mặt sau', 'Back'], v_sl: ['左袖', 'Tay áo trái', 'Left sleeve'], v_sr: ['右袖', 'Tay áo phải', 'Right sleeve'], v_left: ['左側面', 'Bên trái', 'Left side'], v_right: ['右側面', 'Bên phải', 'Right side'], v_side: ['スニーカー例 1', 'Giày mẫu 1', 'Sneaker 1'], v_side2: ['スニーカー例 2', 'Giày mẫu 2', 'Sneaker 2'],
     p_lc: ['左胸', 'Ngực trái', 'Left chest'], p_rc: ['右胸', 'Ngực phải', 'Right chest'], p_cc: ['中央', 'Chính giữa', 'Centre'], p_full: ['全面', 'Toàn mặt', 'Full panel'], p_hem: ['裾', 'Gấu áo', 'Hem'], p_neck: ['後ろ首', 'Sau cổ', 'Back neck'], p_back: ['背中上部', 'Sau lưng', 'Upper back'], p_sl: ['袖', 'Tay áo', 'Sleeve'],
     p_thighL: ['左もも', 'Đùi trái', 'Left thigh'], p_thighR: ['右もも', 'Đùi phải', 'Right thigh'], p_hemL: ['左裾', 'Gấu trái', 'Left hem'], p_hemR: ['右裾', 'Gấu phải', 'Right hem'], p_pocketL: ['左後ろポケット', 'Túi sau trái', 'Left back pocket'], p_pocketR: ['右後ろポケット', 'Túi sau phải', 'Right back pocket'], p_side: ['脇（縦）', 'Dọc ống quần', 'Along the leg'], p_hip: ['腰', 'Hông', 'Hip'], p_heel: ['かかと', 'Gót', 'Heel'], p_quarter: ['サイド', 'Thân bên', 'Quarter'],
     t_saved: ['下書きを保存しました', 'Đã lưu nháp', 'Draft saved'], t_save_fail: ['下書きを保存できませんでした（ブラウザの保存容量）', 'Không lưu được nháp (bộ nhớ trình duyệt)', 'Could not save the draft (browser storage)'],
