@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%2216%22 fill=%22%23121212%22/%3E%3Cpath d=%22M8 20 Q17 6 26 20%22 fill=%22none%22 stroke=%22%23A66E38%22 stroke-width=%222%22 stroke-dasharray=%223 2.4%22/%3E%3Ccircle cx=%2217%22 cy=%2221%22 r=%222.4%22 fill=%22%23F7F6F2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+Display:wght@500;600&family=Bebas+Neue&family=Dancing+Script:wght@600&family=Pacifico&family=Great+Vibes&family=Playfair+Display:wght@700&family=Lobster&family=Kaushan+Script&family=UnifrakturMaguntia&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+Display:wght@500;600&family=Anton&family=Dancing+Script:wght@600&family=Pacifico&family=Great+Vibes&family=Playfair+Display:wght@700&family=Lobster&family=Pattaya&family=Grenze+Gotisch:wght@500&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    SAIGON STITCH V3 — Design system
@@ -201,7 +201,8 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .lb-media img,.lb-media video{width:100%;height:100%;max-height:92vh;object-fit:contain;display:block}
 .lb-txt{padding:56px 28px 28px;display:flex;flex-direction:column;gap:14px;overflow:auto}
 .lb-k{font-size:12px;letter-spacing:.18em;color:var(--bronze);margin:0}
-.lb h3{font-family:var(--display-ja);font-size:24px;line-height:1.35;color:#fff}
+:lang(ja) .lb h3{font-family:var(--display-ja)}
+.lb h3{font-family:var(--display);font-size:24px;line-height:1.35;color:#fff}
 .lb-txt>p#lbDesc{color:#CFCBC2;font-size:15px;line-height:1.8}
 .lb-nav{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:8px}
 .lb-nav .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}
@@ -860,17 +861,17 @@ window.SS_CONFIG = {
   history: { max: 50 },
   editor: { gridMm: 10, snapMm: 5, guidePx: 6 },
   fonts: [
-    { name: 'Bebas Neue', scripts: ['latin'] },
+    { name: 'Anton', scripts: ['latin', 'vi'] },
     { name: 'Dancing Script', scripts: ['latin', 'vi'] },
     { name: 'Pacifico', scripts: ['latin', 'vi'] },
     { name: 'Great Vibes', scripts: ['latin', 'vi'] },
     { name: 'Playfair Display', scripts: ['latin', 'vi'] },
     { name: 'Lobster', scripts: ['latin', 'vi'] },
-    { name: 'Kaushan Script', scripts: ['latin'] },
-    { name: 'UnifrakturMaguntia', scripts: ['latin'] },
+    { name: 'Pattaya', scripts: ['latin', 'vi'] },
+    { name: 'Grenze Gotisch', scripts: ['latin', 'vi'] },
     { name: 'Be Vietnam Pro', scripts: ['latin', 'vi'] },
     { name: 'Yuji Syuku', scripts: ['ja', 'latin'] },
-    { name: 'Noto Serif JP', scripts: ['ja', 'latin'] }
+    { name: 'Noto Serif JP', scripts: ['ja', 'latin', 'vi'] }
   ],
   /* Màu chỉ: HEX hiển thị là màu mô phỏng. stock:null = chưa xác nhận tồn kho. metallic: ánh kim (mô phỏng). */
   threadGroups: ['basic', 'neutral', 'pastel', 'earth', 'vibrant', 'vintage', 'metallic', 'mono'],
@@ -960,21 +961,21 @@ window.SS_CONFIG = {
   /* Kiểu chữ mẫu trong thư viện */
   textStyles: [
     { id: 'script', name: ['筆記体ネーム', 'Tên chữ viết tay', 'Script name'], text: 'Sakura', font: 'Great Vibes', hMm: 22 },
-    { id: 'college', name: ['カレッジ（アーチ）', 'Chữ vòm kiểu college', 'College arch'], text: 'SAIGON', font: 'Bebas Neue', hMm: 30, shape: 'arch', curve: 45, stitch: 'tatami' },
+    { id: 'college', name: ['カレッジ（アーチ）', 'Chữ vòm kiểu college', 'College arch'], text: 'SAIGON', font: 'Anton', hMm: 30, shape: 'arch', curve: 45, stitch: 'tatami' },
     { id: 'mono', name: ['モノグラム', 'Chữ lồng', 'Monogram'], text: 'MA', font: 'Playfair Display', hMm: 30 },
     { id: 'tate', name: ['縦書き', 'Chữ dọc tiếng Nhật', 'Japanese vertical'], text: '刺繍', font: 'Yuji Syuku', hMm: 60, vert: true },
     { id: 'minimal', name: ['ミニマル', 'Tối giản', 'Minimal'], text: 'hello.', font: 'Be Vietnam Pro', hMm: 12, stitch: 'running' },
-    { id: 'gothic', name: ['ゴシック', 'Chữ Gothic', 'Gothic'], text: 'Noir', font: 'UnifrakturMaguntia', hMm: 28 },
-    { id: 'circle', name: ['サークル', 'Chữ vòng tròn', 'Circle text'], text: 'SAIGON STITCH · ITAMI ·', font: 'Bebas Neue', hMm: 70, shape: 'circle', stitch: 'satin' }
+    { id: 'gothic', name: ['ゴシック', 'Chữ Gothic', 'Gothic'], text: 'Noir', font: 'Grenze Gotisch', hMm: 28 },
+    { id: 'circle', name: ['サークル', 'Chữ vòng tròn', 'Circle text'], text: 'SAIGON STITCH · ITAMI ·', font: 'Anton', hMm: 70, shape: 'circle', stitch: 'satin' }
   ],
   /* Phong cách (Showcase). Lớp dùng dx/dy (mm, tính từ tâm vùng thêu). Tất cả là minh họa. */
   styles: [
     { id: 'minimal', name: ['ミニマル', 'Tối giản', 'Minimalist'], fabric: '#F3EEDC', product: 'tee', view: 'front', layers: [{ type: 'text', text: 'hello.', font: 'Be Vietnam Pro', color: '#111111', hMm: 14, dx: 50, dy: -110, stitch: { type: 'running' } }] },
-    { id: 'street', name: ['ストリート', 'Streetwear', 'Streetwear'], fabric: '#1B1B1B', product: 'tee', view: 'back', layers: [{ type: 'text', text: 'SAIGON', font: 'Bebas Neue', color: '#F4C430', hMm: 46, dx: 0, dy: -80, stitch: { type: 'tatami' } }, { type: 'motif', motif: 'bolt', color: '#F4C430', wMm: 40, hMm: 40, dx: 0, dy: -20 }] },
+    { id: 'street', name: ['ストリート', 'Streetwear', 'Streetwear'], fabric: '#1B1B1B', product: 'tee', view: 'back', layers: [{ type: 'text', text: 'SAIGON', font: 'Anton', color: '#F4C430', hMm: 46, dx: 0, dy: -80, stitch: { type: 'tatami' } }, { type: 'motif', motif: 'bolt', color: '#F4C430', wMm: 40, hMm: 40, dx: 0, dy: -20 }] },
     { id: 'vintage', name: ['ヴィンテージ', 'Cổ điển', 'Vintage'], fabric: '#1F2A44', product: 'tee', view: 'front', layers: [{ type: 'motif', motif: 'crown', color: '#C9A227', wMm: 30, hMm: 30, dx: 0, dy: -120 }, { type: 'text', text: 'EST. ITAMI', font: 'Playfair Display', color: '#C9A227', hMm: 16, dx: 0, dy: -88, shape: 'arch', curve: 35 }] },
     { id: 'japanese', name: ['和風', 'Phong cách Nhật', 'Japanese'], fabric: '#F3EEDC', product: 'tee', view: 'back', layers: [{ type: 'text', text: '刺繍', font: 'Yuji Syuku', color: '#D7263D', hMm: 90, dx: 30, dy: -60, vert: true }, { type: 'motif', motif: 'sakura', color: '#F7C6D0', wMm: 36, hMm: 36, dx: -40, dy: -110 }] },
     { id: 'typo', name: ['タイポグラフィ', 'Typography', 'Typography'], fabric: '#F7C6D0', product: 'tee', view: 'front', layers: [{ type: 'text', text: 'Sunday', font: 'Lobster', color: '#E0412F', hMm: 34, dx: 0, dy: -95 }] },
-    { id: 'gothic', name: ['ゴシック', 'Gothic', 'Gothic'], fabric: '#1B1B1B', product: 'tee', view: 'front', layers: [{ type: 'text', text: 'Noir', font: 'UnifrakturMaguntia', color: '#BFC3C7', hMm: 34, dx: 0, dy: -100 }, { type: 'motif', motif: 'bat', color: '#BFC3C7', wMm: 30, hMm: 30, dx: 0, dy: -140 }] },
+    { id: 'gothic', name: ['ゴシック', 'Gothic', 'Gothic'], fabric: '#1B1B1B', product: 'tee', view: 'front', layers: [{ type: 'text', text: 'Noir', font: 'Grenze Gotisch', color: '#BFC3C7', hMm: 34, dx: 0, dy: -100 }, { type: 'motif', motif: 'bat', color: '#BFC3C7', wMm: 30, hMm: 30, dx: 0, dy: -140 }] },
     { id: 'monogram', name: ['モノグラム', 'Chữ lồng', 'Monogram'], fabric: '#FFFFFF', product: 'tee', view: 'front', layers: [{ type: 'motif', motif: 'ring', color: '#1F2A44', wMm: 56, hMm: 56, dx: 0, dy: -100 }, { type: 'text', text: 'MA', font: 'Playfair Display', color: '#1F2A44', hMm: 24, dx: 0, dy: -100 }] },
     { id: 'floral', name: ['フローラル', 'Hoa lá', 'Floral'], fabric: '#FFFFFF', product: 'tee', view: 'front', layers: [{ type: 'motif', motif: 'hoa', color: '#F7C6D0', wMm: 32, hMm: 32, dx: -18, dy: -110 }, { type: 'motif', motif: 'hoa', color: '#CDBDE8', wMm: 24, hMm: 24, dx: 14, dy: -96 }, { type: 'motif', motif: 'la', color: '#6B7A3A', wMm: 20, hMm: 20, dx: 4, dy: -124 }] },
     { id: 'mascot', name: ['マスコット', 'Linh vật', 'Mascot'], fabric: '#BCD7EA', product: 'tee', view: 'front', layers: [{ type: 'motif', motif: 'cat', color: '#F28C28', wMm: 54, hMm: 54, dx: 0, dy: -96 }, { type: 'motif', motif: 'paw', color: '#6B4A2E', wMm: 16, hMm: 16, dx: 36, dy: -64 }] },
