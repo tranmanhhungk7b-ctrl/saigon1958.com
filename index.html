@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#121212">
 <title>SAIGON STITCH｜伊丹のオーダー刺繍</title>
-<meta name="description" content="兵庫県伊丹市のオーダー刺繍工房。名入れ刺繍・デニム刺繍・オリジナルTシャツを1点から。画面上でデザインして刺繍イメージと概算を確認し、そのまま見積もり依頼できます。">
+<meta name="description" content="兵庫県伊丹市のオーダー刺繍工房。名入れ刺繍・オリジナルTシャツ・スニーカー刺繍を1点から。画面上でデザインして刺繍イメージと概算を確認し、そのまま見積もり依頼できます。">
 <meta property="og:title" content="SAIGON STITCH｜世界にひとつ、あなただけの刺繍。">
 <meta property="og:description" content="名前もロゴも、刺繍で一点ものに。兵庫県伊丹市のオーダー刺繍工房。">
 <meta property="og:type" content="website">
@@ -213,7 +213,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 [data-page][hidden]{display:none!important}
 
 /* ---------- Collection ---------- */
-.cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:820px}
 .ccard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:border-color var(--t),box-shadow var(--t),transform var(--t) var(--ease)}
 .ccard:hover{border-color:var(--line2);box-shadow:var(--sh-2);transform:translateY(-2px)}
 .ccard .ph,.scard .ph{aspect-ratio:1;background:#ECE8E1;position:relative;overflow:hidden}
@@ -885,11 +885,8 @@ window.SS_CONFIG = {
   ].map(([hex, group, ja, vi, en]) => ({ hex, group, name: [ja, vi, en], stock: null, metallic: group === 'metallic' })),
   fabrics: ['#FFFFFF', '#F3EEDC', '#F7C6D0', '#BCD7EA', '#BFE3D0', '#6B7A3A', '#1F2A44', '#1B1B1B', '#8B9198', '#3B5B85'],
   products: {
-    tee:   { name: ['黒Tシャツ', 'Áo thun đen', 'Black T-shirt'], supply: 'shop', bodyYen: 1100, color: '#1B1B1B', views: ['front', 'back', 'sl', 'sr'], desc: ['定番の黒。胸・背中・袖に刺繍できます。', 'Áo đen cơ bản. Thêu ngực, lưng, tay áo.', 'Classic black. Chest, back and sleeves.'] },
-    jeans: { name: ['バギージーンズ（グレー）', 'Quần jean baggy xám', 'Grey baggy jeans'], supply: 'shop', bodyYen: null, color: '#8B9198', views: ['front', 'back', 'left', 'right'], desc: ['前・後ろ・左右、自由な位置とサイズで。', 'Trước, sau, hai bên — vị trí, kích thước tự do.', 'Front, back and both sides, any size.'] },
-    hood:  { name: ['パーカー', 'Hoodie', 'Hoodie'], supply: 'own', bodyYen: null, color: '#D9D6CF', views: ['front', 'back', 'sl', 'sr'], desc: ['お手持ちのパーカーを郵送してください。', 'Gửi hoodie của bạn đến tiệm.', 'Send us your own hoodie.'] },
-    tote:  { name: ['バッグ', 'Túi', 'Bag'], supply: 'own', bodyYen: null, color: '#E9E2D2', views: ['front'], desc: ['トートやエコバッグに名前やモチーフを。', 'Thêu tên, họa tiết lên túi tote.', 'Names and motifs on totes.'] },
-    shoe:  { name: ['靴', 'Giày', 'Shoes'], supply: 'own', bodyYen: null, color: '#F2F2F2', views: ['side'], desc: ['キャンバス地スニーカーなど。素材を確認します。', 'Giày vải canvas… tiệm kiểm tra chất liệu trước.', 'Canvas sneakers etc. We check the material.'] }
+    tee:   { name: ['黒Tシャツ', 'Áo thun đen', 'Black T-shirt'], supply: 'shop', bodyYen: 1100, color: '#1B1B1B', views: ['front', 'back'], desc: ['定番の黒。胸・背中に刺繍できます。', 'Áo đen cơ bản. Thêu ngực và lưng.', 'Classic black. Chest and back.'] },
+    shoe:  { name: ['靴', 'Giày', 'Shoes'], supply: 'own', bodyYen: null, color: '#F2F2F2', views: ['side'], desc: ['お手持ちのスニーカーを郵送してください。素材を確認してから刺繍します。', 'Gửi giày của bạn đến tiệm. Tiệm kiểm tra chất liệu trước khi thêu.', 'Send us your sneakers. We check the material before stitching.'] }
   },
   /* area: {x0,y0,x1,y1}=vùng thân hợp lệ trên canvas; wMm×hMm = kích thước tối đa. null = không có giới hạn chuẩn. */
   views: {
@@ -1103,11 +1100,11 @@ window.SS_I18N = {
     md_note: ['※写真・動画は刺繍工程のイメージです。', '* Ảnh và video minh họa quy trình thêu.', '* Photos and videos illustrate the embroidery process.'],
     hero_cap_v: ['刺繍の様子（イメージ）', 'Khoảnh khắc thêu (minh họa)', 'Embroidery in progress (illustrative)'],
     nav_collection: ['コレクション', 'Bộ sưu tập', 'Collection'], nav_gallery: ['ギャラリー', 'Phong cách', 'Gallery'], nav_how: ['ご利用の流れ', 'Cách đặt', 'How it works'], nav_about: ['私たちについて', 'Về chúng tôi', 'About'], nav_contact: ['お問い合わせ', 'Liên hệ', 'Contact'], nav_studio2: ['デザインスタジオ', 'Studio thiết kế', 'Design studio'],
-    coll_h: ['コレクション', 'Bộ sưu tập', 'Collection'], coll_p: ['刺繍するベースを選んでください。カーソルを合わせると背面を表示します。', 'Chọn món đồ để thêu. Rê chuột để xem mặt sau.', 'Choose a base. Hover to see the back.'],
+    coll_h: ['コレクション', 'Bộ sưu tập', 'Collection'], coll_p: ['刺繍するアイテムを選んでください。Tシャツはカーソルを合わせると背面を表示します。', 'Chọn món đồ để thêu. Rê chuột lên áo để xem mặt sau.', 'Choose an item. Hover the tee to see the back.'],
     show_h: ['刺繍スタイル', 'Phong cách thêu', 'Embroidery styles'], show_p: ['12のスタイル例。すべて当店のイラストで、まだ制作した商品ではありません。選ぶとスタジオに読み込まれます。', '12 phong cách mẫu. Tất cả là hình minh họa của tiệm, chưa phải sản phẩm đã làm. Chọn để mở trong studio.', '12 example styles. All are illustrations, not finished products. Pick one to open it in the studio.'], show_apply: ['このスタイルで作る', 'Dùng phong cách này', 'Use this style'],
     hw_h: ['ご利用の流れ', 'Cách đặt hàng', 'How it works'],
     hw1: ['アイテムを選ぶ', 'Chọn sản phẩm', 'Choose an item'], hw2: ['刺繍の位置を選ぶ', 'Chọn vị trí thêu', 'Choose a placement'], hw3: ['デザインを作る', 'Tạo thiết kế', 'Create your design'], hw4: ['サイズと糸色を決める', 'Chọn kích thước, màu chỉ', 'Set size and thread'], hw5: ['概算を確認', 'Xem giá ước tính', 'Check the estimate'], hw6: ['見積もり依頼を送る', 'Gửi yêu cầu báo giá', 'Send a request'], hw7: ['当店が確認・制作', 'Tiệm xác nhận & thêu', 'We confirm & stitch'], hw8: ['お届け', 'Giao hàng', 'Delivery'],
-    hw1d: ['Tシャツ、ジーンズ、またはお手持ちの品', 'Áo thun, quần jean hoặc đồ của bạn', 'A tee, jeans or your own item'], hw2d: ['胸・背中・袖・脚など', 'Ngực, lưng, tay áo, ống quần…', 'Chest, back, sleeve, leg…'], hw3d: ['文字・モチーフ・ロゴを配置', 'Đặt chữ, họa tiết, logo', 'Place text, motifs, logos'], hw4d: ['mm単位で調整、糸色は約45色', 'Chỉnh theo mm, khoảng 45 màu chỉ', 'Adjust in mm, ~45 thread colours'], hw5d: ['サイズに合わせて自動計算', 'Tự tính theo kích thước', 'Calculated from size'], hw6d: ['メール・LINE・Zaloで送信', 'Gửi qua Email, LINE, Zalo', 'By email, LINE or Zalo'], hw7d: ['正式見積もり・先払い後に制作', 'Báo giá chính thức, chuyển khoản trước rồi thêu', 'Final quote, prepayment, then stitching'], hw8d: ['全国一律の送料でお届け', 'Giao hàng, phí ship đồng giá', 'Flat-rate nationwide shipping'],
+    hw1d: ['黒Tシャツ、またはお手持ちの靴', 'Áo thun đen hoặc giày của bạn', 'A black tee or your own shoes'], hw2d: ['胸・背中・靴の側面など', 'Ngực, lưng, mặt bên giày…', 'Chest, back, side of the shoe…'], hw3d: ['文字・モチーフ・ロゴを配置', 'Đặt chữ, họa tiết, logo', 'Place text, motifs, logos'], hw4d: ['mm単位で調整、糸色は約45色', 'Chỉnh theo mm, khoảng 45 màu chỉ', 'Adjust in mm, ~45 thread colours'], hw5d: ['サイズに合わせて自動計算', 'Tự tính theo kích thước', 'Calculated from size'], hw6d: ['メール・LINE・Zaloで送信', 'Gửi qua Email, LINE, Zalo', 'By email, LINE or Zalo'], hw7d: ['正式見積もり・先払い後に制作', 'Báo giá chính thức, chuyển khoản trước rồi thêu', 'Final quote, prepayment, then stitching'], hw8d: ['全国一律の送料でお届け', 'Giao hàng, phí ship đồng giá', 'Flat-rate nationwide shipping'],
     about_h: ['SAIGON STITCHについて', 'Về SAIGON STITCH', 'About SAIGON STITCH'],
     about_p1: ['兵庫県伊丹市の小さな刺繍工房です。名前ひとつ、モチーフひとつから、手元の一着を「自分だけのもの」に仕上げます。', 'Xưởng thêu nhỏ tại Itami, Hyogo. Từ một cái tên hay một họa tiết, chúng tôi biến món đồ của bạn thành "của riêng bạn".', 'A small embroidery studio in Itami, Hyogo. From a single name or motif, we make your piece truly yours.'],
     about_p2: ['日本語・ベトナム語・英語でご相談いただけます。データ作成から刺繍まで、仕上がりを確認しながら一点ずつ制作します。', 'Tư vấn bằng tiếng Nhật, tiếng Việt và tiếng Anh. Từ làm file thêu đến khi thêu, từng sản phẩm được làm và kiểm tra kỹ.', 'We speak Japanese, Vietnamese and English, and make each piece one at a time, from digitizing to stitching.'],
@@ -1133,13 +1130,13 @@ window.SS_I18N = {
     tag_sample: ['仮', 'Giá mẫu', 'Sample'], est_ref: ['参考概算（仮の金額を含む）', 'Ước tính tham khảo (có giá mẫu)', 'Reference estimate (includes sample prices)'],
     t_fav_add: ['お気に入りに追加しました', 'Đã thêm vào yêu thích', 'Added to favourites'], t_fav_rm: ['お気に入りから外しました', 'Đã bỏ khỏi yêu thích', 'Removed from favourites'], t_style: ['スタイルを読み込みました', 'Đã mở phong cách', 'Style loaded'], t_full_off: ['全画面を終了しました', 'Đã thoát toàn màn hình', 'Exited fullscreen'],
     lens_lvl: ['倍率', 'Độ phóng', 'Zoom'], play_note: ['再生は見た目の演出です。実際の縫い順ではありません。', 'Hiệu ứng chỉ để minh họa, không phải thứ tự may thật.', 'Visual effect only — not the real stitch order.'],
-    seo_kw: ['オリジナル刺繍、名入れ刺繍、刺繍オーダー、デニム刺繍、オリジナルTシャツ', 'thêu theo yêu cầu, thêu tên, thêu jean', 'custom embroidery, name embroidery, denim embroidery'],
+    seo_kw: ['オリジナル刺繍、名入れ刺繍、刺繍オーダー、オリジナルTシャツ、スニーカー刺繍', 'thêu theo yêu cầu, thêu tên, thêu giày', 'custom embroidery, name embroidery, sneaker embroidery'],
     sel_layer: ['選択', 'Chọn', 'Select'], warn_badge: ['注意', 'Lưu ý', 'Check'], items: ['点', 'cái', 'items'], layer_count: ['{n}レイヤー', '{n} lớp', '{n} layers']
   },
   faq: [
     [['本当にデザイン料は無料ですか？', 'Thiết kế chữ có thật sự miễn phí?', 'Is text design really free?'], ['文字・名前・数字と当店モチーフはデザイン料0円です。刺繍代（サイズ別）・ボディ代・送料のみいただきます。ロゴや画像はデザイン料がかかります。', 'Có. Chữ, tên, số và họa tiết của tiệm không mất phí thiết kế; bạn chỉ trả tiền thêu theo kích thước, phôi và phí ship. Logo, hình ảnh của khách mới tính phí thiết kế.', 'Yes. Text, names, numbers and our motifs have no design fee; you pay stitching by size, the blank and shipping. Logos and images carry a design fee.']],
     [['写真から刺繍できますか？', 'Có thêu từ ảnh được không?', 'Can you stitch from a photo?'], ['承ります。写真の内容で仕上がりと料金が大きく変わるため、ご相談のうえお見積もりします。', 'Có nhận. Vì thành phẩm và giá phụ thuộc nhiều vào ảnh, tiệm sẽ tư vấn rồi báo giá.', 'Yes. Results and price depend heavily on the photo, so we discuss it with you first.']],
-    [['どのアイテムに刺繍できますか？', 'Thêu được lên những gì?', 'What can you stitch on?'], ['当店の黒Tシャツとグレーのバギージーンズ、またはお手持ちの品です。パーカー・バッグ・靴は持ち込み（郵送）のみです。ジーンズは前・後ろ・左右の各面に対応します。', 'Áo thun đen và quần jean baggy xám của tiệm, hoặc đồ của bạn. Hoodie, túi, giày chỉ nhận đồ khách gửi. Quần jean thêu được mặt trước, sau, hai bên.', 'Our black tee and grey baggy jeans, or your own items. Hoodies, bags and shoes: own items only. Jeans can be stitched front, back and both sides.']],
+    [['どのアイテムに刺繍できますか？', 'Thêu được lên những gì?', 'What can you stitch on?'], ['当店の黒Tシャツ（胸・背中）と、お手持ちの靴（郵送）に刺繍できます。その他のアイテムはご相談ください。', 'Áo thun đen của tiệm (ngực, lưng) và giày bạn gửi đến. Món đồ khác xin liên hệ trao đổi.', 'Our black tee (chest, back) and your own shoes sent to us. Ask us about other items.']],
     [['Tシャツの最大サイズは？', 'Áo thun thêu tối đa bao lớn?', 'Largest size on a T-shirt?'], ['前面・背面は最大290×300mm、袖は最大70×70mmです。画面のサイズは目安で、実物に合わせて確認します。', 'Mặt trước, sau tối đa 290×300mm; tay áo tối đa 70×70mm. Kích thước trên màn hình là tham khảo, tiệm sẽ xác nhận với đồ thật.', 'Front and back up to 290×300mm; sleeves up to 70×70mm. On-screen sizes are approximate; we confirm on the real item.']],
     [['お支払い方法は？', 'Thanh toán thế nào?', 'How do I pay?'], ['正式見積もりの後、先払い（銀行振込）でお願いしています。', 'Sau khi xác nhận báo giá, bạn chuyển khoản trước.', 'After you confirm the quote, by bank transfer in advance.']],
     [['送料はいくらですか？', 'Phí ship bao nhiêu?', 'What does shipping cost?'], ['全国一律で、1点¥430、2点¥600、3点以上は宅急便（箱）で¥660です（税込）。', 'Đồng giá toàn quốc: 1 cái ¥430, 2 cái ¥600, từ 3 cái đóng hộp Yamato ¥660.', 'Flat nationwide: 1 item ¥430, 2 items ¥600, 3+ boxed by Yamato ¥660.']],
