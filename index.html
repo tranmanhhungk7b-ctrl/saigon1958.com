@@ -132,9 +132,20 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .hdr-in{display:flex;align-items:center;gap:20px;height:72px;transition:height var(--t) var(--ease)}
 .hdr.scrolled .hdr-in{height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:14px;text-decoration:none;white-space:nowrap}
-.nav{display:flex;gap:2px;margin-left:8px}
-.nav a{white-space:nowrap;text-decoration:none;font-size:13.5px;padding:8px 10px;border-radius:var(--r-sm);color:var(--muted);transition:color var(--t),background var(--t)}
-.nav a:hover{color:var(--ink);background:rgba(18,18,18,.04)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:8px}
+.nav a,.ddb{white-space:nowrap;text-decoration:none;font:inherit;font-size:13.5px;padding:8px 10px;border-radius:var(--r-sm);color:var(--muted);transition:color var(--t),background var(--t)}
+.nav a:hover,.ddb:hover{color:var(--ink);background:rgba(18,18,18,.04)}
+.nav a[aria-current=page],.dd.cur>.ddb{color:var(--ink);font-weight:600}
+.dd{position:relative}
+.ddb{border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ddb svg{width:12px;height:12px;transition:transform var(--t)}
+.dd.open>.ddb svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 8px);left:-6px;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:6px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--t),transform var(--t) var(--ease),visibility var(--t);z-index:40}
+.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+.dd.open>.ddm{opacity:1;visibility:visible;transform:none}
+@media (hover:hover) and (min-width:1024px){.dd:hover>.ddm{opacity:1;visibility:visible;transform:none}.dd:hover>.ddb svg{transform:rotate(180deg)}}
+.ddm a{color:var(--ink);font-size:14px;padding:10px 12px}
+.ddm a[aria-current=page]{background:rgba(18,18,18,.05)}
 .hdr-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
 .lang button,.brand{flex:none}
 .lang{display:flex;border:1px solid var(--line2);border-radius:var(--r-sm);overflow:hidden}
@@ -152,9 +163,37 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .bens li::before{content:"";width:22px;height:0;border-top:2px dashed var(--bronze);flex:none}
 .hero-art{margin:0;position:relative}
 .hero-media{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-3);aspect-ratio:7/8;background:#2F4B6C}
+.hero-media video{width:100%;height:100%;object-fit:cover;display:block}
 .hero-media svg,.hero-media img{width:100%;height:100%;object-fit:cover}
 #heroPar{transition:transform .5s var(--ease)}
 .hero-art figcaption{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* ---------- Media (ảnh/video) ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
+.vcard{margin:0;border-radius:var(--r-lg);overflow:hidden;background:#111;position:relative;box-shadow:var(--sh-1)}
+.vcard video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.vgrid:not(.three) .vcard.tall{grid-row:span 2}
+.vgrid:not(.three) .vcard.tall video{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.vgrid.three .vcard video{aspect-ratio:4/5}
+.vcard figcaption{position:absolute;left:12px;bottom:12px;right:12px;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.6);pointer-events:none}
+.reel .sec-head p{color:#BDBAB2}
+.reel-cta{margin-top:28px;flex-wrap:wrap}
+.btn.light{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+.btn.lightline{color:var(--ivory);border-color:rgba(247,246,242,.4)}
+.md-sub{font-size:13px;letter-spacing:.18em;color:var(--bronze-ink);margin:8px 0 14px;text-transform:uppercase}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.pgrid button,.about-ph button{padding:0;border:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:#ddd;aspect-ratio:4/3;display:block;width:100%}
+.pgrid img,.about-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pgrid button:hover img,.about-ph button:hover img{transform:scale(1.04)}
+.md-note{margin-top:14px}
+.vgrid+.md-sub{margin-top:40px}
+.about-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:92vh;overflow:visible}
+.lb::backdrop{background:rgba(10,10,10,.88)}
+.lb img{max-width:min(96vw,1400px);max-height:84vh;border-radius:var(--r);display:block;margin:auto}
+.lb p{color:#E8E5DE;text-align:center;font-size:14px;margin-top:10px}
+.lb-x{position:absolute;top:-48px;right:0;background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
+[data-page][hidden]{display:none!important}
 
 /* ---------- Collection ---------- */
 .cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -289,15 +328,6 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .scard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow var(--t),transform var(--t) var(--ease)}
 .scard:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
 .scard .bd{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.ba-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:48px;align-items:center}
-.ba{position:relative;aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;background:#ECE8E1;box-shadow:var(--sh-3)}
-.ba-pane{position:absolute;inset:0}.ba-pane svg{width:100%;height:100%}
-.ba-handle{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:50%;transform:translateX(-1px);box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
-.ba-handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:18px;box-shadow:var(--sh-2)}
-.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba input[type=range]:focus-visible+.ba-handle,.ba:focus-within .ba-handle{box-shadow:0 0 0 3px var(--bronze)}
-.ba-lbl{position:absolute;top:12px;font-size:12px;font-weight:600;background:rgba(18,18,18,.75);color:#fff;padding:3px 10px;border-radius:999px;pointer-events:none}
-.ba-lbl.l{left:12px}.ba-lbl.r{right:12px}
 .fn-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:end;margin-bottom:20px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .fcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -376,10 +406,16 @@ dialog .btn{min-width:96px}
 .js .hero-copy .reveal:nth-child(2){transition-delay:.06s}.js .hero-copy .reveal:nth-child(3){transition-delay:.12s}.js .hero-copy .reveal:nth-child(4){transition-delay:.18s}.js .hero-copy .reveal:nth-child(5){transition-delay:.24s}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1499px){
+@media (max-width:1023px){
   .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(20px,4vw) 16px;margin:0;box-shadow:var(--sh-2)}
   .nav.open{display:flex}
-  .nav a{padding:12px 8px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0}
+  .nav a,.ddb{padding:12px 8px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0}
+  .nav.open{align-items:stretch;max-height:calc(100vh - 70px);overflow:auto}
+  .dd{width:100%}.dd::after{display:none}
+  .ddb{width:100%;justify-content:space-between}.ddb svg{width:14px;height:14px}
+  .ddm{position:static;min-width:0;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-radius:0;padding:0 0 6px 14px;display:none;transition:none}
+  .dd.open>.ddm{display:flex}
+  .ddm a{font-size:15px;color:var(--muted)}
   .menu-btn{display:inline-flex}
 }
 @media (max-width:1199px){
@@ -396,10 +432,12 @@ dialog .btn{min-width:96px}
   .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:899px){
+  .vgrid,.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero-in{grid-template-columns:1fr}
   .hero-art{max-width:560px}
   .how{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .prgrid,.ftr-in,.ba-wrap,.about-in{grid-template-columns:1fr}
+  .prgrid,.ftr-in,.about-in{grid-template-columns:1fr}
   .fn-ctl{grid-template-columns:1fr}
 }
 /* Điện thoại: canvas lớn, thanh công cụ dưới, bottom sheet */
@@ -413,6 +451,9 @@ dialog .btn{min-width:96px}
   .cgrid,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ccard .bd{padding:10px 12px 12px}.ccard .desc{display:none}
   .how,.grid2{grid-template-columns:1fr}
+  .vgrid.three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -20px;padding:0 20px}
+  .vgrid.three .vcard{flex:0 0 72%;scroll-snap-align:center}
+  .vgrid{gap:10px}.pgrid,.about-ph{gap:8px}
   .studio-band{padding:40px 0 calc(var(--mtbh) + 40px)}
   .studio-band .wrap{padding:0 10px}
   .studio-band .sec-head{padding:0 10px;margin-bottom:16px}
@@ -480,7 +521,7 @@ dialog .btn{min-width:96px}
       <span>SAIGON STITCH</span>
     </a>
     <nav class="nav" id="nav" aria-label="main">
-      <a href="#collection" data-t="nav_collection"></a><a href="#studio" data-t="nav_studio2"></a><a href="#gallery" data-t="nav_gallery"></a><a href="#how" data-t="nav_how"></a><a href="#price" data-t="nav_price"></a><a href="#faq" data-t="nav_faq"></a><a href="#about" data-t="nav_about"></a><a href="#contact" data-t="nav_contact"></a>
+      <a href="#top" data-t="nav_home"></a><div class="dd" data-g="design"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_design"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#studio" data-t="nav_studio2"></a><a href="#fonts" data-t="nav_fonts2"></a></div></div><div class="dd" data-g="works"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_works"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#collection" data-t="nav_collection"></a><a href="#gallery" data-t="nav_gallery"></a><a href="#media" data-t="nav_media"></a></div></div><div class="dd" data-g="guide"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_guide"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#how" data-t="nav_how"></a><a href="#price" data-t="nav_price"></a><a href="#faq" data-t="nav_faq"></a></div></div><a href="#about" data-t="nav_about"></a><a href="#contact" data-t="nav_contact"></a>
     </nav>
     <div class="hdr-r">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="0" lang="ja">日本語</button><button type="button" data-lang="1" lang="vi">VI</button><button type="button" data-lang="2" lang="en">EN</button></div>
@@ -491,7 +532,7 @@ dialog .btn{min-width:96px}
 </header>
 
 <main id="main">
-<section class="hero" id="top">
+<section class="hero" id="top" data-page="home">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="kicker reveal" data-t="hero_k"></p>
@@ -504,8 +545,16 @@ dialog .btn{min-width:96px}
   </div>
 </section>
 
+<section class="band dark reel" id="reel" data-page="home">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 data-t="reel_h"></h2><p data-t="reel_p"></p></div>
+    <div class="vgrid three" id="reelGrid"></div>
+    <div class="row gap reel-cta reveal"><a class="btn lg light" href="#media" data-t="reel_more"></a><a class="btn lg ghostline lightline" href="#studio" data-t="hero_b1"></a></div>
+  </div>
+</section>
+
 <span id="products" class="anchor"></span>
-<section class="band" id="collection">
+<section class="band" id="collection" data-page="works">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">01</p><h2 data-t="coll_h"></h2><p data-t="coll_p"></p></div>
     <div class="cgrid" id="collCards"></div>
@@ -513,7 +562,7 @@ dialog .btn{min-width:96px}
 </section>
 
 <span id="design" class="anchor"></span>
-<section class="band studio-band" id="studio" aria-labelledby="stH">
+<section class="band studio-band" id="studio" data-page="design" aria-labelledby="stH">
   <div class="wrap wide">
     <div class="sec-head"><p class="eyebrow">02</p><h2 id="stH" data-t="nav_studio2"></h2><p data-t="st_p"></p></div>
     <div class="studio" id="studioEl" data-pane="add">
@@ -618,27 +667,26 @@ dialog .btn{min-width:96px}
 </section>
 
 <span id="works" class="anchor"></span><span id="ideas" class="anchor"></span>
-<section class="band" id="gallery">
+<section class="band" id="gallery" data-page="works">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">03</p><h2 data-t="show_h"></h2><p data-t="show_p"></p></div>
     <div class="sgrid" id="styleGrid"></div>
   </div>
 </section>
 
-<section class="band dark" id="beforeafter">
-  <div class="wrap ba-wrap">
-    <div class="sec-head reveal"><h2 data-t="ba_h"></h2><p data-t="ba_p"></p></div>
-    <div class="ba reveal">
-      <div class="ba-pane" id="baBefore"></div><div class="ba-pane after" id="baAfter"></div>
-      <span class="ba-lbl l" data-t="ba_before"></span><span class="ba-lbl r" data-t="ba_after"></span>
-      <span class="ba-handle" id="baHandle" aria-hidden="true"></span>
-      <input type="range" id="baRange" min="0" max="100" value="50" data-tt="ba_lbl">
-    </div>
+<section class="band alt" id="media" data-page="works">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 data-t="md_h"></h2><p data-t="md_p"></p></div>
+    <h3 class="md-sub" data-t="md_vid"></h3>
+    <div class="vgrid" id="mdVids"></div>
+    <h3 class="md-sub" data-t="md_photo"></h3>
+    <div class="pgrid" id="mdPhotos"></div>
+    <p class="hint md-note" data-t="md_note"></p>
   </div>
 </section>
 
 <span id="name" class="anchor"></span>
-<section class="band alt" id="fonts">
+<section class="band alt" id="fonts" data-page="design">
   <div class="wrap">
     <div class="sec-head reveal"><h2 data-t="fn_h"></h2><p data-t="fn_p"></p></div>
     <div class="fn-ctl">
@@ -651,14 +699,14 @@ dialog .btn{min-width:96px}
 </section>
 
 <span id="flow" class="anchor"></span>
-<section class="band" id="how">
+<section class="band" id="how" data-page="guide">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">04</p><h2 data-t="hw_h"></h2></div>
     <ol class="how" id="howList"></ol>
   </div>
 </section>
 
-<section class="band alt" id="price">
+<section class="band alt" id="price" data-page="guide">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">05</p><h2 data-t="pr_h"></h2><p data-t="pr_p"></p></div>
     <div class="prgrid">
@@ -673,17 +721,18 @@ dialog .btn{min-width:96px}
   </div>
 </section>
 
-<section class="band" id="faq"><div class="wrap narrow"><div class="sec-head"><h2 data-t="nav_faq"></h2></div><div id="faqs"></div></div></section>
+<section class="band" id="faq" data-page="guide"><div class="wrap narrow"><div class="sec-head"><h2 data-t="nav_faq"></h2></div><div id="faqs"></div></div></section>
 
-<section class="band about" id="about">
+<section class="band about" id="about" data-page="about">
   <div class="wrap about-in">
     <div class="reveal"><p class="eyebrow">SAIGON STITCH</p><h2 data-t="about_h"></h2></div>
     <div class="reveal"><p data-t="about_p1"></p><p data-t="about_p2"></p></div>
   </div>
+  <div class="wrap"><div class="about-ph reveal" id="aboutPh"></div></div>
 </section>
 
 <span id="quote" class="anchor"></span>
-<section class="band alt" id="contact">
+<section class="band alt" id="contact" data-page="contact">
   <div class="wrap narrow">
     <div class="sec-head"><h2 data-t="q_h"></h2><p data-t="q_p"></p></div>
     <form class="card" id="qForm" novalidate>
@@ -728,6 +777,7 @@ dialog .btn{min-width:96px}
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="lb" class="lb"><form method="dialog"><button class="btn icon lb-x" value="close" data-tt="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
 <dialog id="dlg"><form method="dialog" class="dlg"><h3 id="dlgH"></h3><div id="dlgB"></div><div class="row gap-s end" id="dlgA"></div></form></dialog>
 
 <script>
@@ -751,7 +801,32 @@ window.SS_CONFIG = {
   },
   assets: {
     hero: null,          // ví dụ 'assets/hero/hero-embroidery-macro.webp'
-    heroAlt: ['', '', '']
+    heroAlt: ['', '', ''],
+    // Video hero (ưu tiên hơn hero ảnh/SVG). null = dùng hình minh họa SVG cũ.
+    heroVideo: { src: 'assets/media/v07.mp4', poster: 'assets/media/v07.webp' }
+  },
+  // Ảnh & video (đã nén cho web). Thêm/bớt ở đây; cap/alt theo thứ tự [日本語, Tiếng Việt, English].
+  media: {
+    reel: ['v01', 'v04', 'v06'],
+    videos: [
+      { id: 'v01', cap: ['名前刺繍（筆記体）', 'Thêu tên chữ viết tay', 'Name in script'] },
+      { id: 'v04', cap: ['キャップへの刺繍', 'Thêu lên nón', 'Embroidery on caps'] },
+      { id: 'v07', tall: true, cap: ['ハートのワンポイント', 'Điểm nhấn trái tim', 'Heart accent'] },
+      { id: 'v03', cap: ['レース調モチーフ', 'Họa tiết ren', 'Lace-style motif'] },
+      { id: 'v06', cap: ['小花のワンポイント', 'Hoa nhỏ điểm nhấn', 'Small floral accent'] },
+      { id: 'v05', cap: ['立体感のある文字刺繍', 'Chữ thêu có chiều sâu', 'Textured lettering'] },
+      { id: 'v02', cap: ['名入れの仕上がり', 'Đường thêu tên cận cảnh', 'Name stitching up close'] },
+      { id: 'v08', cap: ['連続パターン', 'Họa tiết lặp lại', 'Repeat pattern'] }
+    ],
+    photos: [
+      { id: 'p02', alt: ['刺繍機でアルファベットを刺繍', 'Máy thêu đang thêu chữ cái', 'Machine stitching letters'] },
+      { id: 'p03', alt: ['模様を縫う針', 'Kim thêu đang chạy họa tiết', 'Needles stitching a pattern'] },
+      { id: 'p06', alt: ['多針刺繍機', 'Máy thêu nhiều kim', 'Multi-needle embroidery machine'] },
+      { id: 'p01', alt: ['針と糸のクローズアップ', 'Cận cảnh kim và chỉ', 'Needles and thread close-up'] },
+      { id: 'p04', alt: ['色とりどりの糸', 'Chỉ nhiều màu', 'Colourful threads'] },
+      { id: 'p05', alt: ['生地の上を走る針', 'Kim thêu chạy trên vải', 'Needles over fabric'] }
+    ],
+    about: ['p02', 'p03', 'p06']
   },
   prices: {
     tiersMm: [50, 100, 150, 200, 250, 300],
@@ -802,8 +877,8 @@ window.SS_CONFIG = {
   /* area: {x0,y0,x1,y1}=vùng thân hợp lệ trên canvas; wMm×hMm = kích thước tối đa. null = không có giới hạn chuẩn. */
   views: {
     tee: {
-      front: { img: null, imgPath: 'assets/products/tshirt/front.webp', svg: 'teeFront', pxPerMm: 0.6, calibrated: false, area: { x0: 165, y0: 110, x1: 435, y1: 535, wMm: 290, hMm: 300 }, pos: [['p_lc', 360, 175], ['p_rc', 240, 175], ['p_cc', 300, 195], ['p_full', 300, 270], ['p_hem', 300, 505]] },
-      back:  { img: null, imgPath: 'assets/products/tshirt/back.webp', svg: 'teeBack', pxPerMm: 0.6, calibrated: false, area: { x0: 165, y0: 95, x1: 435, y1: 535, wMm: 290, hMm: 300 }, pos: [['p_neck', 300, 115], ['p_back', 300, 190], ['p_full', 300, 280], ['p_hem', 300, 505]] },
+      front: { img: 'assets/products/tshirt/front.webp', imgPath: 'assets/products/tshirt/front.webp', svg: 'teeFront', pxPerMm: 0.6, calibrated: false, area: { x0: 165, y0: 110, x1: 435, y1: 535, wMm: 290, hMm: 300 }, pos: [['p_lc', 360, 175], ['p_rc', 240, 175], ['p_cc', 300, 195], ['p_full', 300, 270], ['p_hem', 300, 505]] },
+      back:  { img: 'assets/products/tshirt/back.webp', imgPath: 'assets/products/tshirt/back.webp', svg: 'teeBack', pxPerMm: 0.6, calibrated: false, area: { x0: 165, y0: 95, x1: 435, y1: 535, wMm: 290, hMm: 300 }, pos: [['p_neck', 300, 115], ['p_back', 300, 190], ['p_full', 300, 280], ['p_hem', 300, 505]] },
       sl:    { img: null, imgPath: 'assets/products/tshirt/sleeve-left.webp', svg: 'sleeve', pxPerMm: 2.6, calibrated: false, area: { x0: 160, y0: 130, x1: 440, y1: 425, wMm: 70, hMm: 70 }, pos: [['p_sl', 300, 280]] },
       sr:    { img: null, imgPath: 'assets/products/tshirt/sleeve-right.webp', svg: 'sleeve', pxPerMm: 2.6, calibrated: false, area: { x0: 160, y0: 130, x1: 440, y1: 425, wMm: 70, hMm: 70 }, pos: [['p_sl', 300, 280]] }
     },
@@ -1002,10 +1077,17 @@ window.SS_I18N = {
     w_sample: ['料金の一部は仮の金額です', 'Một phần giá hiện là giá mẫu', 'Some prices are placeholders'],
     ly_count_none: ['なし', 'Không có', 'None'],
 
+    nav_home: ['ホーム', 'Trang chủ', 'Home'], nav_g_design: ['デザイン', 'Thiết kế', 'Design'], nav_g_works: ['アイテム・作品', 'Sản phẩm & mẫu', 'Items & works'], nav_g_guide: ['ご利用ガイド', 'Hướng dẫn', 'Guide'],
+    nav_media: ['写真・動画', 'Ảnh & video', 'Photos & videos'], nav_fonts2: ['名入れ書体', 'Kiểu chữ thêu tên', 'Name fonts'],
+    reel_h: ['ひと針ずつ、かたちに。', 'Từng mũi kim, thành hình.', 'Stitch by stitch.'], reel_p: ['名前・モチーフ・ワンポイント。刺繍が生まれる瞬間をご覧ください。', 'Tên, họa tiết, điểm nhấn — xem khoảnh khắc đường thêu thành hình.', 'Names, motifs and accents: watch embroidery come to life.'],
+    reel_more: ['写真・動画をもっと見る', 'Xem thêm ảnh & video', 'More photos & videos'],
+    md_h: ['写真・動画', 'Ảnh & video', 'Photos & videos'], md_p: ['刺繍ができるまでを写真と動画でご紹介します。', 'Quá trình thêu qua ảnh và video.', 'How embroidery is made, in photos and videos.'],
+    md_vid: ['動画', 'Video', 'Videos'], md_photo: ['写真', 'Ảnh', 'Photos'],
+    md_note: ['※写真・動画は刺繍工程のイメージです。', '* Ảnh và video minh họa quy trình thêu.', '* Photos and videos illustrate the embroidery process.'],
+    hero_cap_v: ['刺繍の様子（イメージ）', 'Khoảnh khắc thêu (minh họa)', 'Embroidery in progress (illustrative)'],
     nav_collection: ['コレクション', 'Bộ sưu tập', 'Collection'], nav_gallery: ['ギャラリー', 'Phong cách', 'Gallery'], nav_how: ['ご利用の流れ', 'Cách đặt', 'How it works'], nav_about: ['私たちについて', 'Về chúng tôi', 'About'], nav_contact: ['お問い合わせ', 'Liên hệ', 'Contact'], nav_studio2: ['デザインスタジオ', 'Studio thiết kế', 'Design studio'],
     coll_h: ['コレクション', 'Bộ sưu tập', 'Collection'], coll_p: ['刺繍するベースを選んでください。カーソルを合わせると背面を表示します。', 'Chọn món đồ để thêu. Rê chuột để xem mặt sau.', 'Choose a base. Hover to see the back.'],
     show_h: ['刺繍スタイル', 'Phong cách thêu', 'Embroidery styles'], show_p: ['12のスタイル例。すべて当店のイラストで、まだ制作した商品ではありません。選ぶとスタジオに読み込まれます。', '12 phong cách mẫu. Tất cả là hình minh họa của tiệm, chưa phải sản phẩm đã làm. Chọn để mở trong studio.', '12 example styles. All are illustrations, not finished products. Pick one to open it in the studio.'], show_apply: ['このスタイルで作る', 'Dùng phong cách này', 'Use this style'],
-    ba_h: ['Before / After', 'Trước / Sau', 'Before / After'], ba_p: ['スライダーを動かして、刺繍前と刺繍後を比べてみてください（イラスト）。', 'Kéo thanh trượt để so sánh trước và sau khi thêu (minh họa).', 'Drag the slider to compare before and after (illustration).'], ba_before: ['刺繍前', 'Trước', 'Before'], ba_after: ['刺繍後', 'Sau', 'After'], ba_lbl: ['比較スライダー', 'Thanh so sánh', 'Comparison slider'],
     hw_h: ['ご利用の流れ', 'Cách đặt hàng', 'How it works'],
     hw1: ['アイテムを選ぶ', 'Chọn sản phẩm', 'Choose an item'], hw2: ['刺繍の位置を選ぶ', 'Chọn vị trí thêu', 'Choose a placement'], hw3: ['デザインを作る', 'Tạo thiết kế', 'Create your design'], hw4: ['サイズと糸色を決める', 'Chọn kích thước, màu chỉ', 'Set size and thread'], hw5: ['概算を確認', 'Xem giá ước tính', 'Check the estimate'], hw6: ['見積もり依頼を送る', 'Gửi yêu cầu báo giá', 'Send a request'], hw7: ['当店が確認・制作', 'Tiệm xác nhận & thêu', 'We confirm & stitch'], hw8: ['お届け', 'Giao hàng', 'Delivery'],
     hw1d: ['Tシャツ、ジーンズ、またはお手持ちの品', 'Áo thun, quần jean hoặc đồ của bạn', 'A tee, jeans or your own item'], hw2d: ['胸・背中・袖・脚など', 'Ngực, lưng, tay áo, ống quần…', 'Chest, back, sleeve, leg…'], hw3d: ['文字・モチーフ・ロゴを配置', 'Đặt chữ, họa tiết, logo', 'Place text, motifs, logos'], hw4d: ['mm単位で調整、糸色は約45色', 'Chỉnh theo mm, khoảng 45 màu chỉ', 'Adjust in mm, ~45 thread colours'], hw5d: ['サイズに合わせて自動計算', 'Tự tính theo kích thước', 'Calculated from size'], hw6d: ['メール・LINE・Zaloで送信', 'Gửi qua Email, LINE, Zalo', 'By email, LINE or Zalo'], hw7d: ['正式見積もり・先払い後に制作', 'Báo giá chính thức, chuyển khoản trước rồi thêu', 'Final quote, prepayment, then stitching'], hw8d: ['全国一律の送料でお届け', 'Giao hàng, phí ship đồng giá', 'Flat-rate nationwide shipping'],
@@ -1358,10 +1440,11 @@ function preloadConfigImages() {
   if (C.assets.hero) paths.push(C.assets.hero);
   paths.forEach(p => { if (p in imgOk) return; imgOk[p] = false; const im = new Image(); im.onload = () => { imgOk[p] = true; renderStudio(); renderCollection(); renderHero() }; im.onerror = () => { imgOk[p] = false }; im.src = p });
 }
+function useImg(pid, vc, color) { return !!(vc.img && imgOk[vc.img]) && String(color || fabricOf(pid)).toLowerCase() === String(C.products[pid].color).toLowerCase() }
 function baseSvg(pid, view, color) {
   const ps = D.prods[pid], vc = C.views[pid][view];
   if (!color && ps.bg[view] && A[ps.bg[view]]) return `<rect width="600" height="600" fill="#F2F0EB"/><image href="${A[ps.bg[view]]}" x="0" y="0" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>`;
-  if (vc.img && imgOk[vc.img]) return `<image href="${esc(vc.img)}" x="0" y="0" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>`;
+  if (useImg(pid, vc, color)) return `<image href="${esc(vc.img)}" x="0" y="0" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>`;
   const d = C.svg[vc.svg] || '', col = color || fabricOf(pid);
   return `<g>${d.replace(/"F"/g, `"${col}"`)}</g><g>${d.replace(/"F"/g, '"url(#shade)"').replace(/fill="#[0-9a-f]{3,8}"/gi, 'fill="none"')}</g>`;
 }
@@ -1827,7 +1910,7 @@ async function renderViewToCanvas(pid, view, fmt, size = 2048, mode = S.mode) {
   if (fmt === 'jpeg') { ctx.fillStyle = '#F7F6F2'; ctx.fillRect(0, 0, size, size) }
   const contain = im => { const r = Math.min(size / im.naturalWidth, size / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; ctx.drawImage(im, (size - w) / 2, (size - h) / 2, w, h) };
   if (ps.bg[view] && A[ps.bg[view]]) contain(await U.loadImg(A[ps.bg[view]]));
-  else if (vc.img && imgOk[vc.img]) contain(await U.loadImg(vc.img));
+  else if (useImg(pid, vc)) contain(await U.loadImg(vc.img));
   else { const d = C.svg[vc.svg], col = fabricOf(pid); ctx.drawImage(await U.loadImg(svgURL(d.replace(/"F"/g, `"${col}"`) + d.replace(/"F"/g, '"url(#shade)"').replace(/fill="#[0-9a-f]{3,8}"/gi, 'fill="none"'), size, size, '0 0 600 600')), 0, 0, size, size) }
   for (const l of ps.layers[view]) {
     if (!l.visible) continue;
@@ -1931,7 +2014,7 @@ async function applyDesign(pid, layersByView, opts = {}) {
   if (opts.fabric && C.products[pid].supply !== 'own' && opts.fabric.toLowerCase() !== C.products[pid].color.toLowerCase()) { ps.bring = true; ps.fab = opts.fabric } else if (opts.fabric && C.products[pid].supply === 'own') ps.fab = opts.fabric;
   for (const v in layersByView) for (const o of layersByView[v]) { const l = await makeLayer(Object.assign({}, o), pid, v); ps.layers[v].push(l) }
   S.prod = pid; S.view = Object.keys(layersByView)[0]; S.sel = null; S.multi.clear(); commit(); autoView(); renderStudio();
-  $('#studio').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
+  goTo('studio');
   return true;
 }
 async function applyPreset(pr) { if (await applyDesign(pr.product, pr.layers)) toast(t('t_preset'), { action: { label: t('tb_undo'), fn: undo } }) }
@@ -2098,7 +2181,8 @@ new ResizeObserver(() => { drawSel(); drawGrid() }).observe(st);
 
 /* ---------------- Trang: hero ---------------- */
 function renderHero() {
-  const box = $('#heroArt');
+  const box = $('#heroArt'), hv = C.assets.heroVideo;
+  if (hv && hv.src) { if (!box.querySelector('video')) box.innerHTML = `<video src="${esc(hv.src)}" poster="${esc(hv.poster || '')}" muted loop playsinline ${RM.matches ? 'controls' : 'autoplay'} preload="metadata" aria-labelledby="heroCap"></video>`; $('#heroCap').textContent = t('hero_cap_v'); return }
   if (C.assets.hero && imgOk[C.assets.hero]) { box.innerHTML = `<img src="${esc(C.assets.hero)}" alt="${esc(tr(C.assets.heroAlt))}" width="1200" height="1400" fetchpriority="high">`; return }
   const gold = { type: 'motif', motif: 'sen', color: '#D4AF37', stitch: { type: 'satin', angle: 58, density: 1, sheen: .8, depth: .7 }, id: 'h1' };
   const word = { type: 'text', text: 'Saigon', font: 'Great Vibes', color: '#F3EEDC', stitch: { type: 'satin', angle: 30, density: 1, sheen: .7, depth: .7 }, id: 'h2', align: 'center', lh: 1.15, shape: 'straight' };
@@ -2132,7 +2216,7 @@ function renderCollection() {
   }).join('');
   observeReveal();
 }
-$('#collCards').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; S.prod = b.dataset.open; S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); $('#studio').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }) });
+$('#collCards').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; S.prod = b.dataset.open; S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); goTo('studio') });
 async function styleSvg(s, ctx) {
   const vc = C.views[s.product][s.view], k = vc.pxPerMm, lays = [];
   for (const o of s.layers) { const l = await makeLayer(Object.assign({ id: uid() }, styleLayerPos(o, s.product, s.view)), s.product, s.view).catch(() => null); if (l) lays.push(l) }
@@ -2149,15 +2233,68 @@ async function renderGallery() {
   $('#styleGrid').innerHTML = out.join(''); observeReveal();
 }
 $('#styleGrid').addEventListener('click', e => { const b = e.target.closest('[data-style]'); if (b) applyStyle(C.styles.find(s => s.id === b.dataset.style)) });
-async function renderBA() {
-  const s = C.styles.find(x => x.id === 'luxury') || C.styles[0], r = await styleSvg(s, 'ba'), d = C.svg[r.vc.svg].replace(/"F"/g, `"${s.fabric}"`);
-  const base = `<rect x="-300" y="-300" width="1200" height="1200" fill="#ECE8E1"/><g>${d}</g>`;
-  $('#baBefore').innerHTML = `<svg viewBox="${r.vb}" aria-hidden="true">${base}</svg>`;
-  $('#baAfter').innerHTML = `<svg viewBox="${r.vb}" aria-hidden="true">${base}${r.body}</svg>`;
-  setBA(+$('#baRange').value);
+
+/* ---------------- Trang: ảnh & video ---------------- */
+const MD = 'assets/media/';
+const vidCard = (v, cls) => `<figure class="vcard reveal${v.tall ? ' tall' : ''}${cls || ''}"><video data-src="${MD}${v.id}.mp4" poster="${MD}${v.id}.webp" muted loop playsinline preload="none" ${RM.matches ? 'controls' : ''} aria-label="${esc(tr(v.cap))}"></video><figcaption>${esc(tr(v.cap))}</figcaption></figure>`;
+const photoBtn = p => `<button type="button" class="reveal" data-ph="${p.id}" aria-label="${esc(tr(p.alt))}"><img src="${MD}${p.id}-s.webp" alt="${esc(tr(p.alt))}" loading="lazy" decoding="async" width="800" height="600"></button>`;
+let vio = null;
+function watchVideos() {
+  const vs = $$('video[data-src]');
+  const load = v => { if (!v.src) { v.src = v.dataset.src } };
+  if (RM.matches || !('IntersectionObserver' in window)) { vs.forEach(load); return }
+  if (!vio) vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { load(v); const p = v.play(); if (p) p.catch(() => {}) } else if (!v.paused) v.pause() }), { threshold: .35 });
+  vs.forEach(v => vio.observe(v));
 }
-function setBA(v) { $('#baAfter').style.clipPath = `inset(0 0 0 ${v}%)`; $('#baHandle').style.left = v + '%' }
-$('#baRange').addEventListener('input', e => setBA(+e.target.value));
+function renderMedia() {
+  const M = C.media; if (!M) return; const byId = id => M.videos.find(v => v.id === id), ph = id => M.photos.find(p => p.id === id);
+  $('#reelGrid').innerHTML = M.reel.map(id => vidCard(Object.assign({}, byId(id), { tall: false }))).join('');
+  $('#mdVids').innerHTML = M.videos.map(v => vidCard(v)).join('');
+  $('#mdPhotos').innerHTML = M.photos.map(photoBtn).join('');
+  $('#aboutPh').innerHTML = M.about.map(id => photoBtn(ph(id))).join('');
+  observeReveal(); watchVideos();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ph]'); if (!b) return; const p = C.media.photos.find(x => x.id === b.dataset.ph), lb = $('#lb');
+  $('#lbImg').src = MD + p.id + '.webp'; $('#lbImg').alt = tr(p.alt); $('#lbCap').textContent = tr(p.alt);
+  if (lb.showModal) lb.showModal(); else window.open(MD + p.id + '.webp', '_blank');
+});
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') e.target.close() });
+
+/* ---------------- Điều hướng theo trang (menu sổ xuống) ---------------- */
+let curPage = null;
+function secOf(id) {
+  let el = id && document.getElementById(id); if (!el) return null;
+  if (el.classList.contains('anchor')) { let n = el.nextElementSibling; while (n && !n.dataset.page) n = n.nextElementSibling; el = n }
+  return el && (el.dataset.page ? el : el.closest('[data-page]')) ? el : null;
+}
+function show(id, smooth) {
+  const target = secOf(id) || $('#top'), sec = target.dataset.page ? target : target.closest('[data-page]'), page = sec.dataset.page, changed = page !== curPage;
+  if (changed) {
+    $$('main [data-page]').forEach(x => { x.hidden = x.dataset.page !== page });
+    $$('main video').forEach(v => { if (!v.paused && v.closest('[hidden]')) v.pause() });
+    curPage = page; document.body.dataset.page = page;
+    if (page === 'design') requestAnimationFrame(() => { autoView(); renderStudio(); drawSel(); drawGrid() });
+  }
+  const first = $$(`main [data-page="${page}"]`)[0];
+  $$('#nav a').forEach(a => { const s = secOf(a.getAttribute('href').slice(1)); a.toggleAttribute('aria-current', false); if (s && s.id === target.id) a.setAttribute('aria-current', 'page') });
+  $$('#nav .dd').forEach(d => d.classList.toggle('cur', !!d.querySelector('[aria-current]')));
+  if (target === first) scrollTo({ top: 0, behavior: changed || !smooth || RM.matches ? 'instant' : 'smooth' });
+  else target.scrollIntoView({ behavior: changed || !smooth || RM.matches ? 'instant' : 'smooth' });
+  if (changed) observeReveal();
+}
+function goTo(id) { if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); show(id, true) }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+  const id = a.getAttribute('href').slice(1); if (!id || !secOf(id)) return;
+  e.preventDefault(); closeDD(); goTo(id);
+});
+addEventListener('popstate', () => show(location.hash.slice(1)));
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+function closeDD(except) { $$('#nav .dd.open').forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('.ddb').setAttribute('aria-expanded', false) } }) }
+$$('#nav .ddb').forEach(b => b.addEventListener('click', () => { const d = b.parentElement, o = !d.classList.contains('open'); closeDD(d); d.classList.toggle('open', o); b.setAttribute('aria-expanded', o) }));
+document.addEventListener('click', e => { if (!e.target.closest('#nav .dd')) closeDD() });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD() });
 
 /* ---------------- Trang: font, giá, FAQ, chân trang ---------------- */
 let fnFilter = 'all', fnColor = '#FFFFFF';
@@ -2181,7 +2318,7 @@ $('#fnGrid').addEventListener('click', async e => {
   const l = S.sel && findL(S.sel);
   if (l && l.type === 'text') { l.font = font; await U.fontLoad(font, l.text); refit(l); commit(); renderStudio() }
   else await addLayer({ type: 'text', text: txt, font, color: fnColor, hMm: 25 });
-  $('#studio').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); toast(t('t_font'));
+  goTo('studio'); toast(t('t_font'));
 });
 function renderPrices() {
   const pr = C.prices, tag = s => s ? ` <span class="stag">${esc(t('tag_sample'))}</span>` : '';
@@ -2207,7 +2344,7 @@ function applyLang() {
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lang === L));
   $('#menuBtn').setAttribute('aria-label', t('menu'));
   if (!S.qtyOk) $('#qtyErr').textContent = t('qty_err', { m: C.prices.qtyMax });
-  setMethod(S.method); renderLibrary(); renderStudio(); renderCollection(); renderFonts(); renderGallery(); renderBA(); renderPrices(); renderFaq(); renderHow(); renderLegal();
+  setMethod(S.method); renderLibrary(); renderHero(); renderStudio(); renderCollection(); renderFonts(); renderGallery(); renderMedia(); renderPrices(); renderFaq(); renderHow(); renderLegal();
   if (!$('#review').hidden) $('#review').hidden = true; S.quoteSig = null;
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { L = +b.dataset.lang; try { localStorage.setItem('ss_lang', L) } catch (e) {} applyLang() }));
@@ -2228,11 +2365,11 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(
 
 /* ---------------- Khởi động ---------------- */
 try { const s = localStorage.getItem('ss_lang'); if (s !== null && /^[012]$/.test(s)) L = +s } catch (e) {}
-preloadConfigImages(); setViewBox(); applyLang(); renderHero(); observeReveal(); $('#studioEl').dataset.pane = 'add'; $$('#stTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.pane === 'add')); autoView(); vv();
+preloadConfigImages(); setViewBox(); applyLang(); show(location.hash.slice(1)); observeReveal(); $('#studioEl').dataset.pane = 'add'; $$('#stTabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.pane === 'add')); autoView(); vv();
 snap = JSON.stringify(D); updUndo();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
   for (const pid in D.prods) for (const v in D.prods[pid].layers) D.prods[pid].layers[v].forEach(l => { if (l.type === 'text') { measure(l); if (l.fit && l.ratio) l.wMm = l.hMm * l.bw / l.bh; clampSize(l, C.views[pid][v]) } });
-  snap = JSON.stringify(D); renderStudio(); renderFonts(); renderGallery(); renderBA();
+  snap = JSON.stringify(D); renderStudio(); renderFonts(); renderGallery();
 });
 DB.get().then(v => { if (v) toast(t('draft_found'), { action: { label: t('draft_restore'), fn: openDraft } }) }).catch(() => {});
 addEventListener('resize', () => { if (!isMobile() && S.sheet) closeSheet() });
