@@ -614,15 +614,15 @@ dialog .btn{min-width:96px}
             <div id="fabBox">
               <div id="fabWrap"><p class="lbl" data-t="fabric_color"></p><div class="swatches" id="fabric"></div></div>
               <p class="lbl" data-t="own_photo"></p>
-              <div class="row gap-s wrapr"><label class="btn sm file"><span data-t="own_photo_up"></span><input type="file" id="upBg" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="btn sm" id="rmBg" data-t="own_photo_rm"></button></div>
+              <div class="row gap-s wrapr"><label class="btn sm file"><span data-t="own_photo_up"></span><input type="file" id="upBg" accept="image/*"></label><button type="button" class="btn sm" id="rmBg" data-t="own_photo_rm"></button></div>
             </div>
           </section>
           <section class="pane" data-for="add">
             <h3 data-t="sec_add"></h3>
             <div class="addgrid">
               <button type="button" class="btn add" id="addText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span data-t="add_text"></span></button>
-              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7 16l4-4 3 3 2-2 2 3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-t="add_logo"></span><input type="file" id="upLogo" accept="image/png,image/jpeg,image/webp"></label>
-              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg><span data-t="add_photo"></span><input type="file" id="upPhoto" accept="image/png,image/jpeg,image/webp"></label>
+              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7 16l4-4 3 3 2-2 2 3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span data-t="add_logo"></span><input type="file" id="upLogo" accept="image/*"></label>
+              <label class="btn add file"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg><span data-t="add_photo"></span><input type="file" id="upPhoto" accept="image/*"></label>
             </div>
             <p class="hint" data-t="up_hint"></p>
           </section>
@@ -854,7 +854,8 @@ window.SS_CONFIG = {
     shipSample: false,
     qtyMax: 300
   },
-  upload: { maxBytes: 10 * 1024 * 1024, maxPixels: 20000000, types: ['image/png', 'image/jpeg', 'image/webp'] },
+  // Không giới hạn dung lượng: ảnh lớn được thu nhỏ trong trình duyệt (cạnh dài tối đa maxSide px) rồi mới dùng.
+  upload: { maxSide: 2400 },
   text: { maxGraphemes: 30, maxLines: 3 },
   history: { max: 50 },
   editor: { gridMm: 10, snapMm: 5, guidePx: 6 },
@@ -1019,7 +1020,7 @@ window.SS_I18N = {
     own_photo_up: ['写真を選ぶ', 'Chọn ảnh', 'Choose photo'], own_photo_rm: ['写真を外す', 'Bỏ ảnh', 'Remove photo'],
     sec_add: ['刺繍を追加', 'Thêm chi tiết thêu', 'Add embroidery'], add_text: ['文字・名前・数字', 'Chữ / tên / số', 'Text / name / number'], add_logo: ['ロゴ画像', 'Ảnh logo', 'Logo image'], add_photo: ['写真刺繍（要相談）', 'Thêu ảnh (cần tư vấn)', 'Photo (ask us)'],
     motifs_free: ['当店モチーフ（デザイン料無料）', 'Họa tiết của tiệm (miễn phí thiết kế)', 'Our motifs (free design)'],
-    up_hint: ['PNG・JPEG・WebP、10MB・2000万画素まで', 'PNG, JPEG, WebP · tối đa 10MB, 20 triệu điểm ảnh', 'PNG, JPEG, WebP · up to 10MB, 20 megapixels'],
+    up_hint: ['どんなサイズの画像でもOK。大きな画像は自動で縮小します', 'Ảnh kích thước nào cũng được, ảnh lớn sẽ tự thu nhỏ', 'Any image size. Large images are resized automatically'],
     start_h: ['はじめ方', 'Bắt đầu', 'Start'], sample_use: ['サンプルを使う', 'Dùng mẫu thử', 'Use a sample'], new_design: ['すべてクリア', 'Xoá hết, làm mới', 'Clear all'],
     layers_h: ['レイヤー', 'Các lớp thêu', 'Layers'], layers_empty: ['まだ刺繍がありません。左の「追加」から始めましょう。', 'Chưa có chi tiết thêu. Hãy bắt đầu từ mục "Thêm".', 'No embroidery yet. Start from “Add”.'],
     ly_hide: ['非表示', 'Ẩn', 'Hide'], ly_show: ['表示', 'Hiện', 'Show'], ly_lock: ['ロック', 'Khoá', 'Lock'], ly_unlock: ['ロック解除', 'Mở khoá', 'Unlock'], ly_up: ['前面へ', 'Lên trên', 'Bring forward'], ly_down: ['背面へ', 'Xuống dưới', 'Send backward'], ly_dup: ['複製', 'Nhân đôi', 'Duplicate'], ly_del: ['削除', 'Xoá', 'Delete'], ly_name: ['レイヤー名', 'Tên lớp', 'Layer name'],
@@ -1055,7 +1056,7 @@ window.SS_I18N = {
     p_thighL: ['左もも', 'Đùi trái', 'Left thigh'], p_thighR: ['右もも', 'Đùi phải', 'Right thigh'], p_hemL: ['左裾', 'Gấu trái', 'Left hem'], p_hemR: ['右裾', 'Gấu phải', 'Right hem'], p_pocketL: ['左後ろポケット', 'Túi sau trái', 'Left back pocket'], p_pocketR: ['右後ろポケット', 'Túi sau phải', 'Right back pocket'], p_side: ['脇（縦）', 'Dọc ống quần', 'Along the leg'], p_hip: ['腰', 'Hông', 'Hip'], p_heel: ['かかと', 'Gót', 'Heel'], p_quarter: ['サイド', 'Thân bên', 'Quarter'],
     t_saved: ['下書きを保存しました', 'Đã lưu nháp', 'Draft saved'], t_save_fail: ['下書きを保存できませんでした（ブラウザの保存容量）', 'Không lưu được nháp (bộ nhớ trình duyệt)', 'Could not save the draft (browser storage)'],
     t_restored: ['下書きを開きました', 'Đã mở bản nháp', 'Draft opened'], t_cleared: ['下書きを削除しました', 'Đã xoá bản nháp', 'Draft deleted'], t_nodraft: ['下書きはありません', 'Không có bản nháp', 'No draft found'],
-    t_up_type: ['PNG・JPEG・WebPのみ対応しています', 'Chỉ nhận PNG, JPEG, WebP', 'Only PNG, JPEG and WebP are supported'],
+    t_up_type: ['画像ファイルを選んでください', 'Hãy chọn file ảnh', 'Please choose an image file'],
     t_up_size: ['ファイルが10MBを超えています。小さくしてから選んでください', 'File lớn hơn 10MB. Hãy giảm kích thước rồi chọn lại', 'The file is over 10MB. Please resize it and try again'],
     t_up_px: ['画像が大きすぎます（2000万画素まで）。縮小してください', 'Ảnh quá lớn (tối đa 20 triệu điểm ảnh). Hãy thu nhỏ ảnh', 'The image is too large (20 megapixels max). Please downsize it'],
     t_up_decode: ['画像を読み込めませんでした。別のファイルをお試しください', 'Không đọc được ảnh. Hãy thử file khác', 'Could not read the image. Please try another file'],
@@ -1900,13 +1901,19 @@ const readURL = file => new Promise((res, rej) => { const r = new FileReader(); 
 const decode = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => (im.naturalWidth && im.naturalHeight) ? res(im) : rej('t_up_decode'); im.onerror = () => rej('t_up_decode'); im.src = url });
 async function validUpload(file) {
   if (!file) throw 'none';
-  if (file.type && !C.upload.types.includes(file.type)) throw 't_up_type';
-  if (file.size > C.upload.maxBytes) throw 't_up_size';
-  const url = await readURL(file);
-  if (!/^data:image\/(png|jpeg|webp);base64,/.test(url)) throw 't_up_type';
-  const im = await decode(url);
-  if (im.naturalWidth * im.naturalHeight > C.upload.maxPixels) throw 't_up_px';
-  return { url, ar: im.naturalHeight / im.naturalWidth };
+  if (file.type && !/^image\//.test(file.type)) throw 't_up_type';
+  const src = URL.createObjectURL(file);
+  try {
+    const im = await decode(src), w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, C.upload.maxSide / Math.max(w, h));
+    const cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k)), cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+    const ctx = cv.getContext('2d'); ctx.drawImage(im, 0, 0, cw, ch);
+    // Có vùng trong suốt → giữ PNG; ảnh chụp thường → JPEG cho nhẹ
+    let alpha = false;
+    if (!/jpe?g/i.test(file.type)) { const t = document.createElement('canvas'); t.width = t.height = 64; const tc = t.getContext('2d'); tc.drawImage(cv, 0, 0, 64, 64); const d = tc.getImageData(0, 0, 64, 64).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { alpha = true; break } }
+    const url = cv.toDataURL(alpha ? 'image/png' : 'image/jpeg', .9);
+    if (!/^data:image\/(png|jpeg);base64,/.test(url)) throw 't_up_decode';
+    return { url, ar: h / w };
+  } finally { URL.revokeObjectURL(src) }
 }
 async function handleUpload(inp, kind) {
   const file = inp.files && inp.files[0]; inp.value = ''; if (!file) return;
