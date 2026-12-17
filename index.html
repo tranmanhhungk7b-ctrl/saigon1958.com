@@ -1703,7 +1703,7 @@ function setPane(p, auto) {
 
 /* ---------------- Panel: sản phẩm / thêm / thư viện ---------------- */
 function renderProdSeg() {
-  $('#prodSeg').innerHTML = PIDS.map(id => { const p = C.products[id], v = C.views[id][p.views[0]]; return `<button type="button" class="pmini" data-prod="${id}" aria-pressed="${id === S.prod}"><svg viewBox="0 0 600 600" aria-hidden="true">${C.svg[v.svg].replace(/"F"/g, `"${p.color}"`)}</svg><span>${esc(tr(p.name))}</span></button>` }).join('');
+  $('#prodSeg').innerHTML = PIDS.map(id => { const p = C.products[id], v = C.views[id][p.views[0]]; return `<button type="button" class="pmini" data-prod="${id}" aria-pressed="${id === S.prod}"><svg viewBox="0 0 600 600" aria-hidden="true">${useImg(id, v) ? `<image href="${esc(v.img)}" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>` : C.svg[v.svg].replace(/"F"/g, `"${p.color}"`)}</svg><span>${esc(tr(p.name))}</span></button>` }).join('');
   const p = C.products[S.prod], ps = P();
   $('#bring').checked = ps.bring; $('#bring').disabled = p.supply === 'own';
   $('#onlyNote').textContent = p.supply === 'own' ? t('tag_own') : '';
