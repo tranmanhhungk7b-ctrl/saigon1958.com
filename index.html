@@ -429,6 +429,15 @@ dialog :focus-visible{outline-color:var(--ink)}
 .dlg img{width:100%;height:auto;border-radius:var(--r-sm);border:1px solid var(--line);max-height:54vh;object-fit:contain;background:var(--bg)}
 dialog .btn{min-width:96px}
 
+/* ---------- Hero: ảnh chạy ra trước, chữ chạy ra sau ---------- */
+@keyframes heroImg{from{opacity:0;transform:translateX(48px) scale(1.04);clip-path:inset(0 0 0 100% round var(--r-lg))}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round var(--r-lg))}}
+@keyframes heroTx{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.js .hero .hero-media,.js .hero .hx,.js .hero figcaption{opacity:0}
+.js .hero.go .hero-media{animation:heroImg 1.1s cubic-bezier(.2,.7,.2,1) both}
+.js .hero.go figcaption{animation:heroTx .6s var(--ease) 1s both}
+.js .hero.go .hx{animation:heroTx .7s cubic-bezier(.2,.7,.2,1) both}
+.js .hero.go .hx:nth-child(1){animation-delay:.75s}.js .hero.go .hx:nth-child(2){animation-delay:.9s}.js .hero.go .hx:nth-child(3){animation-delay:1.05s}.js .hero.go .hx:nth-child(4){animation-delay:1.2s}.js .hero.go .hx:nth-child(5){animation-delay:1.35s}
+
 /* ---------- Reveal ---------- */
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
@@ -464,7 +473,8 @@ dialog .btn{min-width:96px}
   .vgrid,.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero-in{grid-template-columns:1fr}
-  .hero-art{max-width:560px}
+  .hero-art{max-width:560px;order:-1}
+  .hero .hero-media{aspect-ratio:4/3}
   .how{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prgrid,.ftr-in,.about-in{grid-template-columns:1fr}
   .fn-ctl{grid-template-columns:1fr}
@@ -525,6 +535,7 @@ dialog .btn{min-width:96px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
+  .js .hero .hero-media,.js .hero .hx,.js .hero figcaption{opacity:1}
 }
 
 </style>
@@ -564,13 +575,13 @@ dialog .btn{min-width:96px}
 <section class="hero" id="top" data-page="home">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="kicker reveal" data-t="hero_k"></p>
-      <h1 class="reveal" data-t="hero_h"></h1>
-      <p class="lead reveal" data-t="hero_p"></p>
-      <div class="row gap reveal"><a class="btn pri lg" href="#studio" data-t="hero_b1"></a><a class="btn lg ghostline" href="#collection" data-t="hero_b2"></a></div>
-      <ul class="bens reveal"><li data-t="ben1"></li><li data-t="ben2"></li><li data-t="ben3"></li></ul>
+      <p class="kicker hx" data-t="hero_k"></p>
+      <h1 class="hx" data-t="hero_h"></h1>
+      <p class="lead hx" data-t="hero_p"></p>
+      <div class="row gap hx"><a class="btn pri lg" href="#studio" data-t="hero_b1"></a><a class="btn lg ghostline" href="#collection" data-t="hero_b2"></a></div>
+      <ul class="bens hx"><li data-t="ben1"></li><li data-t="ben2"></li><li data-t="ben3"></li></ul>
     </div>
-    <figure class="hero-art reveal"><div id="heroArt" class="hero-media"></div><figcaption id="heroCap" data-t="hero_cap"></figcaption></figure>
+    <figure class="hero-art"><div id="heroArt" class="hero-media"></div><figcaption id="heroCap" data-t="hero_cap"></figcaption></figure>
   </div>
 </section>
 
@@ -2359,6 +2370,7 @@ function show(id, smooth) {
     $$('main [data-page]').forEach(x => { x.hidden = x.dataset.page !== page });
     $$('main video').forEach(v => { if (!v.paused && v.closest('[hidden]')) v.pause() });
     curPage = page; document.body.dataset.page = page;
+    if (page === 'home') { const h = $('#top'); h.classList.remove('go'); void h.offsetWidth; h.classList.add('go') }
     if (page === 'design') requestAnimationFrame(() => { autoView(); renderStudio(); drawSel(); drawGrid() });
   }
   const first = $$(`main [data-page="${page}"]`)[0];
