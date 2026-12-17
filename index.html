@@ -232,6 +232,9 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .wcard img,.wcard video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
 .wcard:hover img,.wcard:hover video{transform:scale(1.04)}
 .wcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.wcard .wm{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#333;font-size:11px;font-weight:600}
+.wgrid.clip .wcard:nth-child(n+13){display:none}
+.wmore{display:flex;justify-content:center;margin-top:22px}
 .wcard .wv{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
 .wcard .wv svg{width:14px;height:14px}
 .wcard:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
@@ -720,7 +723,7 @@ dialog .btn{min-width:96px}
 <section class="band" id="gallery" data-page="works">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">03</p><h2 data-t="show_h"></h2><p data-t="show_p"></p></div>
-    <div class="wgrid" id="styleGrid"></div>
+    <div class="wgrid clip" id="styleGrid"></div><div class="wmore"><button type="button" class="btn" id="wMore" data-t="w_more"></button></div>
   </div>
 </section>
 
@@ -880,7 +883,19 @@ window.SS_CONFIG = {
     { id: 'r21', k: 'p', cap: ['袖のワンポイント', 'Điểm nhấn trên tay áo', 'Sleeve accents'], desc: ['袖口にひまわりと旗のワッペン風刺繍。袖は小さな面積でも、アクセントとしてよく目立ちます。', 'Tay áo thêu hoa hướng dương và lá cờ kiểu miếng dán. Tay áo tuy nhỏ nhưng là điểm nhấn rất nổi.', 'A sunflower and a flag patch-style design on the sleeve. Small, but it stands out.'] },
     { id: 'r22', k: 'p', cap: ['ベトナムTシャツ（2枚）', 'Áo thun Việt Nam (2 áo)', 'Vietnam tees, pair'], desc: ['胸元に国旗と文字、袖にワンポイントを入れた黒Tシャツ2枚。胸と袖など、複数の位置に刺繍できます。', 'Hai áo thun đen thêu cờ và chữ ở ngực, điểm nhấn ở tay áo. Một áo có thể thêu nhiều vị trí như ngực và tay.', 'Two black tees with a flag and lettering on the chest plus sleeve accents. One item can have several positions.'] },
     { id: 'r23', k: 'p', cap: ['胸と袖の刺繍', 'Thêu ngực và tay áo', 'Chest and sleeve'], desc: ['平置きで見た胸元と袖の刺繍。同じデザインをサイズ違いで複数枚作ることもできます。', 'Áo trải phẳng, thấy rõ hình thêu ở ngực và tay áo. Có thể làm nhiều áo cùng mẫu với nhiều size.', 'Laid flat, showing the chest and sleeve designs. We can make several in different sizes.'] },
-    { id: 'r24', k: 'p', cap: ['黒Tシャツの仕上がり', 'Áo thun đen hoàn thiện', 'Finished black tees'], desc: ['刺繍を終えた黒Tシャツ。濃い生地には、赤や白など明るい糸がよく映えます。', 'Áo thun đen đã thêu xong. Trên vải tối, chỉ đỏ và trắng rất nổi bật.', 'Finished black tees. Red and white thread stand out on dark fabric.'] }
+    { id: 'r24', k: 'p', cap: ['黒Tシャツの仕上がり', 'Áo thun đen hoàn thiện', 'Finished black tees'], desc: ['刺繍を終えた黒Tシャツ。濃い生地には、赤や白など明るい糸がよく映えます。', 'Áo thun đen đã thêu xong. Trên vải tối, chỉ đỏ và trắng rất nổi bật.', 'Finished black tees. Red and white thread stand out on dark fabric.'] },
+    { id: 'r25', k: 'p', cap: ['デニムに国旗アート', 'Cờ Việt Nam nét cọ trên quần jean', 'Brush-stroke flag on denim'], desc: ['ジーンズの後ろポケット下に、筆で描いたような国旗を大きく刺繍。デニムにも大きな柄を入れられます。', 'Lá cờ kiểu nét cọ thêu lớn dưới túi sau quần jean. Vải jean vẫn thêu được hình lớn.', 'A large brush-stroke flag below the back pocket of jeans. Denim can take big designs too.'] },
+    { id: 'r26', k: 'p', cap: ['デニムに青い花', 'Hoa xanh trên quần jean', 'Blue flower on denim'], desc: ['ポケットから伸びるように、青い花を刺繍。花びらのグラデーションも糸の色で表現しています。', 'Bông hoa xanh thêu như mọc ra từ túi quần. Màu chuyển của cánh hoa được thể hiện bằng nhiều màu chỉ.', 'A blue flower growing out of the pocket. The petal gradient is built from several thread colours.'] },
+    { id: 'r27', k: 'p', cap: ['デニムに赤い花', 'Hoa đỏ cam trên quần jean', 'Red flowers on denim'], desc: ['赤とオレンジの花を、細い茎のラインと合わせて刺繍。軽やかなワンポイントになります。', 'Hoa đỏ cam thêu cùng nét thân mảnh, tạo điểm nhấn nhẹ nhàng cho quần jean.', 'Red and orange flowers with fine stems. A light, airy accent.'] },
+    { id: 'r28', k: 'p', cap: ['国旗ワッペン風（白・黒）', 'Cờ kiểu miếng dán (áo trắng, đen)', 'Flag patch (white & black)'], desc: ['白と黒のTシャツに、ワッペン風の小さな国旗を刺繍。胸元や袖など位置を選べます。', 'Áo trắng và đen thêu lá cờ nhỏ kiểu miếng dán. Có thể chọn vị trí ngực hoặc tay áo.', 'A small patch-style flag on white and black tees. Chest or sleeve.'] },
+    { id: 'r29', k: 'p', cap: ['袖と背中の国旗', 'Cờ trên tay áo và cổ sau', 'Flag on sleeve and back'], desc: ['袖口と首の後ろに小さな国旗を刺繍。目立ちすぎない位置に入れるのも人気です。', 'Lá cờ nhỏ thêu ở tay áo và sau cổ. Vị trí kín đáo như vậy cũng được nhiều người chọn.', 'Small flags on the sleeve and the back of the neck. Subtle spots are popular too.'] },
+    { id: 'r36', k: 'v', cap: ['背中のワンポイント', 'Điểm nhấn sau lưng áo', 'Back-of-neck accent'], desc: ['首の後ろに小さな国旗を刺繍したTシャツ。後ろには工房の刺繍機も見えます。', 'Áo thun thêu lá cờ nhỏ sau cổ. Phía sau là máy thêu của xưởng.', 'A tee with a small flag at the back of the neck, with our machine in the background.'] },
+    { id: 'r30', k: 'p', mock: true, cap: ['イニシャルのモノグラム', 'Chữ lồng chữ cái đầu', 'Initials monogram'], desc: ['2文字を重ねたモノグラム。赤と白など、色の組み合わせで印象が変わります。', 'Chữ lồng từ hai chữ cái đầu. Đổi cặp màu như đỏ và trắng là đổi hẳn cảm giác.', 'Two overlapping initials. Colour pairings change the mood.'] },
+    { id: 'r31', k: 'p', mock: true, cap: ['ペアのモノグラム', 'Chữ lồng cho áo đôi', 'Monogram for a pair'], desc: ['同じモノグラムをサイズ違いのTシャツに。ペアやファミリーでのオーダーに向いています。', 'Cùng một chữ lồng trên hai áo khác size, hợp làm áo đôi hoặc áo gia đình.', 'The same monogram on tees in two sizes. Great for couples and families.'] },
+    { id: 'r32', k: 'p', mock: true, cap: ['グラデーション糸の文字', 'Chữ thêu màu chuyển', 'Gradient lettering'], desc: ['色が少しずつ変わる文字。上品な色の組み合わせで、シンプルなTシャツが引き締まります。', 'Chữ thêu chuyển màu nhẹ. Phối màu nhã giúp áo trơn trông chỉn chu hơn.', 'Lettering that shifts colour. A refined palette lifts a plain tee.'] },
+    { id: 'r33', k: 'p', mock: true, cap: ['イニシャル（コーデ例）', 'Chữ cái đầu (phối đồ)', 'Initials, styled'], desc: ['胸元にイニシャル、袖に小さな国旗。デニムとトートバッグを合わせたコーデ例です。', 'Chữ cái đầu ở ngực và lá cờ nhỏ ở tay áo, phối cùng quần jean và túi tote.', 'Initials on the chest and a small flag on the sleeve, styled with jeans and a tote.'] },
+    { id: 'r34', k: 'p', mock: true, cap: ['M と N のペアT', 'Áo đôi chữ M và N', 'M and N pair tees'], desc: ['2人のイニシャルを、同じ書体と色でそろえたペアTシャツです。', 'Áo đôi thêu chữ cái đầu của hai người, cùng kiểu chữ và màu.', 'Pair tees with two initials in the same font and colours.'] },
+    { id: 'r35', k: 'p', mock: true, cap: ['グリーンのイニシャル', 'Chữ cái màu xanh lá', 'Green initials'], desc: ['グリーンのグラデーションで仕上げたイニシャル。黒い生地に鮮やかに映えます。', 'Chữ cái đầu chuyển màu xanh lá, nổi bật trên vải đen.', 'Initials in a green gradient, vivid on black fabric.'] }
   ],
   // Ảnh & video (đã nén cho web). Thêm/bớt ở đây; cap/alt theo thứ tự [日本語, Tiếng Việt, English].
   media: {
@@ -1171,7 +1186,7 @@ window.SS_I18N = {
     hero_cap_v: ['刺繍の様子（イメージ）', 'Khoảnh khắc thêu (minh họa)', 'Embroidery in progress (illustrative)'],
     nav_collection: ['コレクション', 'Bộ sưu tập', 'Collection'], nav_gallery: ['刺繍の実例', 'Mẫu thêu thực tế', 'Our work'], nav_how: ['ご利用の流れ', 'Cách đặt', 'How it works'], nav_about: ['私たちについて', 'Về chúng tôi', 'About'], nav_contact: ['お問い合わせ', 'Liên hệ', 'Contact'], nav_studio2: ['デザインスタジオ', 'Studio thiết kế', 'Design studio'],
     coll_h: ['コレクション', 'Bộ sưu tập', 'Collection'], coll_p: ['刺繍するアイテムを選んでください。Tシャツはカーソルを合わせると背面を表示します。', 'Chọn món đồ để thêu. Rê chuột lên áo để xem mặt sau.', 'Choose an item. Hover the tee to see the back.'],
-    show_h: ['刺繍の実例', 'Mẫu thêu thực tế', 'Our embroidery'], show_p: ['当店で実際に刺繍した作品と、制作中の様子です。タップすると大きく表示されます。', 'Những món đồ tiệm đã thêu thật và cảnh máy đang thêu. Bấm vào để xem lớn và đọc mô tả.', 'Real pieces we have stitched, and the machine at work. Tap to view larger.'], show_apply: ['このスタイルで作る', 'Dùng phong cách này', 'Use this style'],
+    show_h: ['刺繍の実例', 'Mẫu thêu thực tế', 'Our embroidery'], show_p: ['当店で実際に刺繍した作品と、制作中の様子です。タップすると大きく表示されます。', 'Những món đồ tiệm đã thêu thật và cảnh máy đang thêu. Bấm vào để xem lớn và đọc mô tả.', 'Real pieces we have stitched, and the machine at work. Tap to view larger.'], w_mock: ['イメージ', 'Ảnh minh họa', 'Mockup'], w_more: ['もっと見る', 'Xem thêm', 'Show more'], show_apply: ['このスタイルで作る', 'Dùng phong cách này', 'Use this style'],
     hw_h: ['ご利用の流れ', 'Cách đặt hàng', 'How it works'],
     hw1: ['アイテムを選ぶ', 'Chọn sản phẩm', 'Choose an item'], hw2: ['刺繍の位置を選ぶ', 'Chọn vị trí thêu', 'Choose a placement'], hw3: ['デザインを作る', 'Tạo thiết kế', 'Create your design'], hw4: ['サイズと糸色を決める', 'Chọn kích thước, màu chỉ', 'Set size and thread'], hw5: ['概算を確認', 'Xem giá ước tính', 'Check the estimate'], hw6: ['見積もり依頼を送る', 'Gửi yêu cầu báo giá', 'Send a request'], hw7: ['当店が確認・制作', 'Tiệm xác nhận & thêu', 'We confirm & stitch'], hw8: ['お届け', 'Giao hàng', 'Delivery'],
     hw1d: ['黒Tシャツ、またはお手持ちの靴', 'Áo thun đen hoặc giày của bạn', 'A black tee or your own shoes'], hw2d: ['胸・背中・靴の側面など', 'Ngực, lưng, mặt bên giày…', 'Chest, back, side of the shoe…'], hw3d: ['文字・モチーフ・ロゴを配置', 'Đặt chữ, họa tiết, logo', 'Place text, motifs, logos'], hw4d: ['mm単位で調整、糸色は約45色', 'Chỉnh theo mm, khoảng 45 màu chỉ', 'Adjust in mm, ~45 thread colours'], hw5d: ['サイズに合わせて自動計算', 'Tự tính theo kích thước', 'Calculated from size'], hw6d: ['メール・LINE・Zaloで送信', 'Gửi qua Email, LINE, Zalo', 'By email, LINE or Zalo'], hw7d: ['正式見積もり・先払い後に制作', 'Báo giá chính thức, chuyển khoản trước rồi thêu', 'Final quote, prepayment, then stitching'], hw8d: ['全国一律の送料でお届け', 'Giao hàng, phí ship đồng giá', 'Flat-rate nationwide shipping'],
@@ -2327,10 +2342,10 @@ function renderGallery() {
   const W = 'assets/works/';
   $('#styleGrid').innerHTML = (C.works || []).map(w => `<figure tabindex="0" role="button" data-md="${w.id}" class="wcard reveal" aria-label="${esc(tr(w.cap))}">${w.k === 'v'
     ? `<video data-src="${W}${w.id}.mp4" poster="${W}${w.id}.webp" muted loop playsinline preload="none"></video><span class="wv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>`
-    : `<img src="${W}${w.id}-s.webp" alt="${esc(tr(w.cap))}" loading="lazy" decoding="async">`}<figcaption>${esc(tr(w.cap))}</figcaption></figure>`).join('');
+    : `<img src="${W}${w.id}-s.webp" alt="${esc(tr(w.cap))}" loading="lazy" decoding="async">`}${w.mock ? `<span class="wm">${esc(t('w_mock'))}</span>` : ''}<figcaption>${esc(tr(w.cap))}</figcaption></figure>`).join('');
   observeReveal(); watchVideos();
 }
-$('#styleGrid').addEventListener('click', e => { const b = e.target.closest('[data-style]'); if (b) applyStyle(C.styles.find(s => s.id === b.dataset.style)) });
+$('#wMore').addEventListener('click', e => { $('#styleGrid').classList.remove('clip'); e.currentTarget.parentNode.hidden = true });
 
 /* ---------------- Trang: ảnh & video ---------------- */
 const MD = 'assets/media/';
@@ -2358,9 +2373,9 @@ let lbI = 0, lbG = 1;
 const mdItems = () => mdGroups()[lbG];
 function lbShow(i) {
   const L2 = mdItems(); lbI = (i + L2.length) % L2.length; const it = L2[lbI], box = $('#lbMedia');
-  const dir = it.dir || MD; box.innerHTML = it.kind === 'v' ? `<video src="${dir}${it.id}.mp4" poster="${dir}${it.id}.webp" controls ${RM.matches ? '' : 'autoplay'} loop muted playsinline></video>` : `<img src="${dir}${it.id}.webp" alt="${esc(tr(it.cap))}">`;
+  const dir = it.dir || MD; box.innerHTML = it.kind === 'v' ? `<video src="${dir}${it.id}.mp4" poster="${dir}${it.id}.webp" controls ${RM.matches ? '' : 'autoplay'} loop playsinline></video>` : `<img src="${dir}${it.id}.webp" alt="${esc(tr(it.cap))}">`;
   $('#lbKind').textContent = t(it.kind === 'v' ? 'md_vid1' : 'md_photo1');
-  $('#lbCap').textContent = tr(it.cap); $('#lbDesc').textContent = it.desc ? tr(it.desc) : '';
+  $('#lbCap').textContent = tr(it.cap) + (it.mock ? ' (' + t('w_mock') + ')' : ''); $('#lbDesc').textContent = it.desc ? tr(it.desc) : '';
   $('#lbCount').textContent = (lbI + 1) + ' / ' + L2.length;
 }
 function lbOpen(id) {
