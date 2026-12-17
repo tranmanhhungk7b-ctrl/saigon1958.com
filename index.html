@@ -189,6 +189,14 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .pgrid img,.about-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .pgrid button:hover img,.about-ph button:hover img{transform:scale(1.04)}
 .md-note{margin-top:14px}
+.qpick{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.qpick button,.qpick label{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color var(--t),box-shadow var(--t)}
+.qpick button:hover,.qpick label:hover{border-color:var(--ink)}
+.qpick [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.qpick img,.qpick .qi{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#EEECE7;flex:none;display:grid;place-items:center}
+.qpick .qi svg{width:20px;height:20px}
+.qpick input{position:absolute;width:1px;height:1px;opacity:0}
+.qpick label:focus-within{outline:3px solid var(--bronze);outline-offset:2px}
 .vgrid+.md-sub{margin-top:40px}
 .about-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
 .vcard{cursor:zoom-in}.vcard:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
@@ -582,7 +590,7 @@ dialog .btn{min-width:96px}
 <span id="design" class="anchor"></span>
 <section class="band studio-band" id="studio" data-page="design" aria-labelledby="stH">
   <div class="wrap wide">
-    <div class="sec-head"><p class="eyebrow">02</p><h2 id="stH" data-t="nav_studio2"></h2><p data-t="st_p"></p></div>
+    <div class="sec-head"><p class="eyebrow">02</p><h2 id="stH" data-t="nav_studio2"></h2><div class="qpick" id="qPick" role="group" aria-labelledby="stH"></div></div>
     <div class="studio" id="studioEl" data-pane="add">
       <div class="tabs" role="tablist" id="stTabs">
         <button type="button" role="tab" data-pane="add" data-t="tab_add"></button><button type="button" role="tab" data-pane="layers" data-t="tab_layers"></button><button type="button" role="tab" data-pane="props" data-t="tab_props"></button><button type="button" role="tab" data-pane="price" data-t="tab_price"></button>
@@ -1010,6 +1018,7 @@ window.SS_I18N = {
     body_tba: ['お見積りが必要です', 'Cần báo giá', 'Quote required'], body_none: ['ボディ代なし', 'Không tính phôi', 'No blank fee'],
     open_studio: ['このアイテムでデザイン', 'Thiết kế với món này', 'Design this item'],
     st_h: ['刺繍スタジオ', 'Studio thiết kế', 'Embroidery studio'],
+    q_up: ['自分の写真をアップロード', 'Tải ảnh đồ của bạn', 'Upload your own photo'],
     st_p: ['表示は配置確認用のイメージです。実際の糸の太さや素材によって、細部は調整してご提案します。', 'Hình hiển thị để xem bố cục. Tiệm sẽ điều chỉnh chi tiết theo độ dày chỉ và chất liệu thật.', 'The preview is for layout. We adapt fine details to real thread thickness and fabric.'],
     tab_add: ['追加', 'Thêm', 'Add'], tab_layers: ['レイヤー', 'Lớp', 'Layers'], tab_props: ['編集', 'Chỉnh', 'Edit'], tab_price: ['概算', 'Giá', 'Price'],
     tb_undo: ['元に戻す', 'Hoàn tác', 'Undo'], tb_redo: ['やり直す', 'Làm lại', 'Redo'], tb_zoomin: ['拡大', 'Phóng to', 'Zoom in'], tb_zoomout: ['縮小', 'Thu nhỏ', 'Zoom out'], tb_fit: ['全体表示', 'Vừa khung', 'Fit'], tb_pan: ['表示を移動', 'Di chuyển khung nhìn', 'Pan view'],
@@ -1706,7 +1715,13 @@ function setPane(p, auto) {
 }
 
 /* ---------------- Panel: sản phẩm / thêm / thư viện ---------------- */
+function renderQPick() {
+  $('#qPick').innerHTML = PIDS.map(id => { const p = C.products[id], v = C.views[id][p.views[0]]; return `<button type="button" data-q="${id}" aria-pressed="${id === S.prod}">${v.img ? `<img src="${esc(v.img)}" alt="" width="40" height="40">` : '<span class="qi"></span>'}${esc(tr(p.name))}</button>` }).join('')
+    + `<label><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>${esc(t('q_up'))}<input type="file" id="qUp" accept="image/*"></label>`;
+}
+function selectProd(id) { if (!C.products[id] || id === S.prod) return; S.prod = id; S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); onDesignChanged() }
 function renderProdSeg() {
+  renderQPick();
   $('#prodSeg').innerHTML = PIDS.map(id => { const p = C.products[id], v = C.views[id][p.views[0]]; return `<button type="button" class="pmini" data-prod="${id}" aria-pressed="${id === S.prod}"><svg viewBox="0 0 600 600" aria-hidden="true">${useImg(id, v) ? `<image href="${esc(v.img)}" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>` : C.svg[v.svg].replace(/"F"/g, `"${p.color}"`)}</svg><span>${esc(tr(p.name))}</span></button>` }).join('');
   const p = C.products[S.prod], ps = P();
   $('#bring').checked = ps.bring; $('#bring').disabled = p.supply === 'own';
@@ -2182,7 +2197,9 @@ if (window.visualViewport) { visualViewport.addEventListener('resize', vv); visu
 
 /* ---------------- Studio: render & nút ---------------- */
 function renderStudio(fade) { renderProdSeg(); renderViews(); drawCanvas(fade); renderLayers(); renderProps(); renderEst(); updUndo() }
-$('#prodSeg').addEventListener('click', e => { const b = e.target.closest('[data-prod]'); if (!b || b.dataset.prod === S.prod) return; S.prod = b.dataset.prod; S.view = C.products[S.prod].views[0]; S.sel = null; S.multi.clear(); autoView(); renderStudio(true); onDesignChanged() });
+$('#prodSeg').addEventListener('click', e => { const b = e.target.closest('[data-prod]'); if (b) selectProd(b.dataset.prod) });
+$('#qPick').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) selectProd(b.dataset.q) });
+$('#qPick').addEventListener('change', e => { if (e.target.id !== 'qUp') return; if (C.products[S.prod].supply !== 'own') P().bring = true; handleUpload(e.target, 'bg') });
 $('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b || b.dataset.view === S.view) return; S.view = b.dataset.view; S.sel = null; S.multi.clear(); autoView(); renderStudio(true) });
 $('#bring').addEventListener('change', e => { if (C.products[S.prod].supply === 'own') return; P().bring = e.target.checked; commit(); renderStudio() });
 $('#fabric').addEventListener('click', e => { const b = e.target.closest('[data-fab]'); if (!b) return; P().fab = b.dataset.fab; commit(); renderStudio() });
