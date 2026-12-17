@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#121212">
 <title>SAIGON STITCH｜伊丹のオーダー刺繍</title>
+<link rel="preload" as="image" href="assets/media/p02.webp" fetchpriority="high">
 <meta name="description" content="兵庫県伊丹市のオーダー刺繍工房。名入れ刺繍・オリジナルTシャツ・スニーカー刺繍を1点から。画面上でデザインして刺繍イメージと概算を確認し、そのまま見積もり依頼できます。">
 <meta property="og:title" content="SAIGON STITCH｜世界にひとつ、あなただけの刺繍。">
 <meta property="og:description" content="名前もロゴも、刺繍で一点ものに。兵庫県伊丹市のオーダー刺繍工房。">
@@ -175,7 +176,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .bens li:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237E5126%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223.5%22%20width%3D%2214%22%20height%3D%2217%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M8%207.5h8M8.5%2012h.01M12%2012h.01M15.5%2012h.01M8.5%2016h.01M12%2016h.01M15.5%2016h.01%22/%3E%3C/svg%3E")}
 .bens li:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237E5126%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%208l8-4%208%204v8l-8%204-8-4z%22/%3E%3Cpath%20d%3D%22M4%208l8%204%208-4M12%2012v8M8%206l8%204%22/%3E%3C/svg%3E")}
 .hero-art{margin:0;position:relative}
-.hero-media{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-3);aspect-ratio:7/8;background:#2F4B6C}
+.hero-media{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-3);aspect-ratio:7/8;background:#E9E3D8}
 .hero-media video{width:100%;height:100%;object-fit:cover;display:block}
 .hero-media svg,.hero-media img{width:100%;height:100%;object-fit:cover}
 #heroPar{transition:transform .5s var(--ease)}
@@ -2331,10 +2332,11 @@ $('#dSave').addEventListener('click', saveDraft); $('#dOpen').addEventListener('
 new ResizeObserver(() => { drawSel(); drawGrid() }).observe(st);
 
 /* ---------------- Trang: hero ---------------- */
+var heroBad = false;
 function renderHero() {
   const box = $('#heroArt'), hv = C.assets.heroVideo;
   if (hv && hv.src) { if (!box.querySelector('video')) box.innerHTML = `<video src="${esc(hv.src)}" poster="${esc(hv.poster || '')}" muted loop playsinline ${RM.matches ? 'controls' : 'autoplay'} preload="metadata" aria-labelledby="heroCap"></video>`; $('#heroCap').textContent = t('hero_cap_v'); return }
-  if (C.assets.hero && imgOk[C.assets.hero]) { $('#heroCap').textContent = t('hero_cap_v'); box.innerHTML = `<img src="${esc(C.assets.hero)}" alt="${esc(tr(C.assets.heroAlt))}" width="1200" height="1400" fetchpriority="high">`; return }
+  if (C.assets.hero && !heroBad) { $('#heroCap').textContent = t('hero_cap_v'); const old = box.querySelector('img'); if (old && old.getAttribute('src') === C.assets.hero) { old.alt = tr(C.assets.heroAlt); return } box.innerHTML = `<img src="${esc(C.assets.hero)}" alt="${esc(tr(C.assets.heroAlt))}" width="1200" height="1400" fetchpriority="high">`; box.querySelector('img').onerror = () => { heroBad = true; renderHero() }; return }
   const gold = { type: 'motif', motif: 'sen', color: '#D4AF37', stitch: { type: 'satin', angle: 58, density: 1, sheen: .8, depth: .7 }, id: 'h1' };
   const word = { type: 'text', text: 'Saigon', font: 'Great Vibes', color: '#F3EEDC', stitch: { type: 'satin', angle: 30, density: 1, sheen: .7, depth: .7 }, id: 'h2', align: 'center', lh: 1.15, shape: 'straight' };
   box.innerHTML = `<svg viewBox="0 0 560 640" role="img" aria-labelledby="heroCap" id="heroSvg"><defs>
