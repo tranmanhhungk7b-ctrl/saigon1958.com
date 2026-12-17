@@ -191,11 +191,25 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .md-note{margin-top:14px}
 .vgrid+.md-sub{margin-top:40px}
 .about-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
-.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:92vh;overflow:visible}
-.lb::backdrop{background:rgba(10,10,10,.88)}
-.lb img{max-width:min(96vw,1400px);max-height:84vh;border-radius:var(--r);display:block;margin:auto}
-.lb p{color:#E8E5DE;text-align:center;font-size:14px;margin-top:10px}
-.lb-x{position:absolute;top:-48px;right:0;background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
+.vcard{cursor:zoom-in}.vcard:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+.vcard::after{content:"";position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(18,18,18,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/16px no-repeat;opacity:.85;transition:opacity var(--t)}
+.vcard:hover::after{opacity:1}
+.lb{border:0;padding:0;background:var(--obsidian);color:var(--ivory);width:min(96vw,1280px);max-width:none;max-height:92vh;border-radius:var(--r-lg);overflow:hidden}
+.lb::backdrop{background:rgba(10,10,10,.85)}
+.lb-in{display:grid;grid-template-columns:minmax(0,1fr) 340px;max-height:92vh;position:relative}
+.lb-media{background:#000;display:grid;place-items:center;min-height:0;overflow:hidden}
+.lb-media img,.lb-media video{width:100%;height:100%;max-height:92vh;object-fit:contain;display:block}
+.lb-txt{padding:56px 28px 28px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.lb-k{font-size:12px;letter-spacing:.18em;color:var(--bronze);margin:0}
+.lb h3{font-family:var(--display-ja);font-size:24px;line-height:1.35;color:#fff}
+.lb-txt>p#lbDesc{color:#CFCBC2;font-size:15px;line-height:1.8}
+.lb-nav{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:8px}
+.lb-nav .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}
+.lb-nav span{font-size:13px;color:#A9A59C;min-width:48px;text-align:center}
+.lb .btn.pri{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+.lb .btn.icon{width:44px;min-width:44px;height:44px;padding:0;flex:none}
+.lb-x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.12);border-color:transparent;color:#fff;z-index:2}
+@media (max-width:899px){.lb{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.lb-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;max-height:100dvh;height:100%}.lb-media img,.lb-media video{max-height:56dvh}.lb-txt{padding:20px 20px 24px}.lb h3{font-size:20px}}
 [data-page][hidden]{display:none!important}
 
 /* ---------- Collection ---------- */
@@ -780,7 +794,7 @@ dialog .btn{min-width:96px}
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<dialog id="lb" class="lb"><form method="dialog"><button class="btn icon lb-x" value="close" data-tt="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+<dialog id="lb" class="lb" aria-labelledby="lbCap"><div class="lb-in"><div class="lb-media" id="lbMedia"></div><div class="lb-txt"><p class="lb-k" id="lbKind"></p><h3 id="lbCap"></h3><p id="lbDesc"></p><div class="lb-nav"><button type="button" class="btn icon" id="lbPrev" data-tt="lb_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="lbCount"></span><button type="button" class="btn icon" id="lbNext" data-tt="lb_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="btn pri full" href="#studio" id="lbCta" data-t="hero_b1"></a></div><form method="dialog"><button class="btn icon lb-x" value="close" data-tt="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form></div></dialog>
 <dialog id="dlg"><form method="dialog" class="dlg"><h3 id="dlgH"></h3><div id="dlgB"></div><div class="row gap-s end" id="dlgA"></div></form></dialog>
 
 <script>
@@ -812,22 +826,22 @@ window.SS_CONFIG = {
   media: {
     reel: ['v01', 'v04', 'v06'],
     videos: [
-      { id: 'v01', cap: ['名前刺繍（筆記体）', 'Thêu tên chữ viết tay', 'Name in script'] },
-      { id: 'v04', cap: ['キャップへの刺繍', 'Thêu lên nón', 'Embroidery on caps'] },
-      { id: 'v07', tall: true, cap: ['ハートのワンポイント', 'Điểm nhấn trái tim', 'Heart accent'] },
-      { id: 'v03', cap: ['レース調モチーフ', 'Họa tiết ren', 'Lace-style motif'] },
-      { id: 'v06', cap: ['小花のワンポイント', 'Hoa nhỏ điểm nhấn', 'Small floral accent'] },
-      { id: 'v05', cap: ['立体感のある文字刺繍', 'Chữ thêu có chiều sâu', 'Textured lettering'] },
-      { id: 'v02', cap: ['名入れの仕上がり', 'Đường thêu tên cận cảnh', 'Name stitching up close'] },
-      { id: 'v08', cap: ['連続パターン', 'Họa tiết lặp lại', 'Repeat pattern'] }
+      { id: 'v01', cap: ['名前刺繍（筆記体）', 'Thêu tên chữ viết tay', 'Name in script'], desc: ['筆記体の名前を、光沢のあるサテンステッチで一文字ずつ縫い上げていきます。名入れはデザイン料無料。デニムや濃色の生地では、明るい糸色がよく映えます。', 'Tên viết tay được thêu từng chữ bằng mũi satin bóng mượt. Thiết kế chữ, tên được miễn phí. Trên vải denim hoặc vải tối màu, chỉ màu sáng sẽ rất nổi bật.', 'A script name stitched letter by letter in glossy satin stitch. Name and lettering design is free. Bright threads stand out on denim and dark fabrics.'] },
+      { id: 'v04', cap: ['キャップへの刺繍', 'Thêu lên nón', 'Embroidery on caps'], desc: ['キャップの正面に文字を刺繍している様子です。立体的な帽子は専用の枠で固定して縫います。キャップへの刺繍は、形や素材によりご相談ください。', 'Thêu chữ lên mặt trước nón lưỡi trai. Nón có dạng cong nên được cố định bằng khung riêng khi thêu. Thêu nón cần trao đổi trước tùy kiểu dáng và chất liệu.', 'Lettering stitched onto the front of caps, held in a dedicated frame. Cap embroidery depends on shape and material, so please ask first.'] },
+      { id: 'v07', tall: true, cap: ['ハートのワンポイント', 'Điểm nhấn trái tim', 'Heart accent'], desc: ['ハートのワンポイントを、下縫いからサテンで仕上げていく工程です。胸元や袖など小さな位置に入れると、さりげないアクセントになります。', 'Điểm nhấn trái tim: từ lớp lót đến mũi satin hoàn thiện. Đặt ở ngực trái hay tay áo sẽ tạo điểm nhấn nhẹ nhàng.', 'A heart accent, from underlay to finished satin. Placed on the chest or sleeve, it makes a subtle accent.'] },
+      { id: 'v03', cap: ['レース調モチーフ', 'Họa tiết ren', 'Lace-style motif'], desc: ['レースのような繊細なモチーフを、細かいステッチで埋めていきます。モチーフの大きさや密度によって、仕上がりの風合いが変わります。', 'Họa tiết kiểu ren được lấp đầy bằng các mũi thêu nhỏ. Kích thước và mật độ mũi thêu sẽ quyết định độ mềm và cảm giác của hình thêu.', 'A delicate lace-style motif filled with fine stitches. Size and stitch density change how the finished piece looks and feels.'] },
+      { id: 'v06', cap: ['小花のワンポイント', 'Hoa nhỏ điểm nhấn', 'Small floral accent'], desc: ['白い生地に小さな花を刺繍しています。複数の糸色を自動で切り替えながら縫うので、小さなモチーフでも色の表現が豊かです。', 'Thêu hoa nhỏ trên vải trắng. Máy tự đổi nhiều màu chỉ trong lúc thêu, nên hình nhỏ vẫn có màu sắc phong phú.', 'Small flowers stitched on white fabric. The machine switches thread colours automatically, so even small motifs can be colourful.'] },
+      { id: 'v05', cap: ['立体感のある文字刺繍', 'Chữ thêu có chiều sâu', 'Textured lettering'], desc: ['光沢のある素材に文字を刺繍しています。素材によって針や糸、下縫いを調整し、きれいな仕上がりを目指します。特殊な素材はお問い合わせください。', 'Thêu chữ lên chất liệu bóng. Tùy chất liệu mà điều chỉnh kim, chỉ và lớp lót để đường thêu đẹp. Chất liệu đặc biệt xin liên hệ trước.', 'Lettering on a glossy material. Needle, thread and underlay are adjusted to the material. Please ask about special fabrics.'] },
+      { id: 'v02', cap: ['名入れの仕上がり', 'Đường thêu tên cận cảnh', 'Name stitching up close'], desc: ['名前刺繍の仕上がりを近くで見た様子です。サテンステッチの糸の流れが光を受けて、立体感のある文字になります。', 'Cận cảnh đường thêu tên đã hoàn thiện. Hướng sợi chỉ satin bắt sáng tạo cảm giác chữ nổi.', 'A finished name up close. The direction of the satin threads catches the light and gives the letters depth.'] },
+      { id: 'v08', cap: ['連続パターン', 'Họa tiết lặp lại', 'Repeat pattern'], desc: ['同じモチーフを連続して刺繍するパターンです。ロゴやマークを複数枚・複数か所に入れる場合も、同じ品質で仕上げます。', 'Họa tiết lặp lại liên tục. Khi cần thêu cùng một logo lên nhiều sản phẩm hoặc nhiều vị trí, chất lượng vẫn đồng đều.', 'A repeating pattern of the same motif. A logo stitched on many items or places keeps the same quality.'] }
     ],
     photos: [
-      { id: 'p02', alt: ['刺繍機で「saigon1958」を刺繍', 'Máy thêu đang thêu chữ saigon1958', 'Machine stitching saigon1958'] },
-      { id: 'p03', alt: ['模様を縫う針', 'Kim thêu đang chạy họa tiết', 'Needles stitching a pattern'] },
-      { id: 'p06', alt: ['多針刺繍機', 'Máy thêu nhiều kim', 'Multi-needle embroidery machine'] },
-      { id: 'p01', alt: ['針と糸のクローズアップ', 'Cận cảnh kim và chỉ', 'Needles and thread close-up'] },
-      { id: 'p04', alt: ['色とりどりの糸', 'Chỉ nhiều màu', 'Colourful threads'] },
-      { id: 'p05', alt: ['生地の上を走る針', 'Kim thêu chạy trên vải', 'Needles over fabric'] }
+      { id: 'p02', alt: ['刺繍機で「saigon1958」を刺繍', 'Máy thêu đang thêu chữ saigon1958', 'Machine stitching saigon1958'], desc: ['刺繍機で「saigon1958」を刺繍しているイメージです。文字・名前・数字のデザインは無料。スタジオで配置とサイズを決めて、そのまま見積もりできます。', 'Hình minh họa máy thêu đang thêu chữ "saigon1958". Thiết kế chữ, tên, số miễn phí. Bạn có thể chọn vị trí, kích thước trong studio rồi xem giá ngay.', 'An illustration of a machine stitching "saigon1958". Lettering, names and numbers are designed free. Set placement and size in the studio and get an estimate.'] },
+      { id: 'p03', alt: ['模様を縫う針', 'Kim thêu đang chạy họa tiết', 'Needles stitching a pattern'], desc: ['針が模様を縫い進めている様子です。デザインはステッチデータに変換してから刺繍します。', 'Kim thêu đang chạy theo họa tiết. Thiết kế được chuyển thành dữ liệu mũi thêu trước khi thêu.', 'Needles working through a pattern. Each design is converted into stitch data before embroidery.'] },
+      { id: 'p06', alt: ['多針刺繍機', 'Máy thêu nhiều kim', 'Multi-needle embroidery machine'], desc: ['多針の刺繍機です。針ごとに違う色の糸をセットし、デザインに合わせて自動で色を切り替えます。', 'Máy thêu nhiều kim. Mỗi kim gắn một màu chỉ và máy tự đổi màu theo thiết kế.', 'A multi-needle machine. Each needle holds a different colour and switches automatically to follow the design.'] },
+      { id: 'p01', alt: ['針と糸のクローズアップ', 'Cận cảnh kim và chỉ', 'Needles and thread close-up'], desc: ['針と糸のクローズアップ。糸の色は、スタジオの糸色パレットから選べます。', 'Cận cảnh kim và chỉ. Màu chỉ có thể chọn trong bảng màu của studio.', 'Needles and thread up close. Choose thread colours from the palette in the studio.'] },
+      { id: 'p04', alt: ['色とりどりの糸', 'Chỉ nhiều màu', 'Colourful threads'], desc: ['色とりどりの糸が針にかけられています。仕上がりの色は、生地の色との組み合わせも大切です。', 'Chỉ nhiều màu được luồn vào từng kim. Màu thêu đẹp cần phối hợp với màu vải.', 'Colourful threads on each needle. Good results come from matching thread to fabric colour.'] },
+      { id: 'p05', alt: ['生地の上を走る針', 'Kim thêu chạy trên vải', 'Needles over fabric'], desc: ['生地の上を走る針。生地の種類に合わせて、刺繍の密度や下縫いを調整します。', 'Kim thêu chạy trên vải. Mật độ mũi và lớp lót được điều chỉnh theo loại vải.', 'Needles over fabric. Stitch density and underlay are adjusted to each fabric.'] }
     ],
     about: ['p02', 'p03', 'p06']
   },
@@ -1085,7 +1099,7 @@ window.SS_I18N = {
     reel_h: ['ひと針ずつ、かたちに。', 'Từng mũi kim, thành hình.', 'Stitch by stitch.'], reel_p: ['名前・モチーフ・ワンポイント。刺繍が生まれる瞬間をご覧ください。', 'Tên, họa tiết, điểm nhấn — xem khoảnh khắc đường thêu thành hình.', 'Names, motifs and accents: watch embroidery come to life.'],
     reel_more: ['写真・動画をもっと見る', 'Xem thêm ảnh & video', 'More photos & videos'],
     md_h: ['写真・動画', 'Ảnh & video', 'Photos & videos'], md_p: ['刺繍ができるまでを写真と動画でご紹介します。', 'Quá trình thêu qua ảnh và video.', 'How embroidery is made, in photos and videos.'],
-    md_vid: ['動画', 'Video', 'Videos'], md_photo: ['写真', 'Ảnh', 'Photos'],
+    md_vid: ['動画', 'Video', 'Videos'], lb_prev: ['前へ', 'Trước', 'Previous'], lb_next: ['次へ', 'Tiếp', 'Next'], md_photo1: ['写真', 'Ảnh', 'Photo'], md_vid1: ['動画', 'Video', 'Video'], md_photo: ['写真', 'Ảnh', 'Photos'],
     md_note: ['※写真・動画は刺繍工程のイメージです。', '* Ảnh và video minh họa quy trình thêu.', '* Photos and videos illustrate the embroidery process.'],
     hero_cap_v: ['刺繍の様子（イメージ）', 'Khoảnh khắc thêu (minh họa)', 'Embroidery in progress (illustrative)'],
     nav_collection: ['コレクション', 'Bộ sưu tập', 'Collection'], nav_gallery: ['ギャラリー', 'Phong cách', 'Gallery'], nav_how: ['ご利用の流れ', 'Cách đặt', 'How it works'], nav_about: ['私たちについて', 'Về chúng tôi', 'About'], nav_contact: ['お問い合わせ', 'Liên hệ', 'Contact'], nav_studio2: ['デザインスタジオ', 'Studio thiết kế', 'Design studio'],
@@ -2239,8 +2253,8 @@ $('#styleGrid').addEventListener('click', e => { const b = e.target.closest('[da
 
 /* ---------------- Trang: ảnh & video ---------------- */
 const MD = 'assets/media/';
-const vidCard = (v, cls) => `<figure class="vcard reveal${v.tall ? ' tall' : ''}${cls || ''}"><video data-src="${MD}${v.id}.mp4" poster="${MD}${v.id}.webp" muted loop playsinline preload="none" ${RM.matches ? 'controls' : ''} aria-label="${esc(tr(v.cap))}"></video><figcaption>${esc(tr(v.cap))}</figcaption></figure>`;
-const photoBtn = p => `<button type="button" class="reveal" data-ph="${p.id}" aria-label="${esc(tr(p.alt))}"><img src="${MD}${p.id}-s.webp" alt="${esc(tr(p.alt))}" loading="lazy" decoding="async" width="800" height="600"></button>`;
+const vidCard = (v, cls) => `<figure tabindex="0" role="button" data-md="${v.id}" class="vcard reveal${v.tall ? ' tall' : ''}${cls || ''}"><video data-src="${MD}${v.id}.mp4" poster="${MD}${v.id}.webp" muted loop playsinline preload="none" ${RM.matches ? 'controls' : ''} aria-label="${esc(tr(v.cap))}"></video><figcaption>${esc(tr(v.cap))}</figcaption></figure>`;
+const photoBtn = p => `<button type="button" class="reveal" data-md="${p.id}" aria-label="${esc(tr(p.alt))}"><img src="${MD}${p.id}-s.webp" alt="${esc(tr(p.alt))}" loading="lazy" decoding="async" width="800" height="600"></button>`;
 let vio = null;
 function watchVideos() {
   const vs = $$('video[data-src]');
@@ -2257,12 +2271,28 @@ function renderMedia() {
   $('#aboutPh').innerHTML = M.about.map(id => photoBtn(ph(id))).join('');
   observeReveal(); watchVideos();
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ph]'); if (!b) return; const p = C.media.photos.find(x => x.id === b.dataset.ph), lb = $('#lb');
-  $('#lbImg').src = MD + p.id + '.webp'; $('#lbImg').alt = tr(p.alt); $('#lbCap').textContent = tr(p.alt);
-  if (lb.showModal) lb.showModal(); else window.open(MD + p.id + '.webp', '_blank');
-});
+/* Khung phóng to ảnh/video + mô tả */
+const mdItems = () => [...C.media.videos.map(v => Object.assign({ kind: 'v' }, v)), ...C.media.photos.map(p => Object.assign({ kind: 'p', cap: p.alt }, p))];
+let lbI = 0;
+function lbShow(i) {
+  const L2 = mdItems(); lbI = (i + L2.length) % L2.length; const it = L2[lbI], box = $('#lbMedia');
+  box.innerHTML = it.kind === 'v' ? `<video src="${MD}${it.id}.mp4" poster="${MD}${it.id}.webp" controls ${RM.matches ? '' : 'autoplay'} loop muted playsinline></video>` : `<img src="${MD}${it.id}.webp" alt="${esc(tr(it.cap))}">`;
+  $('#lbKind').textContent = t(it.kind === 'v' ? 'md_vid1' : 'md_photo1');
+  $('#lbCap').textContent = tr(it.cap); $('#lbDesc').textContent = it.desc ? tr(it.desc) : '';
+  $('#lbCount').textContent = (lbI + 1) + ' / ' + L2.length;
+}
+function lbOpen(id) {
+  const lb = $('#lb'), i = mdItems().findIndex(x => x.id === id); if (i < 0) return;
+  $$('main video').forEach(v => { if (!v.paused) v.pause() });
+  lbShow(i); if (lb.showModal && !lb.open) lb.showModal();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-md]'); if (b) lbOpen(b.dataset.md) });
+document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('figure[data-md]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lbOpen(b.dataset.md) } });
+$('#lbPrev').addEventListener('click', () => lbShow(lbI - 1)); $('#lbNext').addEventListener('click', () => lbShow(lbI + 1));
+$('#lb').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lbShow(lbI - 1); if (e.key === 'ArrowRight') lbShow(lbI + 1) });
 $('#lb').addEventListener('click', e => { if (e.target.id === 'lb') e.target.close() });
+$('#lb').addEventListener('close', () => { $('#lbMedia').innerHTML = ''; watchVideos() });
+$('#lbCta').addEventListener('click', () => $('#lb').close());
 
 /* ---------------- Điều hướng theo trang (menu sổ xuống) ---------------- */
 let curPage = null;
