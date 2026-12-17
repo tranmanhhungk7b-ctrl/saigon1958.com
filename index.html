@@ -192,9 +192,9 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .reel .sec-head p{color:#BDBAB2}
 .reel-cta{margin-top:28px;flex-wrap:wrap}
 .wstrip-wrap{position:relative}
-.wstrip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.wstrip{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;overscroll-behavior-x:contain}
 .wstrip::-webkit-scrollbar{display:none}
-.wstrip .wcard{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}
+.wstrip .wcard{flex:0 0 calc((100% - 48px)/4)}
 .wsnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#222;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2}
 .wsnav svg{width:20px;height:20px}.wsnav.prev{left:-14px}.wsnav.next{right:-14px}.wsnav[disabled]{opacity:0;pointer-events:none}
 @media (max-width:899px){.wstrip .wcard{flex-basis:calc((100% - 32px)/3)}}
@@ -906,13 +906,13 @@ window.SS_CONFIG = {
     { id: 'r27', k: 'p', cap: ['デニムに赤い花', 'Hoa đỏ cam trên quần jean', 'Red flowers on denim'], desc: ['赤とオレンジの花を、細い茎のラインと合わせて刺繍。軽やかなワンポイントになります。', 'Hoa đỏ cam thêu cùng nét thân mảnh, tạo điểm nhấn nhẹ nhàng cho quần jean.', 'Red and orange flowers with fine stems. A light, airy accent.'] },
     { id: 'r28', k: 'p', cap: ['国旗ワッペン風（白・黒）', 'Cờ kiểu miếng dán (áo trắng, đen)', 'Flag patch (white & black)'], desc: ['白と黒のTシャツに、ワッペン風の小さな国旗を刺繍。胸元や袖など位置を選べます。', 'Áo trắng và đen thêu lá cờ nhỏ kiểu miếng dán. Có thể chọn vị trí ngực hoặc tay áo.', 'A small patch-style flag on white and black tees. Chest or sleeve.'] },
     { id: 'r36', k: 'v', cap: ['背中のワンポイント', 'Điểm nhấn sau lưng áo', 'Back-of-neck accent'], desc: ['首の後ろに小さな国旗を刺繍したTシャツ。後ろには工房の刺繍機も見えます。', 'Áo thun thêu lá cờ nhỏ sau cổ. Phía sau là máy thêu của xưởng.', 'A tee with a small flag at the back of the neck, with our machine in the background.'] },
-    { id: 'r30', k: 'p', mock: true, cap: ['イニシャルのモノグラム', 'Chữ lồng chữ cái đầu', 'Initials monogram'], desc: ['2文字を重ねたモノグラム。赤と白など、色の組み合わせで印象が変わります。', 'Chữ lồng từ hai chữ cái đầu. Đổi cặp màu như đỏ và trắng là đổi hẳn cảm giác.', 'Two overlapping initials. Colour pairings change the mood.'] },
-    { id: 'r31', k: 'p', mock: true, cap: ['ペアのモノグラム', 'Chữ lồng cho áo đôi', 'Monogram for a pair'], desc: ['同じモノグラムをサイズ違いのTシャツに。ペアやファミリーでのオーダーに向いています。', 'Cùng một chữ lồng trên hai áo khác size, hợp làm áo đôi hoặc áo gia đình.', 'The same monogram on tees in two sizes. Great for couples and families.'] },
-    { id: 'r33', k: 'p', mock: true, cap: ['イニシャル（コーデ例）', 'Chữ cái đầu (phối đồ)', 'Initials, styled'], desc: ['胸元にイニシャル、袖に小さな国旗。デニムとトートバッグを合わせたコーデ例です。', 'Chữ cái đầu ở ngực và lá cờ nhỏ ở tay áo, phối cùng quần jean và túi tote.', 'Initials on the chest and a small flag on the sleeve, styled with jeans and a tote.'] },
-    { id: 'r37', k: 'p', mock: true, cap: ['名前とイラストのペアT', 'Áo đôi tên và hình vẽ', 'Pair tees with names and drawings'], desc: ['2人の名前と、ハートでつながる手描き風のイラストを刺繍したペアTシャツです。', 'Áo đôi thêu tên hai người và hình vẽ tay nối nhau bằng những trái tim.', 'Pair tees with two names and hand-drawn figures linked by hearts.'] },
-    { id: 'r38', k: 'p', mock: true, cap: ['小さな動物のワンポイント', 'Thú nhỏ điểm nhấn', 'Small animal accents'], desc: ['胸元に小さな動物のキャラクターを刺繍。ペアで別々の動物を選ぶのもおすすめです。', 'Thêu chú thú nhỏ ở ngực áo. Áo đôi có thể chọn mỗi người một con khác nhau.', 'Small animal characters on the chest. Pairs can pick different animals.'] },
-    { id: 'r39', k: 'p', mock: true, cap: ['キャラクターと年号のペアT', 'Áo đôi hình thú và năm sinh', 'Pair tees with characters and years'], desc: ['小さなキャラクターと、筆記体の名前・年号を組み合わせたペアTシャツです。', 'Áo đôi thêu hình thú nhỏ kèm chữ viết tay và năm sinh.', 'Pair tees with small characters plus script names and years.'] },
-    { id: 'r35', k: 'p', mock: true, cap: ['グリーンのイニシャル', 'Chữ cái màu xanh lá', 'Green initials'], desc: ['グリーンのグラデーションで仕上げたイニシャル。黒い生地に鮮やかに映えます。', 'Chữ cái đầu chuyển màu xanh lá, nổi bật trên vải đen.', 'Initials in a green gradient, vivid on black fabric.'] }
+    { id: 'r30', k: 'p', cap: ['イニシャルのモノグラム', 'Chữ lồng chữ cái đầu', 'Initials monogram'], desc: ['2文字を重ねたモノグラム。赤と白など、色の組み合わせで印象が変わります。', 'Chữ lồng từ hai chữ cái đầu. Đổi cặp màu như đỏ và trắng là đổi hẳn cảm giác.', 'Two overlapping initials. Colour pairings change the mood.'] },
+    { id: 'r31', k: 'p', cap: ['ペアのモノグラム', 'Chữ lồng cho áo đôi', 'Monogram for a pair'], desc: ['同じモノグラムをサイズ違いのTシャツに。ペアやファミリーでのオーダーに向いています。', 'Cùng một chữ lồng trên hai áo khác size, hợp làm áo đôi hoặc áo gia đình.', 'The same monogram on tees in two sizes. Great for couples and families.'] },
+    { id: 'r33', k: 'p', cap: ['イニシャル（コーデ例）', 'Chữ cái đầu (phối đồ)', 'Initials, styled'], desc: ['胸元にイニシャル、袖に小さな国旗。デニムとトートバッグを合わせたコーデ例です。', 'Chữ cái đầu ở ngực và lá cờ nhỏ ở tay áo, phối cùng quần jean và túi tote.', 'Initials on the chest and a small flag on the sleeve, styled with jeans and a tote.'] },
+    { id: 'r37', k: 'p', cap: ['名前とイラストのペアT', 'Áo đôi tên và hình vẽ', 'Pair tees with names and drawings'], desc: ['2人の名前と、ハートでつながる手描き風のイラストを刺繍したペアTシャツです。', 'Áo đôi thêu tên hai người và hình vẽ tay nối nhau bằng những trái tim.', 'Pair tees with two names and hand-drawn figures linked by hearts.'] },
+    { id: 'r38', k: 'p', cap: ['小さな動物のワンポイント', 'Thú nhỏ điểm nhấn', 'Small animal accents'], desc: ['胸元に小さな動物のキャラクターを刺繍。ペアで別々の動物を選ぶのもおすすめです。', 'Thêu chú thú nhỏ ở ngực áo. Áo đôi có thể chọn mỗi người một con khác nhau.', 'Small animal characters on the chest. Pairs can pick different animals.'] },
+    { id: 'r39', k: 'p', cap: ['キャラクターと年号のペアT', 'Áo đôi hình thú và năm sinh', 'Pair tees with characters and years'], desc: ['小さなキャラクターと、筆記体の名前・年号を組み合わせたペアTシャツです。', 'Áo đôi thêu hình thú nhỏ kèm chữ viết tay và năm sinh.', 'Pair tees with small characters plus script names and years.'] },
+    { id: 'r35', k: 'p', cap: ['グリーンのイニシャル', 'Chữ cái màu xanh lá', 'Green initials'], desc: ['グリーンのグラデーションで仕上げたイニシャル。黒い生地に鮮やかに映えます。', 'Chữ cái đầu chuyển màu xanh lá, nổi bật trên vải đen.', 'Initials in a green gradient, vivid on black fabric.'] }
   ],
   // Ảnh & video (đã nén cho web). Thêm/bớt ở đây; cap/alt theo thứ tự [日本語, Tiếng Việt, English].
   media: {
@@ -2362,10 +2362,28 @@ function renderGallery() {
   $('#styleGrid').innerHTML = (C.works || []).filter(w => !w.nogrid).map(w => workCard(w)).join('');
   observeReveal(); watchVideos();
 }
-function wsNav() { const s = $('#reelGrid'); if (!s) return; const m = s.scrollWidth - s.clientWidth - 4; $('.wsnav.prev').disabled = s.scrollLeft < 4; $('.wsnav.next').disabled = s.scrollLeft > m }
-$$('.wsnav').forEach(b => b.addEventListener('click', () => { const s = $('#reelGrid'); s.scrollBy({ left: b.dataset.dir * s.clientWidth * .9, behavior: RM.matches ? 'auto' : 'smooth' }) }));
-$('#reelGrid').addEventListener('scroll', () => requestAnimationFrame(wsNav), { passive: true });
-addEventListener('resize', wsNav);
+/* Dải bộ sưu tập: tự trượt phải → trái, lặp vô hạn (nhân đôi danh sách), dừng khi chạm/rê chuột */
+const WS = { pos: 0, hold: 0, last: 0, vis: false, half: 0, speed: 40 };
+function wsNav() { const s = $('#reelGrid'); if (!s || !s.children.length) return; const n = s.children.length / 2; WS.half = s.children[n] ? s.children[n].offsetLeft - s.children[0].offsetLeft : 0; WS.pos = s.scrollLeft }
+function wsWrap(s) { if (WS.half > 0) { if (s.scrollLeft >= WS.half) s.scrollLeft -= WS.half; else if (s.scrollLeft <= 0) s.scrollLeft += WS.half } WS.pos = s.scrollLeft }
+function wsTick(ts) {
+  const s = $('#reelGrid'); const dt = WS.last ? Math.min(ts - WS.last, 50) : 0; WS.last = ts;
+  if (s && WS.vis && WS.half && !RM.matches && !document.hidden && ts > WS.hold && !$('#lb.open, dialog[open]')) {
+    if (Math.abs(s.scrollLeft - WS.pos) > 2) WS.pos = s.scrollLeft;
+    WS.pos += WS.speed * dt / 1000; if (WS.pos >= WS.half) WS.pos -= WS.half; s.scrollLeft = WS.pos;
+  }
+  requestAnimationFrame(wsTick);
+}
+(() => {
+  const s = $('#reelGrid'); const pause = ms => { WS.hold = performance.now() + ms };
+  $$('.wsnav').forEach(b => b.addEventListener('click', () => { pause(4000); if (b.dataset.dir < 0 && s.scrollLeft < s.clientWidth) s.scrollLeft += WS.half; else if (b.dataset.dir > 0 && s.scrollLeft > WS.half) s.scrollLeft -= WS.half; s.scrollBy({ left: b.dataset.dir * s.clientWidth * .9, behavior: RM.matches ? 'auto' : 'smooth' }) }));
+  s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pause(1e9) });
+  s.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pause(600) });
+  ['touchstart', 'pointerdown', 'wheel', 'focusin'].forEach(ev => s.addEventListener(ev, () => pause(3500), { passive: true }));
+  s.addEventListener('scroll', () => { if (performance.now() < WS.hold) wsWrap(s) }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { WS.vis = es[0].isIntersecting }, { threshold: .1 }).observe(s); else WS.vis = true;
+  addEventListener('resize', wsNav); requestAnimationFrame(wsTick);
+})();
 $('#wMore').addEventListener('click', e => { $('#styleGrid').classList.remove('clip'); e.currentTarget.parentNode.hidden = true });
 
 /* ---------------- Trang: ảnh & video ---------------- */
@@ -2383,7 +2401,7 @@ function watchVideos() {
 function renderMedia() {
   const M = C.media; if (!M) return; const byId = id => M.videos.find(v => v.id === id), ph = id => M.photos.find(p => p.id === id);
   const wk = id => { const w = (C.works || []).find(x => x.id === id); return w && Object.assign({ dir: 'assets/works/' }, w) };
-  $('#reelGrid').innerHTML = (C.works || []).filter(w => !w.nogrid).map(w => workCard(w, '')).join(''); wsNav();
+  { const L = (C.works || []).filter(w => !w.nogrid); $('#reelGrid').innerHTML = L.map(w => workCard(w, '')).join('') + L.map(w => workCard(w, ' dup')).join(''); $$('#reelGrid .dup').forEach(f => { f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1 }); setTimeout(wsNav, 50) }
   $('#mdVids').innerHTML = M.videos.map(v => vidCard(v)).join('');
   $('#mdPhotos').innerHTML = M.photos.map(photoBtn).join('');
   $('#aboutPh').innerHTML = M.about.map(id => photoBtn(ph(id))).join('');
