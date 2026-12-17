@@ -2368,7 +2368,8 @@ function wsNav() { const s = $('#reelGrid'); if (!s || !s.children.length) retur
 function wsWrap(s) { if (WS.half > 0) { if (s.scrollLeft >= WS.half) s.scrollLeft -= WS.half; else if (s.scrollLeft <= 0) s.scrollLeft += WS.half } WS.pos = s.scrollLeft }
 function wsTick(ts) {
   const s = $('#reelGrid'); const dt = WS.last ? Math.min(ts - WS.last, 50) : 0; WS.last = ts;
-  if (s && WS.vis && WS.half && !RM.matches && !document.hidden && ts > WS.hold && !$('#lb.open, dialog[open]')) {
+  if (s && !WS.half && s.offsetWidth) wsNav();
+  if (s && WS.vis && WS.half && !document.hidden && ts > WS.hold && !$('dialog[open]')) {
     if (Math.abs(s.scrollLeft - WS.pos) > 2) WS.pos = s.scrollLeft;
     WS.pos += WS.speed * dt / 1000; if (WS.pos >= WS.half) WS.pos -= WS.half; s.scrollLeft = WS.pos;
   }
@@ -2377,8 +2378,6 @@ function wsTick(ts) {
 (() => {
   const s = $('#reelGrid'); const pause = ms => { WS.hold = performance.now() + ms };
   $$('.wsnav').forEach(b => b.addEventListener('click', () => { pause(4000); if (b.dataset.dir < 0 && s.scrollLeft < s.clientWidth) s.scrollLeft += WS.half; else if (b.dataset.dir > 0 && s.scrollLeft > WS.half) s.scrollLeft -= WS.half; s.scrollBy({ left: b.dataset.dir * s.clientWidth * .9, behavior: RM.matches ? 'auto' : 'smooth' }) }));
-  s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pause(1e9) });
-  s.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pause(600) });
   ['touchstart', 'pointerdown', 'wheel', 'focusin'].forEach(ev => s.addEventListener(ev, () => pause(3500), { passive: true }));
   s.addEventListener('scroll', () => { if (performance.now() < WS.hold) wsWrap(s) }, { passive: true });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { WS.vis = es[0].isIntersecting }, { threshold: .1 }).observe(s); else WS.vis = true;
