@@ -1627,16 +1627,23 @@ function drawSel() {
   for (const id of S.multi) { const l = findL(id); if (l && l.visible && id !== S.sel) h += `<polygon points="${corners(l, k).map(p => p.join(',')).join(' ')}" fill="none" stroke="#A66E38" stroke-width="${1.5 * u}" pointer-events="none"/>` }
   const l = S.sel && findL(S.sel);
   if (l && l.visible) {
-    const w = l.wMm * k / 2, hh = l.hMm * k / 2, z = (coarse ? 20 : 12) * u, o = z * (coarse ? 1.1 : .8), bad = outOfArea(l, vc), col = bad ? '#B42318' : '#121212';
-    const small = Math.min(l.wMm * k, l.hMm * k) / u < 56;
-    const hd = (n, x, y, cur) => `<rect class="hdl" data-h="${n}" x="${x - z / 2}" y="${y - z / 2}" width="${z}" height="${z}" rx="${z * .25}" fill="#fff" stroke="${col}" stroke-width="${1.5 * u}" style="cursor:${cur}"/>`;
-    h += `<g transform="translate(${l.x} ${l.y}) rotate(${l.rot})"><rect x="${-w}" y="${-hh}" width="${2 * w}" height="${2 * hh}" fill="none" stroke="${col}" stroke-width="${1.5 * u}" stroke-dasharray="${5 * u} ${3 * u}" pointer-events="none"/>`;
+    const w = l.wMm * k / 2, hh = l.hMm * k / 2, bad = outOfArea(l, vc), col = bad ? '#E5484D' : '#C9894A', sw = 1.5 * u;
+    const r = (coarse ? 7.5 : 5.5) * u, pl = (coarse ? 22 : 14) * u, pt = (coarse ? 9 : 5.5) * u, small = Math.min(l.wMm * k, l.hMm * k) / u < (coarse ? 70 : 44), tiny = Math.min(l.wMm * k, l.hMm * k) < r * 2.2;
+    const shadow = 'filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))';
+    const cn = (n, x, y, cur) => `<circle class="hdl" data-h="${n}" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${col}" stroke-width="${sw}" style="cursor:${cur};${shadow}"/>`;
+    const pill = (n, x, y, vert, cur) => { const W = vert ? pt : pl, H = vert ? pl : pt; return `<rect class="hdl" data-h="${n}" x="${x - W / 2}" y="${y - H / 2}" width="${W}" height="${H}" rx="${Math.min(W, H) / 2}" fill="#fff" stroke="${col}" stroke-width="${sw}" style="cursor:${cur};${shadow}"/>` };
+    h += `<g transform="translate(${l.x} ${l.y}) rotate(${l.rot})"><rect x="${-w}" y="${-hh}" width="${2 * w}" height="${2 * hh}" fill="none" stroke="${col}" stroke-width="${sw}" pointer-events="none"/>`;
     if (!l.locked) {
-      h += `<line x1="0" y1="${-hh}" x2="0" y2="${-hh - o - 14 * u}" stroke="${col}" stroke-width="${1.2 * u}" pointer-events="none"/><circle class="hdl" data-h="rot" cx="0" cy="${-hh - o - 14 * u}" r="${z * .55}" fill="#fff" stroke="${col}" stroke-width="${1.5 * u}" style="cursor:grab"/>`;
-      if (!(coarse && small)) h += hd('e', w + o, 0, 'ew-resize') + hd('s', 0, hh + o, 'ns-resize');
-      h += hd('se', w + o, hh + o, 'nwse-resize');
+      if (!small) h += pill('n', 0, -hh, false, 'ns-resize') + pill('s', 0, hh, false, 'ns-resize') + pill('w', -w, 0, true, 'ew-resize') + pill('e', w, 0, true, 'ew-resize');
+      h += (tiny ? '' : cn('nw', -w, -hh, 'nwse-resize') + cn('ne', w, -hh, 'nesw-resize') + cn('sw', -w, hh, 'nesw-resize')) + cn('se', w, hh, 'nwse-resize');
+      const ry = hh + (coarse ? 30 : 22) * u, rr = (coarse ? 12.5 : 10) * u, ic = rr * .55;
+      h += `<g class="hdl" data-h="rot" transform="translate(0 ${ry})" style="cursor:grab"><circle r="${rr}" fill="#fff" stroke="rgba(0,0,0,.12)" stroke-width="${u}" style="${shadow}"/><path d="M${ic * .9} ${-ic * .35}A${ic} ${ic} 0 1 0 ${ic * .55} ${ic * .8}" fill="none" stroke="#121212" stroke-width="${1.6 * u}" stroke-linecap="round"/><path d="M${ic * .95} ${-ic * 1.05}L${ic * .95} ${-ic * .3}L${ic * .25} ${-ic * .3}" fill="none" stroke="#121212" stroke-width="${1.6 * u}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
     }
     h += '</g>';
+    if (drag && (drag.kind === 'size' || drag.kind === 'rot') && drag.moved) {
+      const txt = drag.kind === 'rot' ? `${l.rot}°` : `${Math.round(l.wMm)} × ${Math.round(l.hMm)} mm`, fs = 11 * u, tw = txt.length * fs * .6 + 14 * u, c = corners(l, k), by = Math.min(...c.map(q => q[1])) - 18 * u;
+      h += `<g transform="translate(${l.x} ${by})" pointer-events="none"><rect x="${-tw / 2}" y="${-fs}" width="${tw}" height="${fs * 2}" rx="${fs}" fill="#121212" opacity=".88"/><text y="${fs * .36}" text-anchor="middle" font-size="${fs}" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="600" fill="#fff">${txt}</text></g>`;
+    }
   }
   g.innerHTML = h;
 }
@@ -1698,9 +1705,10 @@ function moveDrag(ev) {
     for (const [o, ox0, oy0] of d.starts) { o.x = Math.round(cl(ox0 + dx, 0, 600) * 10) / 10; o.y = Math.round(cl(oy0 + dy, 0, 600) * 10) / 10; updLayerDom(o) }
     $('#gGuide').innerHTML = guides.length ? `<g stroke="#A66E38" stroke-width="${u}" stroke-dasharray="${4 * u} ${3 * u}">${guides.join('')}</g>` : '';
   } else if (d.kind === 'size') {
-    const r = l.rot * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), dx = p.x - d.sx, dy = p.y - d.sy, lx = dx * c + dy * s, ly = -dx * s + dy * c;
-    if (d.h === 'e') { l.wMm = d.w0 + 2 * lx / k; if (l.ratio) l.hMm = l.wMm / d.ar }
-    else if (d.h === 's') { l.hMm = d.h0 + 2 * ly / k; if (l.ratio) l.wMm = l.hMm * d.ar }
+    const r = l.rot * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), dx = p.x - d.sx, dy = p.y - d.sy, lx = (dx * c + dy * s) * (d.h.includes('w') ? -1 : 1), ly = (-dx * s + dy * c) * (d.h.includes('n') ? -1 : 1);
+    const hb = d.h.length === 2 ? 'se' : (d.h === 'w' ? 'e' : d.h === 'n' ? 's' : d.h);
+    if (hb === 'e') { l.wMm = d.w0 + 2 * lx / k; if (l.ratio) l.hMm = l.wMm / d.ar }
+    else if (hb === 's') { l.hMm = d.h0 + 2 * ly / k; if (l.ratio) l.wMm = l.hMm * d.ar }
     else { l.wMm = d.w0 + 2 * lx / k; l.hMm = l.ratio ? l.wMm / d.ar : d.h0 + 2 * ly / k }
     if (!l.ratio) l.fit = false; clampSize(l, vc); updLayerDom(l);
   } else if (d.kind === 'rot') {
@@ -1714,7 +1722,7 @@ function endPtr(ev) {
   if (pinch) { if (ptrs.size < 2) pinch = null; return }
   if (!drag) return;
   if (raf) { cancelAnimationFrame(raf); raf = 0; if (drag.ev) moveDrag(drag.ev) }
-  const d = drag; drag = null; const gg = $('#gGuide'); if (gg) gg.innerHTML = '';
+  const d = drag; drag = null; const gg = $('#gGuide'); if (gg) gg.innerHTML = ''; if (d.kind === 'size' || d.kind === 'rot') drawSel();
   if (d.kind === 'marq' && d.moved && d.ex != null) { marqSelect(d); return }
   if (d.empty && !d.moved) select(null);
   if (d.moved && d.kind !== 'pan' && d.kind !== 'none') { commit(); renderLayers(); renderViews(); renderProps(); renderEst() }
