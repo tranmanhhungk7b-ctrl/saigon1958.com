@@ -612,7 +612,7 @@ dialog .btn{min-width:96px}
             <label class="chk"><input type="checkbox" id="bring"><span data-t="bring"></span></label>
             <p class="tagline" id="onlyNote"></p>
             <div id="fabBox">
-              <p class="lbl" data-t="fabric_color"></p><div class="swatches" id="fabric"></div>
+              <div id="fabWrap"><p class="lbl" data-t="fabric_color"></p><div class="swatches" id="fabric"></div></div>
               <p class="lbl" data-t="own_photo"></p>
               <div class="row gap-s wrapr"><label class="btn sm file"><span data-t="own_photo_up"></span><input type="file" id="upBg" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="btn sm" id="rmBg" data-t="own_photo_rm"></button></div>
             </div>
@@ -1457,7 +1457,7 @@ function preloadConfigImages() {
   if (C.assets.hero) paths.push(C.assets.hero);
   paths.forEach(p => { if (p in imgOk) return; imgOk[p] = false; const im = new Image(); im.onload = () => { imgOk[p] = true; renderStudio(); renderCollection(); renderHero() }; im.onerror = () => { imgOk[p] = false }; im.src = p });
 }
-function useImg(pid, vc, color) { return !!(vc.img && imgOk[vc.img]) && String(color || fabricOf(pid)).toLowerCase() === String(C.products[pid].color).toLowerCase() }
+function useImg(pid, vc) { return !!(vc.img && imgOk[vc.img]) }
 function baseSvg(pid, view, color) {
   const ps = D.prods[pid], vc = C.views[pid][view];
   if (!color && ps.bg[view] && A[ps.bg[view]]) return `<rect width="600" height="600" fill="#F2F0EB"/><image href="${A[ps.bg[view]]}" x="0" y="0" width="600" height="600" preserveAspectRatio="xMidYMid meet"/>`;
@@ -1708,6 +1708,7 @@ function renderProdSeg() {
   $('#bring').checked = ps.bring; $('#bring').disabled = p.supply === 'own';
   $('#onlyNote').textContent = p.supply === 'own' ? t('tag_own') : '';
   $('#fabBox').hidden = !ps.bring;
+  $('#fabWrap').hidden = !!C.views[S.prod][S.view].img; // ảnh thật → không cần chọn màu
   $('#fabric').innerHTML = C.fabrics.map(c => `<button type="button" class="sw" data-fab="${c}" style="background:${c}" aria-pressed="${c === ps.fab}" aria-label="${c}"></button>`).join('');
   $('#rmBg').disabled = !ps.bg[S.view];
 }
