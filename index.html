@@ -145,7 +145,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .ddm{position:absolute;top:calc(100% + 8px);left:-6px;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:6px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--t),transform var(--t) var(--ease),visibility var(--t);z-index:40}
 .dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
 .dd.open>.ddm{opacity:1;visibility:visible;transform:none}
-@media (hover:hover) and (min-width:1024px){.dd:hover>.ddm{opacity:1;visibility:visible;transform:none}.dd:hover>.ddb svg{transform:rotate(180deg)}}
+@media (hover:hover) and (min-width:1140px){.dd:hover>.ddm{opacity:1;visibility:visible;transform:none}.dd:hover>.ddb svg{transform:rotate(180deg)}}
 .ddm a{color:var(--ink);font-size:14px;padding:10px 12px}
 .ddm a[aria-current=page]{background:rgba(18,18,18,.05)}
 .hdr-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
@@ -473,7 +473,7 @@ dialog .btn{min-width:96px}
 .js .hero-copy .reveal:nth-child(2){transition-delay:.06s}.js .hero-copy .reveal:nth-child(3){transition-delay:.12s}.js .hero-copy .reveal:nth-child(4){transition-delay:.18s}.js .hero-copy .reveal:nth-child(5){transition-delay:.24s}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1023px){
+@media (max-width:1139px){
   .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(20px,4vw) 16px;margin:0;box-shadow:var(--sh-2)}
   .nav.open{display:flex}
   .nav a,.ddb{padding:12px 8px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0}
@@ -1185,7 +1185,7 @@ window.SS_I18N = {
     q_notsent: ['まだ送信されていません。文章をコピーして、下記の連絡先に送ってください。', 'Nội dung CHƯA được gửi. Hãy sao chép và gửi đến tiệm qua các kênh bên dưới.', 'Not sent yet. Copy the text and send it to us using the contacts below.'],
     qt_title: ['【見積もり依頼】SAIGON STITCH', '[YÊU CẦU BÁO GIÁ] SAIGON STITCH', '[QUOTE REQUEST] SAIGON STITCH'], qt_product: ['アイテム', 'Sản phẩm', 'Item'], qt_own: ['持ち込み品', 'đồ khách gửi', 'own item'], qt_items: ['刺繍内容', 'Chi tiết thêu', 'Embroidery'], qt_rot: ['回転', 'xoay', 'rotation'], qt_file: ['ファイル添付', 'gửi kèm file', 'file attached'], qt_check: ['要確認', 'cần xác nhận', 'needs checking'],
     ft: ['日本語・Tiếng Việt・English で対応します。', 'Tư vấn bằng 日本語, Tiếng Việt và English.', 'We reply in Japanese, Vietnamese and English.'], ft_loc: ['所在地', 'Địa chỉ', 'Location'], ft_pay: ['お支払い', 'Thanh toán', 'Payment'], ft_pay2: ['先払い（銀行振込）・口座情報は準備中', 'Chuyển khoản trước · thông tin tài khoản sẽ cập nhật', 'Bank transfer in advance · details coming soon'],
-    ft_illus: ['サイト内の商品画像はイラストです。実物写真は準備中です。', 'Hình sản phẩm trên trang là hình minh họa; ảnh thật sẽ cập nhật.', 'Product images on this site are illustrations; real photos are coming.'],
+    ft_illus: ['掲載している刺繍作品の写真は、お客様の同意を得て掲載しています。', 'Ảnh sản phẩm thêu trên trang được đăng với sự đồng ý của khách hàng.', 'Photos of customer pieces are shown with the customers’ consent.'],
     real_badge: ['実物写真・サイズは目安', 'Ảnh thật · kích thước tham khảo', 'Photo · sizes approximate'],
     q_other: ['他のアイテムにもデザインがあります（{list}）。アイテムごとに見積もり依頼をお送りください。', 'Sản phẩm khác cũng có thiết kế ({list}). Hãy gửi yêu cầu báo giá riêng cho từng sản phẩm.', 'Other items also have designs ({list}). Please send a separate quote request for each item.'],
     q_for: ['見積もり対象：{p}', 'Báo giá cho: {p}', 'Quote for: {p}'],
