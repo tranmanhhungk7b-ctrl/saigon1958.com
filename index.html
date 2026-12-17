@@ -800,10 +800,10 @@ window.SS_CONFIG = {
     legal: { tokushoho: null, privacy: null, returns: null }
   },
   assets: {
-    hero: null,          // ví dụ 'assets/hero/hero-embroidery-macro.webp'
-    heroAlt: ['', '', ''],
+    hero: 'assets/media/p02.webp',          // ví dụ 'assets/hero/hero-embroidery-macro.webp'
+    heroAlt: ['刺繍機でアルファベットを刺繍している様子', 'Máy thêu đang thêu chữ cái', 'Embroidery machine stitching letters'],
     // Video hero (ưu tiên hơn hero ảnh/SVG). null = dùng hình minh họa SVG cũ.
-    heroVideo: { src: 'assets/media/v07.mp4', poster: 'assets/media/v07.webp' }
+    heroVideo: null
   },
   // Ảnh & video (đã nén cho web). Thêm/bớt ở đây; cap/alt theo thứ tự [日本語, Tiếng Việt, English].
   media: {
@@ -2183,7 +2183,7 @@ new ResizeObserver(() => { drawSel(); drawGrid() }).observe(st);
 function renderHero() {
   const box = $('#heroArt'), hv = C.assets.heroVideo;
   if (hv && hv.src) { if (!box.querySelector('video')) box.innerHTML = `<video src="${esc(hv.src)}" poster="${esc(hv.poster || '')}" muted loop playsinline ${RM.matches ? 'controls' : 'autoplay'} preload="metadata" aria-labelledby="heroCap"></video>`; $('#heroCap').textContent = t('hero_cap_v'); return }
-  if (C.assets.hero && imgOk[C.assets.hero]) { box.innerHTML = `<img src="${esc(C.assets.hero)}" alt="${esc(tr(C.assets.heroAlt))}" width="1200" height="1400" fetchpriority="high">`; return }
+  if (C.assets.hero && imgOk[C.assets.hero]) { $('#heroCap').textContent = t('hero_cap_v'); box.innerHTML = `<img src="${esc(C.assets.hero)}" alt="${esc(tr(C.assets.heroAlt))}" width="1200" height="1400" fetchpriority="high">`; return }
   const gold = { type: 'motif', motif: 'sen', color: '#D4AF37', stitch: { type: 'satin', angle: 58, density: 1, sheen: .8, depth: .7 }, id: 'h1' };
   const word = { type: 'text', text: 'Saigon', font: 'Great Vibes', color: '#F3EEDC', stitch: { type: 'satin', angle: 30, density: 1, sheen: .7, depth: .7 }, id: 'h2', align: 'center', lh: 1.15, shape: 'straight' };
   box.innerHTML = `<svg viewBox="0 0 560 640" role="img" aria-labelledby="heroCap" id="heroSvg"><defs>
