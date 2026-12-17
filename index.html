@@ -121,6 +121,8 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .chips button[aria-pressed=true]{background:var(--obsidian);border-color:var(--obsidian);color:#fff}
 .swatches{display:flex;flex-wrap:wrap;gap:7px}
 .sw{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;padding:0;position:relative;transition:transform var(--t-fast)}
+.fn-cn{font-weight:600;color:var(--ink)}
+@media (max-width:639px){.fn-sw{flex-wrap:nowrap;overflow-x:auto;padding:6px 4px 10px;margin:0 -4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.fn-sw .sw{flex:none;width:36px;height:36px}}
 .sw:hover{transform:scale(1.08)}
 .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
 .sw.metal{background-image:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.18))!important;background-blend-mode:overlay}
@@ -354,7 +356,8 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .scard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow var(--t),transform var(--t) var(--ease)}
 .scard:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
 .scard .bd{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.fn-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:end;margin-bottom:20px}
+.fn-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:20px}
+.fn-ctl>div:last-child{grid-column:1/-1}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .fcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px}
 .fcard svg{width:100%;height:96px;background:#1B1B1B;border-radius:var(--r-sm)}
@@ -718,7 +721,7 @@ dialog .btn{min-width:96px}
     <div class="fn-ctl">
       <div class="field"><label for="fnText" data-t="fn_lbl"></label><input id="fnText" maxlength="30" value="Sakura"></div>
       <div class="seg" role="group" id="fnFilter"><button type="button" data-f="all" aria-pressed="true" data-t="fn_all"></button><button type="button" data-f="latin" aria-pressed="false" data-t="fn_latin"></button><button type="button" data-f="ja" aria-pressed="false" data-t="fn_ja"></button></div>
-      <div><p class="lbl" data-t="f_thread"></p><div class="swatches" id="fnColors"></div></div>
+      <div><p class="lbl"><span data-t="f_thread"></span><span id="fnColName" class="fn-cn"></span></p><div class="swatches fn-sw" id="fnColors"></div></div>
     </div>
     <div class="fgrid" id="fnGrid"></div>
   </div>
@@ -2382,7 +2385,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD() })
 let fnFilter = 'all', fnColor = '#FFFFFF';
 function renderFonts() {
   const txt = graphemes($('#fnText').value || 'Sakura').slice(0, 30).join('');
-  $('#fnColors').innerHTML = ['#FFFFFF', '#D4AF37', '#E0412F', '#F7C6D0', '#1F5FBF', '#2E8B57'].map(c => `<button type="button" class="sw" data-fc="${c}" style="background:${c}" aria-pressed="${c === fnColor}" aria-label="${c}"></button>`).join('');
+  $('#fnColors').innerHTML = C.threads.filter(x => U.lum(x.hex) > .02).map(x => `<button type="button" class="sw${x.metallic ? ' metal' : ''}" data-fc="${x.hex}" style="background:${x.hex}" aria-pressed="${x.hex === fnColor}" aria-label="${esc(tr(x.name))}" title="${esc(tr(x.name))}"></button>`).join('');
+  { const th = C.threads.find(x => x.hex === fnColor); $('#fnColName').textContent = th ? ' · ' + tr(th.name) : '' }
   $$('#fnFilter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === fnFilter));
   const list = C.fonts.filter(f => fnFilter === 'all' || (fnFilter === 'ja' ? f.scripts.includes('ja') : !f.scripts.includes('ja')));
   $('#fnGrid').innerHTML = list.map(f => {
