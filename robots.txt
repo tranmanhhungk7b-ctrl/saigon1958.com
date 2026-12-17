@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saigon1958.com/sitemap.xml

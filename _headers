@@ -1,0 +1,15 @@
+# SAIGON STITCH – header bảo mật (lấy từ nhánh ui/yc-007, bỏ CSP Report-Only vì hash script cũ không còn khớp,
+# bỏ autoplay=() vì trang có video tự chạy). Quay lại: xoá tệp này rồi deploy lại.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+/quote-received
+  X-Robots-Tag: noindex, nofollow
+/tokushoho.html
+  X-Robots-Tag: noindex
+/privacy.html
+  X-Robots-Tag: noindex

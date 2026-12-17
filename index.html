@@ -12,7 +12,14 @@
 <meta property="og:description" content="名前もロゴも、刺繍で一点ものに。兵庫県伊丹市のオーダー刺繍工房。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://saigon1958.com/">
+<meta property="og:url" content="https://saigon1958.com/">
+<meta property="og:site_name" content="SAIGON STITCH">
+<meta property="og:image" content="https://saigon1958.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Ccircle cx=%2217%22 cy=%2217%22 r=%2216%22 fill=%22%23121212%22/%3E%3Cpath d=%22M8 20 Q17 6 26 20%22 fill=%22none%22 stroke=%22%23A66E38%22 stroke-width=%222%22 stroke-dasharray=%223 2.4%22/%3E%3Ccircle cx=%2217%22 cy=%2221%22 r=%222.4%22 fill=%22%23F7F6F2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -450,6 +457,39 @@ details p{color:var(--muted);padding:0 0 18px}
 .toast button{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;min-height:32px;padding:0 10px;cursor:pointer;font:inherit;font-size:13px}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 dialog{border:1px solid var(--line);border-radius:var(--r-lg);padding:0;max-width:min(520px,calc(100vw - 32px));width:100%;box-shadow:var(--sh-3);background:var(--surface);color:var(--ink);color-scheme:only light;font:inherit}
+/* Giỏ báo giá */
+.cart-btn{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.cart-btn svg{width:20px;height:20px}.cart-btn:hover{background:rgba(18,18,18,.04)}
+.cart-n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--bronze,#A66E38);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.cart-n.bump{animation:cbump .35s var(--ease)}@keyframes cbump{50%{transform:scale(1.35)}}
+dialog.cart-dlg{max-width:min(560px,calc(100vw - 24px))}
+.cart-dlg .cd-in{display:flex;flex-direction:column;max-height:min(86dvh,760px)}
+.cart-dlg header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 6px}
+.cart-dlg header h3{margin:0;font-size:19px}
+.cart-dlg .cd-note{margin:0 20px 10px;font-size:13px;color:var(--muted)}
+.cart-list{list-style:none;margin:0;padding:0 20px;overflow:auto;flex:1}
+.ci{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ci img{width:76px;height:76px;object-fit:cover;border-radius:10px;background:#F2F0EB;border:1px solid var(--line)}
+.ci h4{margin:0;font-size:15px}.ci p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.ci .ci-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ci .qbox{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.ci .qbox button{width:30px;height:30px;border:0;background:none;cursor:pointer;font-size:16px;color:var(--ink)}
+.ci .qbox span{min-width:26px;text-align:center;font-weight:600;font-size:14px}
+.lnk{border:0;background:none;padding:4px 6px;font:inherit;font-size:13px;color:var(--ink);text-decoration:underline;cursor:pointer}
+.cart-dlg #cartX{border:0;width:40px;height:40px;min-width:0;border-radius:50%}
+.ci .lnk.del{color:#B42318}
+.ci .ci-y{margin-left:auto;font-weight:600;font-size:14px}
+.cart-empty{padding:24px 0;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+.cart-dlg footer{padding:14px 20px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.cart-dlg .ctot{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.cart-dlg .ctot strong{font-size:20px}
+.cart-dlg .cpend{font-size:12.5px;color:var(--muted);margin:0}
+.cart-dlg .row{display:flex;gap:8px;flex-wrap:wrap}.cart-dlg .row .btn{flex:1}
+.est .btn.full+.btn.full{margin-top:8px}
+.cart-sum{margin-bottom:16px}.cart-sum h3{margin:0 0 8px;font-size:16px}.cart-sum ul{margin:0;padding-left:18px}.cart-sum li{margin:2px 0;font-size:14px}
+.cart-sum .hint{margin:8px 0 0}
+#nfForm .field{margin-bottom:16px}#nfForm textarea,#nfForm input[type=file]{width:100%}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.notice.ok{background:#EEF7F1;border-color:#B9DCC7;color:var(--ok,#1E7A46)}.alt-send{margin-top:20px}.alt-send>summary{cursor:pointer;font-weight:600}.alt-send>.card{border:0;padding:16px 0 0}
+.ftr-legal{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}.ftr-legal a{color:var(--muted)}
 dialog::backdrop{background:rgba(18,18,18,.42);backdrop-filter:blur(2px)}
 dialog[open]{animation:tin .2s var(--ease)}
 dialog :focus-visible{outline-color:var(--ink)}
@@ -595,6 +635,7 @@ dialog .btn{min-width:96px}
     </nav>
     <div class="hdr-r">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="0" lang="ja">日本語</button><button type="button" data-lang="1" lang="vi">VI</button><button type="button" data-lang="2" lang="en">EN</button></div>
+      <button type="button" class="cart-btn" id="cartBtn" data-tt="cart_h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7V6a3 3 0 016 0v1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="cart-n" id="cartN" hidden>0</span></button>
       <a class="btn pri sm hide-s" href="#studio" data-t="cta_design"></a>
       <button type="button" class="btn icon menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
     </div>
@@ -712,7 +753,7 @@ dialog .btn{min-width:96px}
             <div class="totline"><span id="totLbl"></span><strong id="totV"></strong></div>
             <p class="hint" id="estSample"></p>
             <p class="hint" data-t="est_note"></p>
-            <a class="btn pri full" href="#contact" data-t="btn_quote"></a>
+            <button type="button" class="btn pri full" id="cartAdd" data-t="cart_add"></button><a class="btn full" href="#contact" data-t="btn_quote"></a>
           </section>
           <section class="pane" data-for="price">
             <h3 data-t="export_h"></h3>
@@ -805,6 +846,40 @@ dialog .btn{min-width:96px}
 <section class="band alt" id="contact" data-page="contact">
   <div class="wrap narrow">
     <div class="sec-head"><h2 data-t="q_h"></h2><p data-t="q_p"></p></div>
+    <div class="card cart-sum" id="cartSum"></div>
+    <form class="card" name="quote" id="nfForm" method="POST" action="/quote-received" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <p class="notice" data-t="nf_notorder"></p>
+      <input type="hidden" name="form-name" value="quote">
+      <p class="hp" aria-hidden="true"><label>bot <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="subject" value="[SAIGON STITCH] 見積もり依頼 %{submissionId}">
+      <input type="hidden" name="request-id" id="nfReq">
+      <input type="hidden" name="lang" id="nfLang" value="ja">
+      <input type="hidden" name="cart" id="nfCart">
+      <div class="grid2">
+        <div class="field"><label for="nfName" data-t="nf_name"></label><input id="nfName" name="name" autocomplete="name"></div>
+        <div class="field"><label for="nfEmail" data-t="nf_email"></label><input id="nfEmail" name="email" type="email" autocomplete="email" required aria-describedby="nfEmailErr"><p class="err" id="nfEmailErr" hidden></p></div>
+      </div>
+      <p class="hint" data-t="nf_auto"></p>
+      <div class="grid2">
+        <div class="field"><label for="nfProduct" data-t="nf_product"></label><input id="nfProduct" name="product" data-nf></div>
+        <div class="field"><label for="nfQty" data-t="nf_qty"></label><input id="nfQty" name="qty" type="number" inputmode="numeric" min="1" step="1" data-nf></div>
+      </div>
+      <div class="field"><label for="nfContent" data-t="nf_content"></label><textarea id="nfContent" name="content" rows="3" data-nf></textarea></div>
+      <div class="grid2">
+        <div class="field"><label for="nfPos" data-t="nf_pos"></label><input id="nfPos" name="position" data-nf></div>
+        <div class="field"><label for="nfSize" data-t="nf_size"></label><input id="nfSize" name="size" data-nf></div>
+      </div>
+      <div class="field"><label for="nfRef" data-t="nf_ref"></label><input id="nfRef" name="reference" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="nfRefErr"><p class="err" id="nfRefErr" hidden></p></div>
+      <div class="field"><label for="nfNote" data-t="nf_note"></label><textarea id="nfNote" name="note" rows="3"></textarea></div>
+      <input type="file" name="design-preview" id="nfPrev" hidden tabindex="-1" aria-hidden="true">
+      <p class="hint" data-t="nf_prev"></p>
+      <p class="hint" data-t="nf_privacy"></p>
+      <p class="err" id="nfErr" hidden role="alert"></p>
+      <button type="submit" class="btn pri" id="nfSend" data-t="nf_send"></button>
+      <div class="notice ok" id="nfOk" hidden role="status" tabindex="-1"></div>
+    </form>
+    <details class="card alt-send" id="altSend"><summary data-t="nf_alt"></summary>
+    <details class="card alt-send" id="altSend"><summary data-t="nf_alt"></summary>
     <form class="card" id="qForm" novalidate>
       <div class="grid2">
         <div class="field"><label for="qName" data-t="q_name"></label><input id="qName" autocomplete="name" aria-describedby="qNameErr"><p class="err" id="qNameErr" hidden></p></div>
@@ -828,6 +903,7 @@ dialog .btn{min-width:96px}
       <p class="hint" data-t="q_send_note"></p>
       <p class="hint" data-t="q_attach"></p>
     </div>
+    </details>
   </div>
 </section>
 </main>
@@ -848,6 +924,7 @@ dialog .btn{min-width:96px}
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <dialog id="lb" class="lb" aria-labelledby="lbCap"><div class="lb-in"><div class="lb-media" id="lbMedia"></div><div class="lb-txt"><p class="lb-k" id="lbKind"></p><h3 id="lbCap"></h3><p id="lbDesc"></p><div class="lb-nav"><button type="button" class="btn icon" id="lbPrev" data-tt="lb_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="lbCount"></span><button type="button" class="btn icon" id="lbNext" data-tt="lb_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="btn pri full" href="#studio" id="lbCta" data-t="hero_b1"></a></div><form method="dialog"><button class="btn icon lb-x" value="close" data-tt="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form></div></dialog>
+<dialog id="cartDlg" class="cart-dlg" aria-labelledby="cartH"><div class="cd-in"><header><h3 id="cartH" data-t="cart_h"></h3><button type="button" class="btn icon" id="cartX" data-tt="close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header><p class="cd-note" data-t="cart_note"></p><ul class="cart-list" id="cartList"></ul><footer id="cartFoot"><div class="ctot"><span data-t="cart_total"></span><strong id="cartTot"></strong></div><p class="cpend" id="cartPend"></p><div class="row"><button type="button" class="btn" id="cartMore" data-t="cart_more"></button><a class="btn pri" href="#contact" id="cartGo" data-t="cart_go"></a></div></footer></div></dialog>
 <dialog id="dlg"><form method="dialog" class="dlg"><h3 id="dlgH"></h3><div id="dlgB"></div><div class="row gap-s end" id="dlgA"></div></form></dialog>
 
 <script>
@@ -863,11 +940,12 @@ dialog .btn{min-width:96px}
    ===================================================================== */
 window.SS_CONFIG = {
   schemaVersion: 3,
+  quoteForm: { successPath: '/quote-received', successMarker: 'ss-quote-received', maxTotalBytes: 7 * 1024 * 1024 },
   shop: {
     name: 'SAIGON STITCH', area: '兵庫県伊丹市',
     email: 'tranmanhhungk7b@gmail.com', line: '070-4382-7184', zalo: '+81 70-4382-7184',
     // Thông tin pháp lý/chính sách chưa có → hiển thị "準備中" (chờ chủ tiệm bổ sung)
-    legal: { tokushoho: null, privacy: null, returns: null }
+    legal: { tokushoho: '/tokushoho.html', privacy: '/privacy.html', returns: null }
   },
   assets: {
     hero: 'assets/media/p02.webp',          // ví dụ 'assets/hero/hero-embroidery-macro.webp'
@@ -1177,7 +1255,21 @@ window.SS_I18N = {
     fl2h: ['見積もり依頼', 'Gửi yêu cầu báo giá', 'Quote request'], fl2: ['作成した文章と書き出した画像を、メール・LINE・Zaloで送ってください。', 'Gửi nội dung đã tạo cùng ảnh đã xuất qua Email, LINE hoặc Zalo.', 'Send the generated text and exported images by email, LINE or Zalo.'],
     fl3h: ['正式見積もり・先払い', 'Báo giá chính thức · chuyển khoản trước', 'Final quote · prepayment'], fl3: ['刺繍イメージと金額をご確認のうえ、銀行振込でお支払いください。', 'Duyệt hình thêu và giá, rồi chuyển khoản ngân hàng.', 'Approve the design and price, then pay by bank transfer.'],
     fl4h: ['刺繍・発送', 'Thêu & giao hàng', 'Stitching & delivery'], fl4: ['職人が仕上げ、全国一律の送料でお届けします。', 'Thợ thêu hoàn thiện và gửi hàng, phí ship đồng giá toàn quốc.', 'We stitch and ship at a flat nationwide rate.'],
-    q_h: ['見積もり依頼', 'Yêu cầu báo giá', 'Quote request'], q_p: ['入力内容を確認して、メール・LINE・Zaloに貼り付ける文章を作成します。このページから自動送信はされません。', 'Kiểm tra thông tin rồi tạo đoạn văn để dán vào Email, LINE hoặc Zalo. Trang này không tự gửi đi đâu.', 'Check your details and generate text to paste into email, LINE or Zalo. Nothing is sent automatically from this page.'],
+    cart_h: ['見積もりカート', 'Giỏ báo giá', 'Quote cart'], cart_add: ['カートに追加', 'Thêm vào giỏ', 'Add to cart'], cart_added: ['カートに追加しました（{n}点）', 'Đã thêm vào giỏ ({n} mẫu)', 'Added to cart ({n})'], cart_view: ['カートを見る', 'Xem giỏ', 'View cart'],
+    cart_dup: ['同じデザインがすでにカートにあります', 'Mẫu này đã có trong giỏ', 'This design is already in the cart'], cart_need: ['刺繍を1つ以上追加してください', 'Hãy thêm ít nhất một hình thêu', 'Add at least one embroidery first'],
+    cart_note: ['複数のデザインをまとめて見積もり依頼できます。ご注文・お支払いはまだ確定しません。', 'Gom nhiều mẫu để gửi một yêu cầu báo giá. Chưa phải đơn hàng, chưa cần thanh toán.', 'Collect several designs and send one quote request. This is not an order; nothing is charged.'],
+    cart_empty: ['カートは空です。スタジオでデザインして「カートに追加」を押してください。', 'Giỏ đang trống. Hãy thiết kế trong Studio rồi bấm “Thêm vào giỏ”.', 'Your cart is empty. Design in the Studio and press “Add to cart”.'],
+    cart_edit: ['編集', 'Sửa', 'Edit'], cart_del: ['削除', 'Xóa', 'Remove'], cart_total: ['目安合計', 'Tạm tính', 'Estimated total'], cart_pend: ['※ 要見積もりの項目は含まれていません。正式な金額はお見積もりでご案内します。', '※ Chưa tính các mục cần báo giá riêng. Giá chính thức sẽ báo sau.', '* Items that need a quote are not included. We will confirm the final price.'],
+    cart_go: ['見積もりを依頼する', 'Gửi yêu cầu báo giá', 'Request a quote'], cart_more: ['デザインを続ける', 'Tiếp tục thiết kế', 'Keep designing'],
+    cart_editing: ['デザインをスタジオに戻しました。修正後、もう一度「カートに追加」を押してください。', 'Đã mở lại mẫu trong Studio. Sửa xong bấm “Thêm vào giỏ” lần nữa.', 'Design reopened in the Studio. Press “Add to cart” again when done.'],
+    cart_sum_h: ['見積もりカート（{n}点）', 'Giỏ báo giá ({n} mẫu)', 'Quote cart ({n})'], cart_sum_none: ['カートは空です。いまスタジオで表示中のデザインで見積もりを依頼します。', 'Giỏ đang trống. Sẽ gửi báo giá cho mẫu đang mở trong Studio.', 'Your cart is empty. The design open in the Studio will be sent.'],
+    cart_sum_hint: ['カートの全デザインをまとめて送信します。', 'Tất cả mẫu trong giỏ sẽ được gửi cùng lúc.', 'All designs in the cart are sent together.'], cart_open: ['カートを開く', 'Mở giỏ', 'Open cart'],
+    cart_cleared: ['送信が完了したため、カートを空にしました。', 'Đã gửi xong nên giỏ đã được làm trống.', 'Sent, so the cart has been cleared.'],
+    cart_store_fail: ['この端末に保存できませんでした（画像が大きいため）。ページを閉じるとカートは消えます。', 'Không lưu được giỏ vào máy (ảnh quá lớn). Đóng trang thì giỏ sẽ mất.', 'Could not save the cart on this device (images too large). It will be lost if you close the page.'],
+    cart_n: ['{n}点', '{n} mẫu', '{n} items'], qt_design: ['デザイン{i}', 'Mẫu {i}', 'Design {i}'], qt_grand: ['カート合計（目安）', 'Tổng giỏ (tạm tính)', 'Cart total (estimate)'],
+    nf_name: ['お名前（任意）', 'Tên (không bắt buộc)', 'Name (optional)'],
+    nf_notorder: ['これはお見積もりのご依頼です。ご注文・お支払いはまだ確定しません。', 'Đây là yêu cầu báo giá, chưa phải đơn hàng và chưa cần thanh toán.', 'This is a quote request, not an order. Nothing is charged yet.'], nf_email: ['メールアドレス（必須）', 'Email (bắt buộc)', 'Email (required)'], nf_auto: ['スタジオのデザインから自動入力しています。必要に応じて修正できます。', 'Tự điền từ thiết kế trong Studio. Bạn có thể sửa.', 'Filled in from your Studio design. You can edit it.'], nf_product: ['アイテム・ボディ', 'Sản phẩm · phôi', 'Item · blank'], nf_qty: ['数量', 'Số lượng', 'Quantity'], nf_content: ['刺繍の内容（文字・ロゴなど）', 'Nội dung thêu (chữ, logo…)', 'Embroidery content (text, logo…)'], nf_pos: ['位置', 'Vị trí', 'Placement'], nf_size: ['サイズ（幅×高さ mm）', 'Kích thước (rộng×cao mm)', 'Size (W×H mm)'], nf_ref: ['参考画像（任意・JPEG/PNG/WebP・4MBまで）', 'Ảnh tham khảo (tuỳ chọn, JPEG/PNG/WebP, tối đa 4MB)', 'Reference image (optional, JPEG/PNG/WebP, up to 4MB)'], nf_note: ['ご要望（糸色・書体・希望日など）', 'Ghi chú (màu chỉ, font, ngày mong muốn…)', 'Notes (thread colour, font, preferred date…)'], nf_prev: ['送信時、スタジオのデザイン画像（全面）を自動で添付します。', 'Khi gửi, ảnh thiết kế (mọi mặt) trong Studio được tự đính kèm.', 'Your Studio design image (all sides) is attached automatically.'], nf_privacy: ['ご入力内容は、お見積もりとご連絡のためにのみ使用します。この段階でご住所は不要です。', 'Thông tin chỉ dùng để báo giá và liên hệ. Chưa cần địa chỉ ở bước này.', 'Your details are used only to quote and contact you. No address is needed at this step.'], nf_send: ['見積もりを依頼する', 'Gửi yêu cầu báo giá', 'Send quote request'], nf_sending: ['送信中…', 'Đang gửi…', 'Sending…'], nf_sent: ['送信済み', 'Đã gửi', 'Sent'], nf_ok: ['送信しました。受付番号：{id}。内容を確認し、ご入力のメールアドレスにご連絡します。', 'Đã gửi. Mã yêu cầu: {id}. Tiệm sẽ xem và liên hệ qua email bạn đã nhập.', 'Sent. Request ID: {id}. We will review it and reply to the email you entered.'], nf_err: ['送信できませんでした。通信状況を確認して、もう一度お試しください。入力内容は残っています。', 'Gửi không thành công. Kiểm tra kết nối rồi thử lại; nội dung vẫn được giữ.', 'Could not send. Check your connection and try again; your entries are kept.'], nf_err_content: ['刺繍の内容かご要望を入力してください', 'Hãy nhập nội dung thêu hoặc ghi chú', 'Enter the embroidery content or a note'], nf_err_file: ['参考画像はJPEG・PNG・WebP形式、4MBまでです', 'Ảnh tham khảo phải là JPEG/PNG/WebP, tối đa 4MB', 'Reference image must be JPEG/PNG/WebP, up to 4MB'], nf_alt: ['LINE・メールで送る場合（文章を作成）', 'Gửi qua LINE hoặc email (tạo đoạn văn)', 'Send via LINE or email (create text)'], nf_own: ['お持ち込み', 'đồ tự gửi', 'your own item'], nf_shopb: ['当店ボディ', 'phôi của tiệm', 'our blank'], nf_unverified: ['送信を確認できませんでした。お手数ですが、少し時間をおいて再度お試しいただくか、メール・LINEでご連絡ください。入力内容は残っています。', 'Chưa xác nhận được yêu cầu đã gửi tới tiệm. Vui lòng thử lại sau ít phút, hoặc liên hệ qua email/LINE. Nội dung vẫn được giữ.', 'We could not confirm that your request arrived. Please try again shortly or contact us by email/LINE. Your entries are kept.'], nf_too_big: ['添付ファイルの合計が大きすぎます。参考画像を小さくしてください。', 'Tổng dung lượng tệp đính kèm quá lớn. Hãy dùng ảnh tham khảo nhỏ hơn.', 'Attachments are too large in total. Please use a smaller reference image.'],
+    q_h: ['見積もり依頼', 'Yêu cầu báo giá', 'Quote request'], q_p: ['フォームで見積もりを依頼できます。カートに入れた複数のデザインもまとめて送れます。LINE・メールで送りたい場合は、下の「文章を作成」をご利用ください。', 'Gửi yêu cầu báo giá bằng form, gửi được cả nhiều mẫu trong giỏ. Muốn gửi qua LINE hoặc email thì dùng mục “Tạo đoạn văn” bên dưới.', 'Request a quote with the form, including every design in your cart. To send via LINE or email instead, use “Create text” below.'],
     q_name: ['お名前（必須）', 'Họ tên (bắt buộc)', 'Name (required)'], q_contact: ['連絡先（必須）', 'Liên hệ (bắt buộc)', 'Contact (required)'], q_contact_hint: ['メール、LINE ID、電話番号のいずれか', 'Email, LINE ID hoặc số điện thoại', 'Email, LINE ID or phone number'], q_sizes: ['サイズ・枚数の内訳', 'Size và số lượng mỗi size', 'Sizes and quantities'], q_pref: ['お届け先の都道府県（任意）', 'Tỉnh nhận hàng (không bắt buộc)', 'Delivery prefecture (optional)'],
     q_check: ['内容を確認して文章を作成', 'Kiểm tra & tạo nội dung', 'Check & generate text'], q_err_name: ['お名前を入力してください', 'Vui lòng nhập họ tên', 'Please enter your name'], q_err_contact: ['メール・LINE ID・電話番号のいずれかを入力してください', 'Vui lòng nhập email, LINE ID hoặc số điện thoại', 'Please enter an email, LINE ID or phone number'], q_err_email: ['メールアドレスの形式を確認してください', 'Kiểm tra lại định dạng email', 'Please check the email format'],
     q_err_layers: ['刺繍レイヤーがありません。スタジオで追加するか、メモにご要望を書いてください', 'Chưa có lớp thêu nào. Hãy thêm trong studio hoặc ghi yêu cầu vào ô ghi chú', 'No embroidery layers. Add one in the studio or describe your request in the notes'], q_err_qty: ['枚数を確認してください', 'Kiểm tra lại số lượng', 'Please check the quantity'],
@@ -2172,20 +2264,17 @@ async function applyStyle(s) { const lays = s.layers.map(o => styleLayerPos(o, s
 
 /* ---------------- Báo giá (B01, B02, B05, B06, B07) ---------------- */
 function nearestPos(l, vc) { let best = null, bd = 1e9; for (const p of vc.pos) { const d = Math.hypot(p[1] - l.x, p[2] - l.y); if (d < bd) { bd = d; best = p[0] } } return best ? t(best) : '' }
-const quoteSig = () => JSON.stringify([S.prod, S.qty, S.qtyOk, D.prods[S.prod], $('#note').value.trim(), L]);
-function onDesignChanged() { checkStale() }
+const quoteSig = () => JSON.stringify([S.prod, S.qty, S.qtyOk, D.prods[S.prod], $('#note').value.trim(), L, CART.map(x => x.id + x.qty)]);
+function onDesignChanged() { checkStale(); if (typeof nfSync === 'function') nfSync() }
 function checkStale() {
   const rv = $('#review'); if (!rv || rv.hidden || !S.quoteSig) return;
   const stale = S.quoteSig !== quoteSig(); rv.classList.toggle('stale', stale); $('#qStale').hidden = !stale;
   $$('#review [data-send]').forEach(b => { b.toggleAttribute('disabled', stale); b.setAttribute('aria-disabled', stale) });
 }
-function quoteText(f) {
-  const pid = S.prod, p = C.products[pid], ps = D.prods[pid], c = calc(), out = [t('qt_title'), ''];
-  const clean = k => t(k).replace(/（.*?）|\(.*?\)/g, '').trim();
-  out.push(`${clean('q_name')}: ${f.name}`, `${t('q_method')}: ${t('m_' + f.method)} ${f.contact}`);
-  if (f.pref) out.push(`${clean('q_pref')}: ${f.pref}`);
-  out.push('', `${t('qt_product')}: ${tr(p.name)}${ps.bring ? ` (${t('qt_own')}, ${ps.fab})` : ''} · ${t('qty')}: ${c.q}`);
-  if (f.sizes) out.push(`${t('q_sizes')}: ${f.sizes}`);
+function designText(sizes) {
+  const pid = S.prod, p = C.products[pid], ps = D.prods[pid], c = calc(), out = [];
+  out.push(`${t('qt_product')}: ${tr(p.name)}${ps.bring ? ` (${t('qt_own')}, ${ps.fab})` : ''} · ${t('qty')}: ${c.q}`);
+  if (sizes) out.push(`${t('q_sizes')}: ${sizes}`);
   out.push('', `${t('qt_items')}:`);
   for (const v of p.views) for (const l of ps.layers[v]) {
     if (!l.visible) continue; const vc = C.views[pid][v], k = vc.pxPerMm, [ax, ay] = originOf(vc), w = warnings(l, pid, v);
@@ -2201,8 +2290,23 @@ function quoteText(f) {
   if (c.pend.length) out.push(`${t('est_pending_h')}:`, ...c.pend.map(x => ' - ' + x));
   out.push(`${totLabel(c)}: ${yen(c.known)}`);
   if (c.sample) out.push(t('est_sample'));
+  return out;
+}
+function quoteText(f) {
+  const out = [t('qt_title'), ''], clean = k => t(k).replace(/（.*?）|\(.*?\)/g, '').trim();
+  if (f.name) out.push(`${clean('q_name')}: ${f.name}`);
+  if (f.contact) out.push(`${t('q_method')}: ${t('m_' + f.method)} ${f.contact}`);
+  if (f.pref) out.push(`${clean('q_pref')}: ${f.pref}`);
+  out.push('', ...cartOrDesignText(f.sizes));
   out.push(t('cal_note'), '', t('q_attach'));
   return out.join('\n');
+}
+function cartOrDesignText(sizes) {
+  if (!CART.length) return designText(sizes);
+  const out = []; let tot = 0, pend = false;
+  CART.forEach((it, i) => withItem(it, () => { const c = calc(); tot += c.known; if (c.pend.length) pend = true; out.push(`【${t('qt_design', { i: i + 1 })}】`, ...designText(i === 0 ? sizes : ''), '') }));
+  out.push(`${t('qt_grand')}: ${yen(tot)}${pend ? ' + ' + t('est_pending_h') : ''}`);
+  return out;
 }
 function setMethod(m) { S.method = m; $$('#qMethod [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); const i = $('#qContact'); i.placeholder = t('ph_' + m); i.type = m === 'email' ? 'email' : m === 'phone' || m === 'zalo' ? 'tel' : 'text'; i.autocomplete = m === 'email' ? 'email' : m === 'phone' ? 'tel' : 'off'; $('#qContactErr').hidden = true; i.removeAttribute('aria-invalid') }
 $('#qMethod').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) setMethod(b.dataset.m) });
@@ -2212,16 +2316,16 @@ function buildQuote() {
   setErr($('#qName'), $('#qNameErr'), f.name ? '' : t('q_err_name'));
   const ce = U.validContact(f.method, f.contact); setErr($('#qContact'), $('#qContactErr'), ce ? t(ce === 'empty' ? 'q_err_contact' : ce) : '');
   const c = calc(), g = $('#qErr'); let ge = '';
-  if (!S.qtyOk) ge = t('q_err_qty'); else if (!c.count && !$('#note').value.trim()) ge = t('q_err_layers');
+  if (!S.qtyOk) ge = t('q_err_qty'); else if (!CART.length && !c.count && !$('#note').value.trim()) ge = t('q_err_layers');
   g.hidden = !ge; g.textContent = ge;
   if (errs.length) { errs[0].focus(); return false } if (ge) return false;
   const warn = [], ps = P();
   if (C.products[S.prod].views.some(v => ps.layers[v].some(l => !l.visible))) warn.push(t('w_hidden'));
   for (const v of C.products[S.prod].views) for (const l of ps.layers[v]) if (l.visible) { const w = warnings(l, S.prod, v).filter(x => x !== 'w_photo' && x !== 'w_big'); if (w.length) warn.push(`${viewName(v)} · ${defName(l)}: ${w.map(x => t(x)).join(', ')}`) }
   if (c.pend.length) warn.push(t('w_pending')); if (c.sample) warn.push(t('w_sample')); warn.push(t('cal_note'));
-  const others = PIDS.filter(id => id !== S.prod && Object.values(D.prods[id].layers).some(a => a.some(l => l.visible))).map(id => tr(C.products[id].name));
+  const others = CART.length ? [] : PIDS.filter(id => id !== S.prod && Object.values(D.prods[id].layers).some(a => a.some(l => l.visible))).map(id => tr(C.products[id].name));
   if (others.length) warn.push(t('q_other', { list: others.join('、') }));
-  $('#rvWarn').innerHTML = `<p class="hint">${esc(t('q_for', { p: tr(C.products[S.prod].name) }))}</p><div class="rv-warn"><strong>${esc(t('q_warn_h'))}</strong><ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
+  $('#rvWarn').innerHTML = `<p class="hint">${esc(CART.length ? t('cart_sum_h', { n: CART.length }) : t('q_for', { p: tr(C.products[S.prod].name) }))}</p><div class="rv-warn"><strong>${esc(t('q_warn_h'))}</strong><ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
   const txt = quoteText(f); $('#qText').value = txt;
   $('#qMail').href = `mailto:${C.shop.email}?subject=${encodeURIComponent(t('qt_title'))}&body=${encodeURIComponent(txt.slice(0, 1800))}`;
   $('#qLine').href = `https://line.me/R/msg/text/?${encodeURIComponent(txt.slice(0, 1800))}`;
@@ -2238,6 +2342,136 @@ $('#qCopy').addEventListener('click', async () => {
   const ta = $('#qText');
   try { await navigator.clipboard.writeText(ta.value); toast(t('t_copy_ok')) }
   catch (e) { ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand('copy') } catch (e2) {} toast(ok ? t('t_copy_ok') : t('t_copy_fail'), { err: !ok }) }
+});
+
+const track = () => {};
+/* ---------------- Form báo giá (Netlify Forms, YC-007 P1 / B15) ---------------- */
+const nfF = $('#nfForm'), REF_MAX = 4 * 1024 * 1024, REF_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+let nfBusy = false, nfSentSig = null;
+const nfSig = () => JSON.stringify([...new FormData(nfF)].filter(([k]) => k !== 'request-id' && k !== 'design-preview').map(([k, v]) => [k, typeof v === 'string' ? v : v.name + v.size]).concat([[JSON.stringify(D.prods[S.prod])], [CART.map(x => x.id + x.qty).join()]]));
+function nfSync() {
+  if (!nfF) return;
+  if (CART.length) {
+    const txt = cartOrDesignText('').join('\n'), val = { nfProduct: CART.map((it, i) => `${i + 1}. ${tr(C.products[it.pid].name)}`).join(' / '), nfQty: CART.reduce((a, it) => a + it.qty, 0), nfContent: txt, nfPos: '', nfSize: '' };
+    for (const id in val) { const el = $('#' + id); if (!el.dataset.touched) el.value = val[id] }
+    $('#nfCart').value = txt; $('#nfLang').value = I.langs[L]; nfState(); return;
+  }
+  $('#nfCart').value = ''; const pid = S.prod, p = C.products[pid], ps = D.prods[pid], cont = [], pos = [], size = [];
+  for (const v of p.views) for (const l of ps.layers[v]) {
+    if (!l.visible) continue; const vc = C.views[pid][v];
+    cont.push(l.type === 'text' ? `“${l.text.replace(/\n/g, ' / ')}” ${l.font} ${l.color}` : l.type === 'motif' ? `${tr(C.motifs[l.motif].name)} ${l.color}` : t('el_' + l.type));
+    pos.push(`${viewName(v)} ${nearestPos(l, vc)}`); size.push(`${l.wMm}×${l.hMm}`);
+  }
+  const val = { nfProduct: `${tr(p.name)}（${p.supply === 'own' || ps.bring ? t('nf_own') : t('nf_shopb')}）`, nfQty: S.qtyOk ? S.qty : '', nfContent: cont.join('\n'), nfPos: pos.join(' / '), nfSize: size.join(' / ') };
+  for (const id in val) { const el = $('#' + id); if (!el.dataset.touched) el.value = val[id] }
+  $('#nfLang').value = I.langs[L]; nfState();
+}
+function nfState() { const b = $('#nfSend'); if (nfBusy) return; const sent = nfSentSig && nfSentSig === nfSig(); b.disabled = !!sent; b.textContent = t(sent ? 'nf_sent' : 'nf_send') }
+nfF.addEventListener('input', e => { if (e.target.hasAttribute('data-nf')) e.target.dataset.touched = '1'; nfState() });
+nfF.addEventListener('change', nfState);
+async function nfPreview() {
+  if (CART.length) {
+    const n = CART.length, cols = n > 1 ? 2 : 1, rows = Math.ceil(n / cols), cell = 700, cv = document.createElement('canvas'); cv.width = cols * cell; cv.height = rows * cell;
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#F7F6F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < n; i++) { const it = CART[i]; const c = await withItemAsync(it, () => renderViewToCanvas(it.pid, itemView(it), 'jpeg', cell, 'emb')); ctx.drawImage(c, (i % cols) * cell, Math.floor(i / cols) * cell); ctx.fillStyle = '#62625F'; ctx.font = '600 22px sans-serif'; ctx.fillText(`${i + 1}. ${tr(C.products[it.pid].name)} × ${it.qty}`, (i % cols) * cell + 20, Math.floor(i / cols) * cell + 36) }
+    return new Promise(res => cv.toBlob(b => res(b), 'image/jpeg', .85));
+  }
+  const pid = S.prod, views = C.products[pid].views.filter(v => D.prods[pid].layers[v].some(l => l.visible)), vs = views.length ? views : [S.view];
+  const cols = vs.length > 1 ? 2 : 1, rows = Math.ceil(vs.length / cols), cell = 800, cv = document.createElement('canvas'); cv.width = cols * cell; cv.height = rows * cell;
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#F7F6F2'; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < vs.length; i++) { const c = await renderViewToCanvas(pid, vs[i], 'jpeg', cell, 'emb'); ctx.drawImage(c, (i % cols) * cell, Math.floor(i / cols) * cell); ctx.fillStyle = '#62625F'; ctx.font = '600 22px sans-serif'; ctx.fillText(viewName(vs[i]), (i % cols) * cell + 20, Math.floor(i / cols) * cell + 36) }
+  return new Promise(res => cv.toBlob(b => res(b), 'image/jpeg', .85));
+}
+// V4: kiểm tra chữ ký tệp thật (không tin phần mở rộng/MIME do trình duyệt đoán).
+async function imgMagic(f) { try { const b = new Uint8Array(await f.slice(0, 12).arrayBuffer()), h = (...a) => a.every((x, i) => b[i] === x); return h(0x89, 0x50, 0x4E, 0x47) || h(0xFF, 0xD8, 0xFF) || (h(0x52, 0x49, 0x46, 0x46) && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) } catch (e) { return false } }
+const nfId = () => { const d = new Date(), p = n => String(n).padStart(2, '0'), r = new Uint8Array(4); crypto.getRandomValues(r); return `Q-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${[...r].map(x => (x % 36).toString(36)).join('').toUpperCase()}` };
+nfF.addEventListener('submit', async ev => {
+  ev.preventDefault(); if (nfBusy) return;
+  const em = $('#nfEmail'), ee = $('#nfEmailErr'), er = $('#nfErr'), fe = $('#nfRefErr'), f = $('#nfRef').files[0];
+  const ce = U.validContact('email', em.value); em.setAttribute('aria-invalid', !!ce); ee.hidden = !ce; ee.textContent = ce ? t(ce === 'empty' ? 'q_err_contact' : ce) : '';
+  const fErr = !!f && (!REF_TYPES.includes(f.type) || f.size > REF_MAX || !(await imgMagic(f))); fe.hidden = !fErr; fe.textContent = fErr ? t('nf_err_file') : '';
+  const noContent = !$('#nfContent').value.trim() && !$('#nfNote').value.trim(); er.hidden = !noContent; er.textContent = noContent ? t('nf_err_content') : '';
+  if (ce) { em.focus(); return } if (fErr || noContent) return;
+  const b = $('#nfSend'); nfBusy = true; b.disabled = true; b.textContent = t('nf_sending'); $('#nfOk').hidden = true;
+  try {
+    const id = nfId(); $('#nfReq').value = id; const fd = new FormData(nfF);
+    const QF = C.quoteForm, pv = await nfPreview().catch(() => null), refB = f ? f.size : 0;
+    if (pv && refB + pv.size <= QF.maxTotalBytes) fd.set('design-preview', pv, `${id}.jpg`);
+    else if (refB > QF.maxTotalBytes) { const e = new Error('too_big'); e.cat = 'too_big'; throw e }
+    track('quote_submit_attempt', { product_id: S.prod, language: I.langs[L] });
+    // V4: HTTP 200 chưa đủ. Chỉ báo thành công khi Netlify trả về đúng trang xác nhận (có dấu successMarker).
+    let r; try { r = await fetch(QF.successPath, { method: 'POST', body: fd }) } catch (e0) { const e = new Error('network'); e.cat = 'network'; throw e }
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.cat = 'http_' + (r.status >= 500 ? '5xx' : '4xx'); throw e }
+    const body = await r.text().catch(() => '');
+    if (!body.includes(QF.successMarker)) { const e = new Error('unverified'); e.cat = 'unverified'; throw e }
+    nfSentSig = nfSig(); const ok = $('#nfOk'); ok.textContent = t('nf_ok', { id }); ok.hidden = false; ok.focus();
+    if (CART.length) { CART = []; saveCart(); renderCart(); toast(t('cart_cleared')); nfSentSig = nfSig() }
+    track('quote_submit_success', { product_id: S.prod, language: I.langs[L] });
+  } catch (e) {
+    const cat = e && e.cat || 'other'; er.textContent = t(cat === 'unverified' ? 'nf_unverified' : cat === 'too_big' ? 'nf_too_big' : 'nf_err'); er.hidden = false;
+    track('quote_submit_error', { error_category: cat });
+  }
+  finally { nfBusy = false; nfState() }
+});
+
+
+/* ---------------- Giỏ báo giá (lưu trên máy khách, localStorage) ---------------- */
+const CART_K = 'ss_cart';
+let CART = (() => { try { const a = JSON.parse(localStorage.getItem(CART_K) || '[]'); return Array.isArray(a) ? a.filter(x => x && C.products[x.pid] && x.ps && x.ps.layers) : [] } catch (e) { return [] } })();
+CART.forEach(it => Object.assign(A, it.assets || {}));
+function saveCart() { try { localStorage.setItem(CART_K, JSON.stringify(CART)); return true } catch (e) { toast(t('cart_store_fail'), { err: true }); return false } }
+const itemView = it => C.products[it.pid].views.find(v => (it.ps.layers[v] || []).some(l => l.visible)) || C.products[it.pid].views[0];
+function swapIn(it) { const sv = { ps: D.prods[it.pid], q: S.qty, ok: S.qtyOk, note: $('#note').value }; D.prods[it.pid] = it.ps; S.qty = it.qty; S.qtyOk = true; $('#note').value = it.note || ''; return sv }
+function swapOut(it, sv) { D.prods[it.pid] = sv.ps; S.qty = sv.q; S.qtyOk = sv.ok; $('#note').value = sv.note }
+function withItem(it, fn) { const sv = swapIn(it); try { return fn() } finally { swapOut(it, sv) } }
+async function withItemAsync(it, fn) { const sv = swapIn(it); try { return await fn() } finally { swapOut(it, sv) } }
+function usedAssets(ps) { const out = {}; const add = id => { if (id && A[id]) out[id] = A[id] }; Object.values(ps.bg || {}).forEach(add); Object.values(ps.layers).forEach(a => a.forEach(l => add(l.asset))); return out }
+const designSig = (pid, ps, note) => JSON.stringify([pid, ps, (note || '').trim()]);
+async function addToCart() {
+  const pid = S.prod, ps = D.prods[pid], c = calc(), note = $('#note').value.trim();
+  if (!S.qtyOk) { toast(t('q_err_qty'), { err: true }); return }
+  if (!c.count && !note) { toast(t('cart_need'), { err: true }); return }
+  const sig = designSig(pid, ps, note); if (CART.some(x => designSig(x.pid, x.ps, x.note) === sig)) { toast(t('cart_dup'), { action: { label: t('cart_view'), fn: openCart } }); return }
+  const it = { id: uid('c'), pid, ps: JSON.parse(JSON.stringify(ps)), qty: S.qty, note, assets: usedAssets(ps), at: Date.now(), thumb: '' };
+  const b = $('#cartAdd'); b.disabled = true;
+  try { const cv = await withItemAsync(it, () => renderViewToCanvas(pid, itemView(it), 'jpeg', 240, 'emb')); it.thumb = cv.toDataURL('image/jpeg', .8) } catch (e) {}
+  finally { b.disabled = false }
+  CART.push(it); saveCart(); renderCart(true);
+  toast(t('cart_added', { n: CART.length }), { action: { label: t('cart_view'), fn: openCart } });
+}
+function cartCalc(it) { return withItem(it, () => calc()) }
+function renderCart(bump) {
+  const n = CART.length, badge = $('#cartN'); badge.hidden = !n; badge.textContent = n;
+  if (bump && !RM.matches) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump') }
+  let tot = 0, pend = false;
+  $('#cartList').innerHTML = n ? CART.map((it, i) => {
+    const c = cartCalc(it), p = C.products[it.pid]; tot += c.known; if (c.pend.length) pend = true;
+    const items = Object.values(it.ps.layers).flat().filter(l => l.visible).map(l => l.type === 'text' ? `“${l.text.replace(/\n/g, ' ')}”` : t('el_' + l.type)).slice(0, 4).join('、');
+    return `<li class="ci" data-cid="${it.id}">${it.thumb ? `<img src="${it.thumb}" alt="">` : '<img alt="">'}<div><h4>${i + 1}. ${esc(tr(p.name))}</h4><p>${esc(items || it.note || '')}</p><div class="ci-row"><span class="qbox"><button type="button" data-cq="-1" aria-label="−">−</button><span>${it.qty}</span><button type="button" data-cq="1" aria-label="+">+</button></span><button type="button" class="lnk" data-ce>${esc(t('cart_edit'))}</button><button type="button" class="lnk del" data-cd>${esc(t('cart_del'))}</button><span class="ci-y">${yen(c.known)}${c.pend.length ? ' +' : ''}</span></div></div></li>`;
+  }).join('') : `<li class="cart-empty">${esc(t('cart_empty'))}</li>`;
+  $('#cartFoot').hidden = !n; $('#cartTot').textContent = yen(tot); $('#cartPend').textContent = pend ? t('cart_pend') : '';
+  const sum = $('#cartSum');
+  sum.innerHTML = n ? `<h3>${esc(t('cart_sum_h', { n }))}</h3><ul>${CART.map((it, i) => `<li>${i + 1}. ${esc(tr(C.products[it.pid].name))} × ${it.qty}</li>`).join('')}</ul><p class="hint">${esc(t('cart_sum_hint'))} <button type="button" class="lnk" data-open-cart>${esc(t('cart_open'))}</button></p>` : `<p class="hint" style="margin:0">${esc(t('cart_sum_none'))}</p>`;
+  if (typeof nfSync === 'function') nfSync(); checkStale();
+}
+function openCart() { renderCart(); const d = $('#cartDlg'); if (!d.open) d.showModal() }
+$('#cartBtn').addEventListener('click', openCart);
+$('#cartX').addEventListener('click', () => $('#cartDlg').close());
+$('#cartMore').addEventListener('click', () => { $('#cartDlg').close(); goTo('studio') });
+$('#cartGo').addEventListener('click', () => $('#cartDlg').close());
+$('#cartDlg').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close() });
+$('#cartAdd').addEventListener('click', addToCart);
+document.addEventListener('click', e => { if (e.target.closest('[data-open-cart]')) openCart() });
+$('#cartList').addEventListener('click', e => {
+  const li = e.target.closest('[data-cid]'); if (!li) return; const i = CART.findIndex(x => x.id === li.dataset.cid); if (i < 0) return; const it = CART[i];
+  const q = e.target.closest('[data-cq]');
+  if (q) { it.qty = Math.max(1, Math.min(C.prices.qtyMax, it.qty + +q.dataset.cq)); saveCart(); renderCart(); return }
+  if (e.target.closest('[data-cd]')) { CART.splice(i, 1); saveCart(); renderCart(); return }
+  if (e.target.closest('[data-ce]')) {
+    Object.assign(A, it.assets || {}); D.prods[it.pid] = JSON.parse(JSON.stringify(it.ps)); S.prod = it.pid; S.view = itemView(it); S.sel = null; S.multi.clear();
+    S.qty = it.qty; S.qtyOk = true; qtyIn.value = it.qty; $('#note').value = it.note || '';
+    CART.splice(i, 1); saveCart(); commit(); autoView(); renderStudio(true); renderCart(); $('#cartDlg').close(); goTo('studio'); toast(t('cart_editing'));
+  }
 });
 
 /* ---------------- Kính lúp ---------------- */
@@ -2556,7 +2790,7 @@ function applyLang() {
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lang === L));
   $('#menuBtn').setAttribute('aria-label', t('menu'));
   if (!S.qtyOk) $('#qtyErr').textContent = t('qty_err', { m: C.prices.qtyMax });
-  setMethod(S.method); renderLibrary(); renderHero(); renderStudio(); renderCollection(); renderFonts(); renderGallery(); renderMedia(); renderPrices(); renderFaq(); renderHow(); renderLegal();
+  setMethod(S.method); renderLibrary(); renderHero(); renderStudio(); renderCollection(); renderFonts(); renderGallery(); renderMedia(); renderPrices(); renderFaq(); renderHow(); renderLegal(); renderCart();
   if (!$('#review').hidden) $('#review').hidden = true; S.quoteSig = null;
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => { L = +b.dataset.lang; try { localStorage.setItem('ss_lang', L) } catch (e) {} applyLang() }));
