@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saigon1958.com/sitemap.xml
+Sitemap: https://saigon1975.com/sitemap.xml
