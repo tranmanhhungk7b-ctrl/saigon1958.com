@@ -255,7 +255,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .szrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px}.szrow select,.szrow input{width:100%}.smp textarea{min-height:96px}.smp-rm{margin-top:6px}
 @media (max-width:560px){.smp{grid-template-columns:1fr}.smp-th{width:100%;height:auto;aspect-ratio:16/10;max-height:220px}}
 #lbUse{background:var(--bronze);border-color:var(--bronze);color:#fff}#lbUse:hover{filter:brightness(1.08)}
-.cfab{position:fixed;right:18px;bottom:18px;z-index:58;touch-action:none;user-select:none;-webkit-user-select:none;display:none}body[data-page=design] .cfab{display:block}
+.cfab{position:absolute;right:12px;bottom:12px;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
 .cfab-b{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#0068FF;color:#fff;font:inherit;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,60,160,.3);cursor:grab}
 .cfab-b:active{cursor:grabbing}.cfab-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .cfab.drag .cfab-b{box-shadow:0 14px 34px rgba(0,60,160,.4);transform:scale(1.04)}
@@ -266,7 +266,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .cfab-i b{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;flex:none}.zl{background:#0068FF}.ln{background:#06C755}
 .cfab-i span{display:flex;flex-direction:column}.cfab-i strong{font-size:14px}.cfab-i small{font-size:12px;color:var(--muted)}
 .cfab-f{margin:8px 4px 2px;font-size:12px;color:var(--muted);line-height:1.5}
-@media (max-width:759px){.cfab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.studio-on .cfab{bottom:calc(var(--mtbh) + 12px + env(safe-area-inset-bottom))}.cfab-b{min-height:46px;padding:0 14px 0 12px;font-size:13px}}
+@media (max-width:759px){.cfab{right:10px;bottom:10px}.cfab-b{min-height:40px;padding:0 12px 0 10px;font-size:12.5px}.cfab-b svg{width:19px;height:19px}.cfab-m{width:250px;padding:10px}.cfab-i{padding:7px}.cfab-i b{width:36px;height:36px}.cfab-f{display:none}}
 @media print{.cfab{display:none}}
 .lb-txt>p#lbDesc{color:#CFCBC2;font-size:15px;line-height:1.8}
 .lb-nav{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:8px}
@@ -727,6 +727,11 @@ dialog .btn{min-width:96px}
           <svg id="stage" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="application" aria-label="canvas"></svg>
           <div class="lens" id="lens" hidden aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"></svg></div>
           <span class="badge" id="stBadge"></span>
+<div class="cfab" id="cfab"><div class="cfab-m" id="cfabM" role="menu" hidden><p class="cfab-h" data-t="cf_h"></p>
+<a class="cfab-i" id="cfZalo" role="menuitem" target="_blank" rel="noopener"><b class="zl">Zalo</b><span><strong data-t="cf_zalo"></strong><small id="cfZaloN"></small></span></a>
+<a class="cfab-i" id="cfLine" role="menuitem" target="_blank" rel="noopener"><b class="ln">LINE</b><span><strong data-t="cf_line"></strong><small id="cfLineN"></small></span></a>
+<p class="cfab-f" data-t="cf_f"></p></div>
+<button type="button" class="cfab-b" id="cfabB" aria-haspopup="true" aria-expanded="false" aria-controls="cfabM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 012.5 16V7A1.5 1.5 0 014 5.5z"/><path d="M7.5 10.5h9M7.5 13.5h6"/></svg><span data-t="cf_btn"></span></button></div>
         </div>
         <div class="views" id="views" role="group" aria-label="views"></div>
       </div>
@@ -974,11 +979,6 @@ dialog .btn{min-width:96px}
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<div class="cfab" id="cfab"><div class="cfab-m" id="cfabM" role="menu" hidden><p class="cfab-h" data-t="cf_h"></p>
-<a class="cfab-i" id="cfZalo" role="menuitem" target="_blank" rel="noopener"><b class="zl">Zalo</b><span><strong data-t="cf_zalo"></strong><small id="cfZaloN"></small></span></a>
-<a class="cfab-i" id="cfLine" role="menuitem" target="_blank" rel="noopener"><b class="ln">LINE</b><span><strong data-t="cf_line"></strong><small id="cfLineN"></small></span></a>
-<p class="cfab-f" data-t="cf_f"></p></div>
-<button type="button" class="cfab-b" id="cfabB" aria-haspopup="true" aria-expanded="false" aria-controls="cfabM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 012.5 16V7A1.5 1.5 0 014 5.5z"/><path d="M7.5 10.5h9M7.5 13.5h6"/></svg><span data-t="cf_btn"></span></button></div>
 <dialog id="lb" class="lb" aria-labelledby="lbCap"><div class="lb-in"><div class="lb-media" id="lbMedia"></div><div class="lb-txt"><p class="lb-k" id="lbKind"></p><h3 id="lbCap"></h3><p id="lbDesc"></p><div class="lb-nav"><button type="button" class="btn icon" id="lbPrev" data-tt="lb_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="lbCount"></span><button type="button" class="btn icon" id="lbNext" data-tt="lb_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button type="button" class="btn pri full" id="lbUse" data-t="smp_use"></button><a class="btn full" href="#studio" id="lbCta" data-t="hero_b1"></a></div><form method="dialog"><button class="btn icon lb-x" value="close" data-tt="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form></div></dialog>
 <dialog id="cartDlg" class="cart-dlg" aria-labelledby="cartH"><div class="cd-in"><header><h3 id="cartH" data-t="cart_h"></h3><button type="button" class="btn icon" id="cartX" data-tt="close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header><p class="cd-note" data-t="cart_note"></p><ul class="cart-list" id="cartList"></ul><footer id="cartFoot"><div class="ctot"><span data-t="cart_total"></span><strong id="cartTot"></strong></div><p class="cpend" id="cartPend"></p><div class="row"><button type="button" class="btn" id="cartMore" data-t="cart_more"></button><a class="btn pri" href="#contact" id="cartGo" data-t="cart_go"></a></div></footer></div></dialog>
 <dialog id="dlg"><form method="dialog" class="dlg"><h3 id="dlgH"></h3><div id="dlgB"></div><div class="row gap-s end" id="dlgA"></div></form></dialog>
@@ -2810,22 +2810,22 @@ function renderMedia() {
   $('#cfZalo').href = CH.zaloUrl || '#'; $('#cfZaloN').textContent = C.shop.zalo;
   $('#cfLine').href = CH.lineUrl || 'https://line.me/R/nv/addFriends'; $('#cfLineN').textContent = C.shop.line;
   $('#cfLine').addEventListener('click', () => { if (!CH.lineUrl) { navigator.clipboard && navigator.clipboard.writeText(C.shop.line.replace(/[^0-9+]/g, '')).catch(() => {}); toast(t('cf_line_copy')) } });
-  const KEY = 'ss_chatpos', clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const place = (x, y) => { const r = fab.getBoundingClientRect(), W = innerWidth, H = innerHeight; x = clamp(x, 8, W - r.width - 8); y = clamp(y, 70, H - r.height - 8); fab.style.left = x + 'px'; fab.style.top = y + 'px'; fab.style.right = 'auto'; fab.style.bottom = 'auto'; fab.classList.toggle('left', x + r.width / 2 < W / 2); fab.classList.toggle('top', y < 360); return [x, y] };
-  try { const sp = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sp) requestAnimationFrame(() => place(sp[0] * innerWidth, sp[1] * innerHeight)) } catch (e) {}
-  addEventListener('resize', () => { if (fab.style.left) { const r = fab.getBoundingClientRect(); place(r.left, r.top) } });
+  const KEY = 'ss_chatpos2', clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const box = () => fab.parentElement.getBoundingClientRect(), mH = () => { menu.hidden = false; const h = menu.offsetHeight; menu.hidden = true; return h };
+  const place = (x, y) => { const r = fab.getBoundingClientRect(), B = box(); x = clamp(x, 8, B.width - r.width - 8); y = clamp(y, 8, B.height - r.height - 8); fab.style.left = x + 'px'; fab.style.top = y + 'px'; fab.style.right = 'auto'; fab.style.bottom = 'auto'; fab.classList.toggle('left', x + r.width / 2 < B.width / 2); return [x, y] };
+  const restore = () => { try { const sp = JSON.parse(localStorage.getItem(KEY) || 'null'), B = box(); if (sp && B.width) place(sp[0] * B.width, sp[1] * B.height) } catch (e) {} };
+  requestAnimationFrame(restore); new ResizeObserver(() => { if (fab.style.left) restore() }).observe(fab.parentElement);
   let st = null, moved = false;
-  btn.addEventListener('pointerdown', e => { if (e.button !== 0) return; const r = fab.getBoundingClientRect(); st = { x: e.clientX, y: e.clientY, l: r.left, t: r.top }; moved = false; btn.setPointerCapture(e.pointerId) });
+  fab.addEventListener('pointerdown', e => e.stopPropagation()); fab.addEventListener('wheel', e => e.stopPropagation());
+  btn.addEventListener('pointerdown', e => { if (e.button !== 0) return; const r = fab.getBoundingClientRect(), B = box(); st = { x: e.clientX, y: e.clientY, l: r.left - B.left, t: r.top - B.top }; moved = false; btn.setPointerCapture(e.pointerId) });
   btn.addEventListener('pointermove', e => { if (!st) return; const dx = e.clientX - st.x, dy = e.clientY - st.y; if (!moved && Math.hypot(dx, dy) < 6) return; if (!moved) { moved = true; fab.classList.add('drag'); setMenu(false) } place(st.l + dx, st.t + dy) });
-  const end = () => { if (!st) return; st = null; fab.classList.remove('drag'); if (moved) { const r = fab.getBoundingClientRect(); try { localStorage.setItem(KEY, JSON.stringify([r.left / innerWidth, r.top / innerHeight])) } catch (e) {} } };
+  const end = () => { if (!st) return; st = null; fab.classList.remove('drag'); if (moved) { const r = fab.getBoundingClientRect(), B = box(); try { localStorage.setItem(KEY, JSON.stringify([(r.left - B.left) / B.width, (r.top - B.top) / B.height])) } catch (e) {} } };
   btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
   const setMenu = o => { menu.hidden = !o; btn.setAttribute('aria-expanded', o) };
-  btn.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return } const r = fab.getBoundingClientRect(); fab.classList.toggle('top', r.top < 360); setMenu(menu.hidden) });
+  btn.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return } if (menu.hidden) { const r = fab.getBoundingClientRect(), B = box(); fab.classList.toggle('top', r.top - B.top < mH() + 16) } setMenu(menu.hidden) });
   document.addEventListener('click', e => { if (!menu.hidden && !fab.contains(e.target)) setMenu(false) });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus() } });
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false) });
-  const syncStudio = () => document.body.classList.toggle('studio-on', !!document.querySelector('#studioEl.inview'));
-  new MutationObserver(syncStudio).observe($('#studioEl'), { attributes: true, attributeFilter: ['class'] });
 }
 /* Khung phóng to ảnh/video + mô tả */
 const mdGroups = () => [(C.works || []).map(w => Object.assign({ kind: w.k, dir: 'assets/works/' }, w)), [...C.media.videos.map(v => Object.assign({ kind: 'v' }, v)), ...C.media.photos.map(p => Object.assign({ kind: 'p', cap: p.alt }, p))]];
