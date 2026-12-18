@@ -380,6 +380,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .stitch-v{display:flex;justify-content:space-between;font-size:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .est .qty-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .est .qty-row input{max-width:110px;text-align:right}
+.est .qty-row select{max-width:150px}.est #gSizeHint{margin:4px 0 10px}.est .qty-row+.qty-row{margin-top:4px}
 .lines{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
 .lines td{padding:6px 0;border-bottom:1px dashed var(--line);vertical-align:top}
 .lines td:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
@@ -757,6 +758,7 @@ dialog .btn{min-width:96px}
           <section class="pane inadd" data-for="price"><label class="lbl strong" for="note" data-t="note_h"></label><textarea id="note" rows="3" data-tp="note_ph"></textarea></section>
           <section class="pane est inadd" data-for="price" aria-live="polite">
             <h3 data-t="est_h"></h3>
+            <div class="qty-row" id="gSizeRow"><label for="gSize" data-t="g_size"></label><select id="gSize" aria-describedby="gSizeHint"></select></div><p class="hint" id="gSizeHint" data-t="g_size_hint"></p>
             <div class="qty-row"><label for="qty" data-t="qty"></label><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
             <p class="err" id="qtyErr" hidden></p>
             <table class="lines" id="estLines"></table>
@@ -1287,7 +1289,7 @@ window.SS_I18N = {
     nf_how: ['ご希望の連絡方法', 'Cách liên hệ mong muốn', 'Preferred contact'], nf_email_opt: ['メールアドレス（任意）', 'Email (không bắt buộc)', 'Email (optional)'],
     nf_id_line: ['LINE ID または電話番号（必須）', 'LINE ID hoặc số điện thoại (bắt buộc)', 'LINE ID or phone number (required)'], nf_id_zalo: ['Zalo の電話番号（必須）', 'Số điện thoại Zalo (bắt buộc)', 'Zalo phone number (required)'], nf_id_phone: ['電話番号（必須）', 'Số điện thoại (bắt buộc)', 'Phone number (required)'],
     nf_name: ['お名前（任意）', 'Tên (không bắt buộc)', 'Name (optional)'],
-    smp_use: ['このデザインで依頼する', 'Dùng mẫu này', 'Use this design'], smp_h: ['選んだサンプル', 'MẪU BẠN ĐÃ CHỌN', 'SELECTED DESIGN'], smp_wish: ['ご希望を自由にご記入ください', 'Viết tự do mong muốn của bạn', 'Tell us freely what you would like'], smp_ph: ['例：名前を「MAI」に変えたい、糸は金色、白いパーカーの胸元に、2枚、12月末までに…', 'VD: đổi tên thành "MAI", chỉ màu vàng, thêu ngực áo hoodie trắng, 2 cái, cần trước cuối tháng 12…', 'e.g. change the name to "MAI", gold thread, on the chest of a white hoodie, 2 pieces, by the end of December…'], smp_size: ['サイズ', 'Size', 'Size'], smp_pick: ['選択してください', 'Chọn size', 'Choose a size'], smp_size_note: ['複数サイズの場合はご希望欄にご記入ください', 'Nhiều size thì ghi thêm vào ô mong muốn', 'For several sizes, add them in the request box'], smp_other: ['その他', 'Khác', 'Other'], smp_err_size: ['サイズを選んでください', 'Hãy chọn size', 'Please choose a size'], smp_rm: ['サンプルの選択を解除', 'Bỏ chọn mẫu này', 'Remove this design'], smp_content: ['サンプル「{c}」をベースに', 'Theo mẫu "{c}"', 'Based on the sample "{c}"'], nf_notorder: ['これはお見積もりのご依頼です。ご注文・お支払いはまだ確定しません。', 'Đây là yêu cầu báo giá, chưa phải đơn hàng và chưa cần thanh toán.', 'This is a quote request, not an order. Nothing is charged yet.'], nf_email: ['メールアドレス（必須）', 'Email (bắt buộc)', 'Email (required)'], nf_auto: ['スタジオのデザインから自動入力しています。必要に応じて修正できます。', 'Tự điền từ thiết kế trong Studio. Bạn có thể sửa.', 'Filled in from your Studio design. You can edit it.'], nf_product: ['アイテム・ボディ', 'Sản phẩm · phôi', 'Item · blank'], nf_qty: ['数量', 'Số lượng', 'Quantity'], nf_content: ['刺繍の内容（文字・ロゴなど）', 'Nội dung thêu (chữ, logo…)', 'Embroidery content (text, logo…)'], nf_pos: ['位置', 'Vị trí', 'Placement'], nf_size: ['サイズ（幅×高さ mm）', 'Kích thước (rộng×cao mm)', 'Size (W×H mm)'], nf_ref: ['参考画像（任意・JPEG/PNG/WebP・4MBまで）', 'Ảnh tham khảo (tuỳ chọn, JPEG/PNG/WebP, tối đa 4MB)', 'Reference image (optional, JPEG/PNG/WebP, up to 4MB)'], nf_note: ['ご要望（糸色・書体・希望日など）', 'Ghi chú (màu chỉ, font, ngày mong muốn…)', 'Notes (thread colour, font, preferred date…)'], nf_prev: ['送信時、スタジオのデザイン画像（全面）を自動で添付します。', 'Khi gửi, ảnh thiết kế (mọi mặt) trong Studio được tự đính kèm.', 'Your Studio design image (all sides) is attached automatically.'], nf_privacy: ['ご入力内容は、お見積もりとご連絡のためにのみ使用します。この段階でご住所は不要です。', 'Thông tin chỉ dùng để báo giá và liên hệ. Chưa cần địa chỉ ở bước này.', 'Your details are used only to quote and contact you. No address is needed at this step.'], nf_send: ['見積もりを依頼する', 'Gửi yêu cầu báo giá', 'Send quote request'], nf_sending: ['送信中…', 'Đang gửi…', 'Sending…'], nf_sent: ['送信済み', 'Đã gửi', 'Sent'], nf_ok: ['送信しました。受付番号：{id}。内容を確認し、ご希望の連絡方法でご連絡します。', 'Đã gửi. Mã yêu cầu: {id}. Tiệm sẽ xem và liên hệ theo cách bạn đã chọn.', 'Sent. Request ID: {id}. We will review it and contact you the way you chose.'], nf_err: ['送信できませんでした。通信状況を確認して、もう一度お試しください。入力内容は残っています。', 'Gửi không thành công. Kiểm tra kết nối rồi thử lại; nội dung vẫn được giữ.', 'Could not send. Check your connection and try again; your entries are kept.'], nf_err_content: ['刺繍の内容かご要望を入力してください', 'Hãy nhập nội dung thêu hoặc ghi chú', 'Enter the embroidery content or a note'], nf_err_file: ['参考画像はJPEG・PNG・WebP形式、4MBまでです', 'Ảnh tham khảo phải là JPEG/PNG/WebP, tối đa 4MB', 'Reference image must be JPEG/PNG/WebP, up to 4MB'], nf_alt: ['LINE・メールで送る場合（文章を作成）', 'Gửi qua LINE hoặc email (tạo đoạn văn)', 'Send via LINE or email (create text)'], nf_own: ['お持ち込み', 'đồ tự gửi', 'your own item'], nf_shopb: ['当店ボディ', 'phôi của tiệm', 'our blank'], nf_unverified: ['送信を確認できませんでした。お手数ですが、少し時間をおいて再度お試しいただくか、メール・LINEでご連絡ください。入力内容は残っています。', 'Chưa xác nhận được yêu cầu đã gửi tới tiệm. Vui lòng thử lại sau ít phút, hoặc liên hệ qua email/LINE. Nội dung vẫn được giữ.', 'We could not confirm that your request arrived. Please try again shortly or contact us by email/LINE. Your entries are kept.'], nf_too_big: ['添付ファイルの合計が大きすぎます。参考画像を小さくしてください。', 'Tổng dung lượng tệp đính kèm quá lớn. Hãy dùng ảnh tham khảo nhỏ hơn.', 'Attachments are too large in total. Please use a smaller reference image.'],
+    smp_use: ['このデザインで依頼する', 'Dùng mẫu này', 'Use this design'], smp_h: ['選んだサンプル', 'MẪU BẠN ĐÃ CHỌN', 'SELECTED DESIGN'], smp_wish: ['ご希望を自由にご記入ください', 'Viết tự do mong muốn của bạn', 'Tell us freely what you would like'], smp_ph: ['例：名前を「MAI」に変えたい、糸は金色、白いパーカーの胸元に、2枚、12月末までに…', 'VD: đổi tên thành "MAI", chỉ màu vàng, thêu ngực áo hoodie trắng, 2 cái, cần trước cuối tháng 12…', 'e.g. change the name to "MAI", gold thread, on the chest of a white hoodie, 2 pieces, by the end of December…'], g_size: ['サイズ', 'Size', 'Size'], g_size_hint: ['複数サイズの場合はメモにご記入ください', 'Nhiều size thì ghi vào ô ghi chú', 'For several sizes, add them in the notes'], g_pick: ['選択', 'Chọn size', 'Choose'], g_tbd: ['未定・相談', 'Chưa rõ / tư vấn', 'Not sure'], g_err: ['サイズを選んでください', 'Hãy chọn size', 'Please choose a size'], g_err_st: ['デザインスタジオの「概算」でサイズを選んでください', 'Hãy chọn size trong phần Thiết kế (mục Giá)', 'Choose a size in the Design studio (Estimate)'], smp_size: ['サイズ', 'Size', 'Size'], smp_pick: ['選択してください', 'Chọn size', 'Choose a size'], smp_size_note: ['複数サイズの場合はご希望欄にご記入ください', 'Nhiều size thì ghi thêm vào ô mong muốn', 'For several sizes, add them in the request box'], smp_other: ['その他', 'Khác', 'Other'], smp_err_size: ['サイズを選んでください', 'Hãy chọn size', 'Please choose a size'], smp_rm: ['サンプルの選択を解除', 'Bỏ chọn mẫu này', 'Remove this design'], smp_content: ['サンプル「{c}」をベースに', 'Theo mẫu "{c}"', 'Based on the sample "{c}"'], nf_notorder: ['これはお見積もりのご依頼です。ご注文・お支払いはまだ確定しません。', 'Đây là yêu cầu báo giá, chưa phải đơn hàng và chưa cần thanh toán.', 'This is a quote request, not an order. Nothing is charged yet.'], nf_email: ['メールアドレス（必須）', 'Email (bắt buộc)', 'Email (required)'], nf_auto: ['スタジオのデザインから自動入力しています。必要に応じて修正できます。', 'Tự điền từ thiết kế trong Studio. Bạn có thể sửa.', 'Filled in from your Studio design. You can edit it.'], nf_product: ['アイテム・ボディ', 'Sản phẩm · phôi', 'Item · blank'], nf_qty: ['数量', 'Số lượng', 'Quantity'], nf_content: ['刺繍の内容（文字・ロゴなど）', 'Nội dung thêu (chữ, logo…)', 'Embroidery content (text, logo…)'], nf_pos: ['位置', 'Vị trí', 'Placement'], nf_size: ['サイズ（幅×高さ mm）', 'Kích thước (rộng×cao mm)', 'Size (W×H mm)'], nf_ref: ['参考画像（任意・JPEG/PNG/WebP・4MBまで）', 'Ảnh tham khảo (tuỳ chọn, JPEG/PNG/WebP, tối đa 4MB)', 'Reference image (optional, JPEG/PNG/WebP, up to 4MB)'], nf_note: ['ご要望（糸色・書体・希望日など）', 'Ghi chú (màu chỉ, font, ngày mong muốn…)', 'Notes (thread colour, font, preferred date…)'], nf_prev: ['送信時、スタジオのデザイン画像（全面）を自動で添付します。', 'Khi gửi, ảnh thiết kế (mọi mặt) trong Studio được tự đính kèm.', 'Your Studio design image (all sides) is attached automatically.'], nf_privacy: ['ご入力内容は、お見積もりとご連絡のためにのみ使用します。この段階でご住所は不要です。', 'Thông tin chỉ dùng để báo giá và liên hệ. Chưa cần địa chỉ ở bước này.', 'Your details are used only to quote and contact you. No address is needed at this step.'], nf_send: ['見積もりを依頼する', 'Gửi yêu cầu báo giá', 'Send quote request'], nf_sending: ['送信中…', 'Đang gửi…', 'Sending…'], nf_sent: ['送信済み', 'Đã gửi', 'Sent'], nf_ok: ['送信しました。受付番号：{id}。内容を確認し、ご希望の連絡方法でご連絡します。', 'Đã gửi. Mã yêu cầu: {id}. Tiệm sẽ xem và liên hệ theo cách bạn đã chọn.', 'Sent. Request ID: {id}. We will review it and contact you the way you chose.'], nf_err: ['送信できませんでした。通信状況を確認して、もう一度お試しください。入力内容は残っています。', 'Gửi không thành công. Kiểm tra kết nối rồi thử lại; nội dung vẫn được giữ.', 'Could not send. Check your connection and try again; your entries are kept.'], nf_err_content: ['刺繍の内容かご要望を入力してください', 'Hãy nhập nội dung thêu hoặc ghi chú', 'Enter the embroidery content or a note'], nf_err_file: ['参考画像はJPEG・PNG・WebP形式、4MBまでです', 'Ảnh tham khảo phải là JPEG/PNG/WebP, tối đa 4MB', 'Reference image must be JPEG/PNG/WebP, up to 4MB'], nf_alt: ['LINE・メールで送る場合（文章を作成）', 'Gửi qua LINE hoặc email (tạo đoạn văn)', 'Send via LINE or email (create text)'], nf_own: ['お持ち込み', 'đồ tự gửi', 'your own item'], nf_shopb: ['当店ボディ', 'phôi của tiệm', 'our blank'], nf_unverified: ['送信を確認できませんでした。お手数ですが、少し時間をおいて再度お試しいただくか、メール・LINEでご連絡ください。入力内容は残っています。', 'Chưa xác nhận được yêu cầu đã gửi tới tiệm. Vui lòng thử lại sau ít phút, hoặc liên hệ qua email/LINE. Nội dung vẫn được giữ.', 'We could not confirm that your request arrived. Please try again shortly or contact us by email/LINE. Your entries are kept.'], nf_too_big: ['添付ファイルの合計が大きすぎます。参考画像を小さくしてください。', 'Tổng dung lượng tệp đính kèm quá lớn. Hãy dùng ảnh tham khảo nhỏ hơn.', 'Attachments are too large in total. Please use a smaller reference image.'],
     q_h: ['見積もり依頼', 'Yêu cầu báo giá', 'Quote request'], q_p: ['フォームで見積もりを依頼できます。カートに入れた複数のデザインもまとめて送れます。LINE・メールで送りたい場合は、下の「文章を作成」をご利用ください。', 'Gửi yêu cầu báo giá bằng form, gửi được cả nhiều mẫu trong giỏ. Muốn gửi qua LINE hoặc email thì dùng mục “Tạo đoạn văn” bên dưới.', 'Request a quote with the form, including every design in your cart. To send via LINE or email instead, use “Create text” below.'],
     q_name: ['お名前（必須）', 'Họ tên (bắt buộc)', 'Name (required)'], q_contact: ['連絡先（必須）', 'Liên hệ (bắt buộc)', 'Contact (required)'], q_contact_hint: ['メール、LINE ID、電話番号のいずれか', 'Email, LINE ID hoặc số điện thoại', 'Email, LINE ID or phone number'], q_sizes: ['サイズ・枚数の内訳', 'Size và số lượng mỗi size', 'Sizes and quantities'], q_pref: ['お届け先の都道府県（任意）', 'Tỉnh nhận hàng (không bắt buộc)', 'Delivery prefecture (optional)'],
     q_check: ['内容を確認して文章を作成', 'Kiểm tra & tạo nội dung', 'Check & generate text'], q_err_name: ['お名前を入力してください', 'Vui lòng nhập họ tên', 'Please enter your name'], q_err_contact: ['メール・LINE ID・電話番号のいずれかを入力してください', 'Vui lòng nhập email, LINE ID hoặc số điện thoại', 'Please enter an email, LINE ID or phone number'], q_err_email: ['メールアドレスの形式を確認してください', 'Kiểm tra lại định dạng email', 'Please check the email format'],
@@ -2113,6 +2115,7 @@ function calc(pid = S.prod, q = S.qty) {
 let lastTot = '';
 function totLabel(c) { return c.pend.length ? t('est_known') : c.sample ? t('est_ref') : t('est_total') }
 function renderEst() {
+  renderGSize();
   const c = calc(), tag = `<span class="stag">${esc(t('tag_sample'))}</span>`;
   $('#estLines').innerHTML = c.lines.map(([a, b, cls]) => `<tr class="${cls || ''}"><td>${esc(a)}</td><td>${cls === 'free' ? esc(t('free')) : yen(b)}${cls === 'sample' ? tag : ''}</td></tr>`).join('');
   $('#estPending').innerHTML = c.pend.length ? `<div class="pending"><strong>${esc(t('est_pending_h'))}</strong><ul>${c.pend.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
@@ -2123,6 +2126,18 @@ function renderEst() {
   $$('[data-price-now]').forEach(e => e.textContent = v); $$('[data-price-lbl]').forEach(e => e.textContent = lbl);
   checkStale();
 }
+const GSZ = { tee: ['S', 'M', 'L', 'XL', 'XXL'], shoe: Array.from({ length: 17 }, (_, i) => (22 + i * .5).toFixed(1) + 'cm') };
+const gszName = v => v === 'tbd' ? t('g_tbd') : v;
+function renderGSize() {
+  const pid = S.prod, L0 = GSZ[pid], row = $('#gSizeRow'), sel = $('#gSize'); if (!row) return;
+  row.hidden = $('#gSizeHint').hidden = !L0; if (!L0) return;
+  const cur = D.prods[pid].sz || '';
+  sel.innerHTML = `<option value="">${esc(t('g_pick'))}</option>` + L0.map(v => `<option>${v}</option>`).join('') + `<option value="tbd">${esc(t('g_tbd'))}</option>`;
+  sel.value = cur; sel.removeAttribute('aria-invalid');
+}
+const needSize = pid => !!GSZ[pid] && !D.prods[pid].sz;
+const sizeTxt = (pid, ps) => GSZ[pid] && ps.sz ? ` · ${t('g_size')} ${gszName(ps.sz)}` : '';
+$('#gSize').addEventListener('change', e => { D.prods[S.prod].sz = e.target.value; e.target.removeAttribute('aria-invalid'); commit() });
 const qtyIn = $('#qty');
 qtyIn.addEventListener('input', () => {
   const v = qtyIn.value.trim(), ok = /^\d+$/.test(v) && +v >= 1 && +v <= C.prices.qtyMax;
@@ -2292,7 +2307,7 @@ function checkStale() {
 }
 function designText(sizes) {
   const pid = S.prod, p = C.products[pid], ps = D.prods[pid], c = calc(), out = [];
-  out.push(`${t('qt_product')}: ${tr(p.name)}${ps.bring ? ` (${t('qt_own')}, ${ps.fab})` : ''} · ${t('qty')}: ${c.q}`);
+  out.push(`${t('qt_product')}: ${tr(p.name)}${ps.bring ? ` (${t('qt_own')}, ${ps.fab})` : ''}${sizeTxt(pid, ps)} · ${t('qty')}: ${c.q}`);
   if (sizes) out.push(`${t('q_sizes')}: ${sizes}`);
   out.push('', `${t('qt_items')}:`);
   for (const v of p.views) for (const l of ps.layers[v]) {
@@ -2385,7 +2400,7 @@ function useSample(it) {
 function nfSync() {
   if (!nfF) return;
   if (CART.length) {
-    const txt = cartOrDesignText('').join('\n'), val = { nfProduct: CART.map((it, i) => `${i + 1}. ${tr(C.products[it.pid].name)}`).join(' / '), nfQty: CART.reduce((a, it) => a + it.qty, 0), nfContent: txt, nfPos: '', nfSize: '' };
+    const txt = cartOrDesignText('').join('\n'), val = { nfProduct: CART.map((it, i) => `${i + 1}. ${tr(C.products[it.pid].name)}${sizeTxt(it.pid, it.ps)}`).join(' / '), nfQty: CART.reduce((a, it) => a + it.qty, 0), nfContent: txt, nfPos: '', nfSize: '' };
     for (const id in val) { const el = $('#' + id); if (!el.dataset.touched) el.value = val[id] }
     $('#nfCart').value = txt; $('#nfLang').value = I.langs[L]; nfState(); return;
   }
@@ -2400,7 +2415,7 @@ function nfSync() {
     cont.push(l.type === 'text' ? `“${l.text.replace(/\n/g, ' / ')}” ${l.font} ${l.color}` : l.type === 'motif' ? `${tr(C.motifs[l.motif].name)} ${l.color}` : t('el_' + l.type));
     pos.push(`${viewName(v)} ${nearestPos(l, vc)}`); size.push(`${l.wMm}×${l.hMm}`);
   }
-  const val = { nfProduct: `${tr(p.name)}（${p.supply === 'own' || ps.bring ? t('nf_own') : t('nf_shopb')}）`, nfQty: S.qtyOk ? S.qty : '', nfContent: cont.join('\n'), nfPos: pos.join(' / '), nfSize: size.join(' / ') };
+  const val = { nfProduct: `${tr(p.name)}（${p.supply === 'own' || ps.bring ? t('nf_own') : t('nf_shopb')}）${sizeTxt(pid, ps)}`, nfQty: S.qtyOk ? S.qty : '', nfContent: cont.join('\n'), nfPos: pos.join(' / '), nfSize: size.join(' / ') };
   for (const id in val) { const el = $('#' + id); if (!el.dataset.touched) el.value = val[id] }
   $('#nfLang').value = I.langs[L]; nfState();
 }
@@ -2431,6 +2446,7 @@ nfF.addEventListener('submit', async ev => {
   if (!isE) { em.value = em.value.trim(); if (em.value && U.validContact('email', em.value)) em.value = '' }
   const fErr = !!f && (!REF_TYPES.includes(f.type) || f.size > REF_MAX || !(await imgMagic(f))); fe.hidden = !fErr; fe.textContent = fErr ? t('nf_err_file') : '';
   const noContent = !$('#nfContent').value.trim() && !$('#nfNote').value.trim() && !$('#nfWish').value.trim(); er.hidden = !noContent; er.textContent = noContent ? t('nf_err_content') : '';
+  if (!SMP && !CART.length && needSize(S.prod)) { er.hidden = false; er.textContent = t('g_err_st'); return }
   const szErr = !!SMP && !$('#nfSz').value, sze = $('#nfSzErr'); sze.hidden = !szErr; sze.textContent = szErr ? t('smp_err_size') : '';
   if (szErr) { $('#nfSz').focus(); return }
   if (ce) { ci.focus(); return } if (fErr || noContent) return;
@@ -2483,6 +2499,7 @@ const designSig = (pid, ps, note) => JSON.stringify([pid, ps, (note || '').trim(
 async function addToCart() {
   const pid = S.prod, ps = D.prods[pid], c = calc(), note = $('#note').value.trim();
   if (!S.qtyOk) { toast(t('q_err_qty'), { err: true }); return }
+  if (needSize(pid)) { const g = $('#gSize'); g.setAttribute('aria-invalid', 'true'); g.focus(); toast(t('g_err'), { err: true }); return }
   if (!c.count && !note) { toast(t('cart_need'), { err: true }); return }
   const sig = designSig(pid, ps, note); if (CART.some(x => designSig(x.pid, x.ps, x.note) === sig)) { toast(t('cart_dup'), { action: { label: t('cart_view'), fn: openCart } }); return }
   const it = { id: uid('c'), pid, ps: JSON.parse(JSON.stringify(ps)), qty: S.qty, note, assets: usedAssets(ps), at: Date.now(), thumb: '' };
@@ -2500,11 +2517,11 @@ function renderCart(bump) {
   $('#cartList').innerHTML = n ? CART.map((it, i) => {
     const c = cartCalc(it), p = C.products[it.pid]; tot += c.known; if (c.pend.length) pend = true;
     const items = Object.values(it.ps.layers).flat().filter(l => l.visible).map(l => l.type === 'text' ? `“${l.text.replace(/\n/g, ' ')}”` : t('el_' + l.type)).slice(0, 4).join('、');
-    return `<li class="ci" data-cid="${it.id}">${it.thumb ? `<img src="${it.thumb}" alt="">` : '<img alt="">'}<div><h4>${i + 1}. ${esc(tr(p.name))}</h4><p>${esc(items || it.note || '')}</p><div class="ci-row"><span class="qbox"><button type="button" data-cq="-1" aria-label="−">−</button><span>${it.qty}</span><button type="button" data-cq="1" aria-label="+">+</button></span><button type="button" class="lnk" data-ce>${esc(t('cart_edit'))}</button><button type="button" class="lnk del" data-cd>${esc(t('cart_del'))}</button><span class="ci-y">${yen(c.known)}${c.pend.length ? ' +' : ''}</span></div></div></li>`;
+    return `<li class="ci" data-cid="${it.id}">${it.thumb ? `<img src="${it.thumb}" alt="">` : '<img alt="">'}<div><h4>${i + 1}. ${esc(tr(p.name) + sizeTxt(it.pid, it.ps))}</h4><p>${esc(items || it.note || '')}</p><div class="ci-row"><span class="qbox"><button type="button" data-cq="-1" aria-label="−">−</button><span>${it.qty}</span><button type="button" data-cq="1" aria-label="+">+</button></span><button type="button" class="lnk" data-ce>${esc(t('cart_edit'))}</button><button type="button" class="lnk del" data-cd>${esc(t('cart_del'))}</button><span class="ci-y">${yen(c.known)}${c.pend.length ? ' +' : ''}</span></div></div></li>`;
   }).join('') : `<li class="cart-empty">${esc(t('cart_empty'))}</li>`;
   $('#cartFoot').hidden = !n; $('#cartTot').textContent = yen(tot); $('#cartPend').textContent = pend ? t('cart_pend') : '';
   const sum = $('#cartSum');
-  sum.innerHTML = n ? `<h3>${esc(t('cart_sum_h', { n }))}</h3><ul>${CART.map((it, i) => `<li>${i + 1}. ${esc(tr(C.products[it.pid].name))} × ${it.qty}</li>`).join('')}</ul><p class="hint">${esc(t('cart_sum_hint'))} <button type="button" class="lnk" data-open-cart>${esc(t('cart_open'))}</button></p>` : `<p class="hint" style="margin:0">${esc(t('cart_sum_none'))}</p>`;
+  sum.innerHTML = n ? `<h3>${esc(t('cart_sum_h', { n }))}</h3><ul>${CART.map((it, i) => `<li>${i + 1}. ${esc(tr(C.products[it.pid].name) + sizeTxt(it.pid, it.ps))} × ${it.qty}</li>`).join('')}</ul><p class="hint">${esc(t('cart_sum_hint'))} <button type="button" class="lnk" data-open-cart>${esc(t('cart_open'))}</button></p>` : `<p class="hint" style="margin:0">${esc(t('cart_sum_none'))}</p>`;
   if (n) sum.hidden = false;
   if (typeof nfSync === 'function') nfSync(); checkStale();
 }
