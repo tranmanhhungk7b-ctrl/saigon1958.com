@@ -936,7 +936,7 @@ dialog .btn{min-width:96px}
       </div>
       <div class="field"><label for="nfRef" data-t="nf_ref"></label><input id="nfRef" name="reference" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="nfRefErr"><p class="err" id="nfRefErr" hidden></p></div>
       <div class="field"><label for="nfNote" data-t="nf_note"></label><textarea id="nfNote" name="note" rows="3"></textarea></div>
-      <input type="file" name="design-preview" id="nfPrev" hidden tabindex="-1" aria-hidden="true"><input type="file" name="design-svg" id="nfSvgF" hidden tabindex="-1" aria-hidden="true">
+      <input type="file" name="design-preview" id="nfPrev" hidden tabindex="-1" aria-hidden="true"><input type="file" name="design-svg" id="nfSvgF" hidden tabindex="-1" aria-hidden="true"><input type="file" name="quote-pdf" id="nfPdfF" hidden tabindex="-1" aria-hidden="true">
       <p class="hint" data-t="nf_prev"></p>
       <p class="hint" data-t="nf_privacy"></p>
       <p class="err" id="nfErr" hidden role="alert"></p>
@@ -2463,7 +2463,7 @@ const track = () => {};
 /* ---------------- Form báo giá (Netlify Forms, YC-007 P1 / B15) ---------------- */
 const nfF = $('#nfForm'), REF_MAX = 4 * 1024 * 1024, REF_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 let nfBusy = false, nfSentSig = null;
-const nfSig = () => JSON.stringify([...new FormData(nfF)].filter(([k]) => k !== 'request-id' && k !== 'design-preview' && k !== 'design-svg').map(([k, v]) => [k, typeof v === 'string' ? v : v.name + v.size]).concat([[JSON.stringify(D.prods[S.prod])], [CART.map(x => x.id + x.qty).join()]]));
+const nfSig = () => JSON.stringify([...new FormData(nfF)].filter(([k]) => k !== 'request-id' && k !== 'design-preview' && k !== 'design-svg' && k !== 'quote-pdf').map(([k, v]) => [k, typeof v === 'string' ? v : v.name + v.size]).concat([[JSON.stringify(D.prods[S.prod])], [CART.map(x => x.id + x.qty).join()]]));
 let SMP = null;
 function renderSmp() {
   const box = $('#nfSample'); if (!box) return; box.hidden = !SMP; $('#cartSum').hidden = !!SMP && !CART.length; if (!SMP) { $('#nfSmp').value = ''; return }
@@ -2520,6 +2520,73 @@ async function nfPreview() {
 // V4: kiểm tra chữ ký tệp thật (không tin phần mở rộng/MIME do trình duyệt đoán).
 async function imgMagic(f) { try { const b = new Uint8Array(await f.slice(0, 12).arrayBuffer()), h = (...a) => a.every((x, i) => b[i] === x); return h(0x89, 0x50, 0x4E, 0x47) || h(0xFF, 0xD8, 0xFF) || (h(0x52, 0x49, 0x46, 0x46) && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) } catch (e) { return false } }
 const nfId = () => { const d = new Date(), p = n => String(n).padStart(2, '0'), r = new Uint8Array(4); crypto.getRandomValues(r); return `Q-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${[...r].map(x => (x % 36).toString(36)).join('').toUpperCase()}` };
+/* Phiếu báo giá PDF (tạo trên máy khách, gửi kèm form; email cho chủ tiệm do hàm Netlify gửi qua Resend) */
+async function jpegPdf(pages) {
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length };
+  const W = 595.28, H = 841.89, n = pages.length;
+  push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+  const obj = (i, head, stream) => { offs[i] = len; push(`${i} 0 obj\n${head}`); if (stream) { push('\nstream\n'); push(stream); push('\nendstream') } push('\nendobj\n') };
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, `<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`);
+  for (let i = 0; i < n; i++) {
+    const pg = pages[i], o = 3 + i * 3, img = new Uint8Array(await pg.blob.arrayBuffer()), cs = enc.encode(`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`);
+    obj(o, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${o + 2} 0 R >> >> /Contents ${o + 1} 0 R >>`);
+    obj(o + 1, `<< /Length ${cs.length} >>`, cs);
+    obj(o + 2, `<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>`, img);
+  }
+  const total = 3 + n * 3, xref = len;
+  push(`xref\n0 ${total}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+async function quotePdf(id, fd, pv, ref) {
+  const PW = 1240, PH = 1754, M = 90, CW = PW - 2 * M, FF = getComputedStyle(document.body).fontFamily || 'sans-serif', pages = [];
+  let cv, ctx, y;
+  const page = () => { cv = document.createElement('canvas'); cv.width = PW; cv.height = PH; ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, PW, PH); ctx.textBaseline = 'top'; pages.push(cv); y = M };
+  const font = (sz, w) => { ctx.font = `${w || 400} ${sz}px ${FF}` };
+  const wrap = (text, w) => { const out = []; for (const para of String(text).split('\n')) { let line = ''; for (const ch of para) { const tt = line + ch; if (ctx.measureText(tt).width > w && line) { const sp = line.lastIndexOf(' '); if (sp > 0 && ch !== ' ') { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch } else { out.push(line); line = ch === ' ' ? '' : ch } } else line = tt } out.push(line) } return out };
+  const g = k => { const v = fd.get(k); return typeof v === 'string' ? v.trim() : '' };
+  page();
+  font(22, 600); ctx.fillStyle = '#8A6A3B'; ctx.fillText('SAIGON STITCH · saigon1975.com', M, y);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#62625F'; ctx.fillText(new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) + ' JST', PW - M, y); ctx.textAlign = 'left';
+  y += 44; font(50, 700); ctx.fillStyle = '#121212'; ctx.fillText('YÊU CẦU BÁO GIÁ', M, y);
+  y += 66; font(30, 600); ctx.fillText(id, M, y); y += 56;
+  ctx.fillStyle = '#121212'; ctx.fillRect(M, y, CW, 3); y += 24;
+  const meth = { email: 'Email', line: 'LINE', zalo: 'Zalo', phone: 'Điện thoại' }[g('contact-method')] || g('contact-method');
+  const smp = g('sample').split(' | ');
+  const rows = [
+    ['Họ tên', g('name')], ['Liên hệ qua', meth], ['ID / SĐT', g('contact-id')], ['Email', g('email')], ['Ngôn ngữ', g('lang')],
+    ['Mẫu đã chọn', smp[0] ? `${smp[1] || ''} (${smp[0]})` : ''], ['Size', g('garment-size')], ['Số lượng (mẫu)', g('sample-qty')], ['Mong muốn', g('wish')],
+    ['Giỏ báo giá', g('cart')], ['Sản phẩm', smp[0] && !g('cart') ? '' : g('product')], ['Số lượng', smp[0] && !g('cart') ? '' : g('qty')],
+    ['Nội dung thêu', smp[0] && !g('cart') ? '' : g('content')], ['Vị trí', smp[0] && !g('cart') ? '' : g('position')], ['Kích thước', smp[0] && !g('cart') ? '' : g('size')], ['Ghi chú', g('note')]
+  ].filter(r0 => r0[1]);
+  const LW = 290;
+  for (const [k, v] of rows) {
+    font(27, 400); const ls = wrap(v, CW - LW), h = ls.length * 40 + 22;
+    if (y + h > PH - M) page();
+    font(23, 600); ctx.fillStyle = '#62625F'; ctx.fillText(k, M, y + 3);
+    font(27, 400); ctx.fillStyle = '#121212'; ls.forEach((l, i) => ctx.fillText(l, M + LW, y + i * 40));
+    y += h; ctx.fillStyle = '#E4E1DA'; ctx.fillRect(M, y - 12, CW, 1);
+  }
+  const load = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src });
+  const imgs = [];
+  if (pv) imgs.push(['Thiết kế tổng thể', () => createImageBitmap(pv)]);
+  if (smp[0] && SMP) imgs.push([`Mẫu đã chọn: ${smp[1] || smp[0]}`, () => load(`${SMP.dir}${SMP.id}.webp`)]);
+  if (ref) imgs.push(['Ảnh tham khảo của khách', () => createImageBitmap(ref)]);
+  for (const [cap, get] of imgs) {
+    let im; try { im = await get() } catch (e) { continue }
+    const iw = im.width, ih = im.height, maxH = PH - 2 * M - 60;
+    let sc = Math.min(CW / iw, maxH / ih, 1.6), dh = ih * sc;
+    if (y + 60 + Math.min(dh, 420) > PH - M) page();
+    const room = PH - M - y - 60; if (dh > room) { sc = room / ih; dh = room }
+    y += 16; font(28, 700); ctx.fillStyle = '#121212'; ctx.fillText(cap, M, y); y += 46;
+    ctx.drawImage(im, M, y, iw * sc, dh); ctx.strokeStyle = '#E4E1DA'; ctx.strokeRect(M, y, iw * sc, dh); y += dh + 30;
+  }
+  pages.forEach((c, i) => { const x = c.getContext('2d'); x.font = `400 20px ${FF}`; x.fillStyle = '#9A978F'; x.textBaseline = 'top'; x.textAlign = 'right'; x.fillText(`${id} · ${i + 1}/${pages.length}`, PW - M, PH - 60) });
+  const out = []; for (const c of pages) out.push({ w: PW, h: PH, blob: await new Promise(res => c.toBlob(res, 'image/jpeg', .82)) });
+  return jpegPdf(out);
+}
 nfF.addEventListener('submit', async ev => {
   ev.preventDefault(); if (nfBusy) return;
   const em = $('#nfEmail'), ee = $('#nfEmailErr'), er = $('#nfErr'), fe = $('#nfRefErr'), f = $('#nfRef').files[0];
@@ -2535,12 +2602,15 @@ nfF.addEventListener('submit', async ev => {
   if (ce) { ci.focus(); return } if (fErr || noContent) return;
   const b = $('#nfSend'); nfBusy = true; b.disabled = true; b.textContent = t('nf_sending'); $('#nfOk').hidden = true;
   try {
-    const id = nfId(); $('#nfReq').value = id; const fd = new FormData(nfF);
+    const id = nfId(); $('#nfReq').value = id; const fd = new FormData(nfF); if (!SMP) ['wish', 'garment-size', 'sample-qty', 'sample'].forEach(k => fd.delete(k));
     const QF = C.quoteForm, pv = SMP && !CART.length ? null : await nfPreview().catch(() => null), refB = f ? f.size : 0;
     if (pv && refB + pv.size <= QF.maxTotalBytes) fd.set('design-preview', pv, `${id}_tong-the.jpg`);
     else if (refB > QF.maxTotalBytes) { const e = new Error('too_big'); e.cat = 'too_big'; throw e }
     let sv = null; try { sv = SMP && !CART.length ? null : designSvg(CART.length ? CART.flatMap((it, i) => withItem(it, () => designSvgParts(it.pid, `${i + 1}. ${tr(C.products[it.pid].name)} – `, 'c' + i))) : designSvgParts(S.prod, '', 's')) } catch (e0) { sv = null }
     if (sv && refB + (pv ? pv.size : 0) + sv.size <= QF.maxTotalBytes) fd.set('design-svg', sv, `${id}_thiet-ke.svg`); else fd.delete('design-svg');
+    let pdf = null; try { pdf = await quotePdf(id, fd, pv, f) } catch (e0) { pdf = null }
+    const usedB = refB + (pv ? pv.size : 0) + ((fd.get('design-svg') || {}).size || 0);
+    if (pdf && usedB + pdf.size <= QF.maxTotalBytes) fd.set('quote-pdf', pdf, `${id}.pdf`); else fd.delete('quote-pdf');
     track('quote_submit_attempt', { product_id: S.prod, language: I.langs[L] });
     // V4: HTTP 200 chưa đủ. Chỉ báo thành công khi Netlify trả về đúng trang xác nhận (có dấu successMarker).
     let r; try { r = await fetch(QF.successPath, { method: 'POST', body: fd }) } catch (e0) { const e = new Error('network'); e.cat = 'network'; throw e }

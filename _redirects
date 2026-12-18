@@ -1,3 +1,6 @@
 # Tên miền cũ -> tên miền mới (301, giữ nguyên đường dẫn). Quay lại: xoá 2 dòng dưới rồi deploy lại.
 https://saigon1958.com/*      https://saigon1975.com/:splat  301!
 https://www.saigon1958.com/*  https://saigon1975.com/:splat  301!
+
+# Không cho xem mã nguồn hàm Netlify như tệp tĩnh
+/netlify/*  /404.html  404!
