@@ -2248,6 +2248,22 @@ $('#rmBg').addEventListener('click', () => { delete P().bg[S.view]; commit(); re
 
 /* ---------------- Xuất ảnh / JSON ---------------- */
 const svgURL = (inner, w, h, vb) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="${vb}"><defs>${E.SHARED}</defs>${inner}</svg>`);
+// Vẽ một vùng vuông (toạ độ khung 600) của mặt áo ra canvas out×out px – dùng cho ảnh cận cảnh nét trong PDF.
+async function renderCropToCanvas(pid, view, sx, sy, sd, out, mode = S.mode) {
+  const vc = C.views[pid][view], k = vc.pxPerMm, ps = D.prods[pid], z = out / sd;
+  const cv = document.createElement('canvas'); cv.width = cv.height = out; const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#F7F6F2'; ctx.fillRect(0, 0, out, out); ctx.setTransform(z, 0, 0, z, -sx * z, -sy * z);
+  const contain = im => { const r = Math.min(600 / im.naturalWidth, 600 / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; ctx.drawImage(im, (600 - w) / 2, (600 - h) / 2, w, h) };
+  if (ps.bg[view] && A[ps.bg[view]]) contain(await U.loadImg(A[ps.bg[view]]));
+  else if (useImg(pid, vc)) contain(await U.loadImg(vc.img));
+  else { const d = C.svg[vc.svg], col = fabricOf(pid), px = Math.min(4096, Math.round(600 * z)); ctx.drawImage(await U.loadImg(svgURL(d.replace(/"F"/g, `"${col}"`) + d.replace(/"F"/g, '"url(#shade)"').replace(/fill="#[0-9a-f]{3,8}"/gi, 'fill="none"'), px, px, '0 0 600 600')), 0, 0, 600, 600) }
+  for (const l of ps.layers[view]) {
+    if (!l.visible) continue;
+    ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.rot * Math.PI / 180); ctx.scale(l.wMm * k / l.bw, l.hMm * k / l.bh); ctx.translate(l.ox, l.oy);
+    await E.drawLayer(ctx, l, mode); ctx.restore();
+  }
+  return cv;
+}
 async function renderViewToCanvas(pid, view, fmt, size = 2048, mode = S.mode) {
   const vc = C.views[pid][view], k = vc.pxPerMm, ps = D.prods[pid], s = size / 600;
   const cv = document.createElement('canvas'); cv.width = cv.height = size; const ctx = cv.getContext('2d');
@@ -2529,28 +2545,47 @@ async function imgMagic(f) { try { const b = new Uint8Array(await f.slice(0, 12)
 const nfId = () => { const d = new Date(), p = n => String(n).padStart(2, '0'), r = new Uint8Array(4); crypto.getRandomValues(r); return `Q-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${[...r].map(x => (x % 36).toString(36)).join('').toUpperCase()}` };
 /* Phiếu báo giá PDF (tạo trên máy khách, gửi kèm form; email cho chủ tiệm do hàm Netlify gửi qua Resend) */
 async function jpegPdf(pages) {
-  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  // pages: [{ w, h (pt), bg: {blob,w,h}, imgs: [{blob,w,h,x,y,dw,dh} (pt, gốc trên-trái)] }]
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0, n = 2;
   const push = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length };
-  const W = 595.28, H = 841.89, n = pages.length;
-  push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
   const obj = (i, head, stream) => { offs[i] = len; push(`${i} 0 obj\n${head}`); if (stream) { push('\nstream\n'); push(stream); push('\nendstream') } push('\nendobj\n') };
+  const plan = pages.map(pg => { const o = { page: ++n, cont: ++n, ims: [pg.bg, ...pg.imgs].map(() => ++n) }; return o });
+  push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
-  obj(2, `<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`);
-  for (let i = 0; i < n; i++) {
-    const pg = pages[i], o = 3 + i * 3, img = new Uint8Array(await pg.blob.arrayBuffer()), cs = enc.encode(`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`);
-    obj(o, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${o + 2} 0 R >> >> /Contents ${o + 1} 0 R >>`);
-    obj(o + 1, `<< /Length ${cs.length} >>`, cs);
-    obj(o + 2, `<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>`, img);
+  obj(2, `<< /Type /Pages /Count ${pages.length} /Kids [${plan.map(o => `${o.page} 0 R`).join(' ')}] >>`);
+  for (let i = 0; i < pages.length; i++) {
+    const pg = pages[i], o = plan[i], all = [pg.bg, ...pg.imgs], f = v => v.toFixed(2);
+    let cs = `q ${f(pg.w)} 0 0 ${f(pg.h)} 0 0 cm /Im0 Do Q`;
+    pg.imgs.forEach((m, j) => { cs += `\nq ${f(m.dw)} 0 0 ${f(m.dh)} ${f(m.x)} ${f(pg.h - m.y - m.dh)} cm /Im${j + 1} Do Q` });
+    const csb = enc.encode(cs);
+    obj(o.page, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(pg.w)} ${f(pg.h)}] /Resources << /XObject << ${o.ims.map((id, j) => `/Im${j} ${id} 0 R`).join(' ')} >> >> /Contents ${o.cont} 0 R >>`);
+    obj(o.cont, `<< /Length ${csb.length} >>`, csb);
+    for (let j = 0; j < all.length; j++) { const im = all[j], d = new Uint8Array(await im.blob.arrayBuffer()); obj(o.ims[j], `<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${d.length} >>`, d) }
   }
-  const total = 3 + n * 3, xref = len;
+  const total = n + 1, xref = len;
   push(`xref\n0 ${total}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
   push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
   return new Blob(parts, { type: 'application/pdf' });
 }
+const cvJpeg = (cv, q = .9) => new Promise(res => cv.toBlob(b => res({ blob: b, w: cv.width, h: cv.height }), 'image/jpeg', q));
+// Ảnh thiết kế độ phân giải cao cho PDF: mỗi mặt có thêu = ảnh toàn bộ + ảnh cận cảnh vùng thêu.
+async function designShots(pid, label) {
+  const out = [], ps = D.prods[pid], views = C.products[pid].views.filter(v => ps.layers[v].some(l => l.visible));
+  for (const v of views) {
+    const full = await renderViewToCanvas(pid, v, 'jpeg', 1400, 'emb');
+    const k = C.views[pid][v].pxPerMm; let x0 = 600, y0 = 600, x1 = 0, y1 = 0;
+    ps.layers[v].filter(l => l.visible).forEach(l => { const q = bounds(l, k); x0 = Math.min(x0, q.x0); y0 = Math.min(y0, q.y0); x1 = Math.max(x1, q.x1); y1 = Math.max(y1, q.y1) });
+    const sd = Math.min(600, Math.max(x1 - x0, y1 - y0) * 1.3 + 16), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const sx = Math.max(0, Math.min(600 - sd, cx - sd / 2)), sy = Math.max(0, Math.min(600 - sd, cy - sd / 2));
+    const crop = await renderCropToCanvas(pid, v, sx, sy, sd, 1600, 'emb');
+    out.push({ cap: label + viewName(v), full: await cvJpeg(full), crop: await cvJpeg(crop) });
+  }
+  return out;
+}
 async function quotePdf(id, fd, pv, ref) {
-  const PW = 1240, PH = 1754, M = 90, CW = PW - 2 * M, FF = getComputedStyle(document.body).fontFamily || 'sans-serif', pages = [];
-  let cv, ctx, y;
-  const page = () => { cv = document.createElement('canvas'); cv.width = PW; cv.height = PH; ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, PW, PH); ctx.textBaseline = 'top'; pages.push(cv); y = M };
+  const PW = 1240, PH = 1754, SC = 1.5, M = 90, CW = PW - 2 * M, PT = 595.28 / PW, FF = getComputedStyle(document.body).fontFamily || 'sans-serif', pages = [];
+  let cv, ctx, y, cur;
+  const page = () => { cv = document.createElement('canvas'); cv.width = PW * SC; cv.height = PH * SC; ctx = cv.getContext('2d'); ctx.scale(SC, SC); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, PW, PH); ctx.textBaseline = 'top'; cur = { cv, imgs: [] }; pages.push(cur); y = M };
   const font = (sz, w) => { ctx.font = `${w || 400} ${sz}px ${FF}` };
   const wrap = (text, w) => { const out = []; for (const para of String(text).split('\n')) { let line = ''; for (const ch of para) { const tt = line + ch; if (ctx.measureText(tt).width > w && line) { const sp = line.lastIndexOf(' '); if (sp > 0 && ch !== ' ') { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch } else { out.push(line); line = ch === ' ' ? '' : ch } } else line = tt } out.push(line) } return out };
   const g = k => { const v = fd.get(k); return typeof v === 'string' ? v.trim() : '' };
@@ -2561,12 +2596,12 @@ async function quotePdf(id, fd, pv, ref) {
   y += 66; font(30, 600); ctx.fillText(id, M, y); y += 56;
   ctx.fillStyle = '#121212'; ctx.fillRect(M, y, CW, 3); y += 24;
   const meth = { email: 'Email', line: 'LINE', zalo: 'Zalo', phone: 'Điện thoại' }[g('contact-method')] || g('contact-method');
-  const smp = g('sample').split(' | ');
+  const smp = g('sample').split(' | '), onlySmp = smp[0] && !g('cart');
   const rows = [
     ['Họ tên', g('name')], ['Liên hệ qua', meth], ['ID / SĐT', g('contact-id')], ['Email', g('email')], ['Ngôn ngữ', g('lang')],
     ['Mẫu đã chọn', smp[0] ? `${smp[1] || ''} (${smp[0]})` : ''], ['Size', g('garment-size')], ['Số lượng (mẫu)', g('sample-qty')], ['Mong muốn', g('wish')],
-    ['Giỏ báo giá', g('cart')], ['Sản phẩm', smp[0] && !g('cart') ? '' : g('product')], ['Số lượng', smp[0] && !g('cart') ? '' : g('qty')],
-    ['Nội dung thêu', smp[0] && !g('cart') ? '' : g('content')], ['Vị trí', smp[0] && !g('cart') ? '' : g('position')], ['Kích thước', smp[0] && !g('cart') ? '' : g('size')], ['Ghi chú', g('note')]
+    ['Giỏ báo giá', g('cart')], ['Sản phẩm', onlySmp ? '' : g('product')], ['Số lượng', onlySmp ? '' : g('qty')],
+    ['Nội dung thêu', onlySmp ? '' : g('content')], ['Vị trí', onlySmp ? '' : g('position')], ['Kích thước', onlySmp ? '' : g('size')], ['Ghi chú', g('note')]
   ].filter(r0 => r0[1]);
   const LW = 290;
   for (const [k, v] of rows) {
@@ -2576,22 +2611,33 @@ async function quotePdf(id, fd, pv, ref) {
     font(27, 400); ctx.fillStyle = '#121212'; ls.forEach((l, i) => ctx.fillText(l, M + LW, y + i * 40));
     y += h; ctx.fillStyle = '#E4E1DA'; ctx.fillRect(M, y - 12, CW, 1);
   }
+  // Ảnh: đặt thành ảnh riêng trong PDF (giữ nguyên độ phân giải), không vẽ vào nền trang.
+  const place = (im, x, w, h, cap) => { if (cap) { font(22, 600); ctx.fillStyle = '#62625F'; ctx.fillText(cap, x, y) } const iy = y + (cap ? 34 : 0); ctx.strokeStyle = '#E4E1DA'; ctx.lineWidth = 1; ctx.strokeRect(x - .5, iy - .5, w + 1, h + 1); cur.imgs.push({ ...im, x: x * PT, y: iy * PT, dw: w * PT, dh: h * PT }) };
+  const head = (t0, need) => { if (y + 60 + need > PH - M) page(); y += 16; font(28, 700); ctx.fillStyle = '#121212'; ctx.fillText(t0, M, y); y += 50 };
+  let shots = [];
+  try {
+    if (CART.length) { for (let i = 0; i < CART.length; i++) { const it = CART[i]; shots.push(...await withItemAsync(it, () => designShots(it.pid, `${i + 1}. ${tr(C.products[it.pid].name)} × ${it.qty} · `))) } }
+    else if (!onlySmp) shots = await designShots(S.prod, '');
+  } catch (e) { shots = [] }
+  if (shots.length) for (const sh of shots) {
+    const w = (CW - 24) / 2, h1 = w * sh.full.h / sh.full.w, h2 = w * sh.crop.h / sh.crop.w, h = Math.max(h1, h2);
+    head(`Thiết kế: ${sh.cap}`, h + 34);
+    place(sh.full, M, w, h1, 'Toàn bộ'); place(sh.crop, M + w + 24, w, h2, 'Cận cảnh vùng thêu'); y += h + 34 + 30;
+  } else if (pv) { try { const bm = await createImageBitmap(pv), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0); const im = await cvJpeg(c), w = Math.min(CW, im.w), h = w * im.h / im.w; head('Thiết kế tổng thể', Math.min(h, 500)); const room = PH - M - y, sc = Math.min(1, room / h); place(im, M, w * sc, h * sc); y += h * sc + 30 } catch (e) {} }
+  const single = async (title, get) => {
+    let bm; try { bm = await get() } catch (e) { return }
+    const r = Math.min(1, 2000 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width * r); c.height = Math.round(bm.height * r); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bm, 0, 0, c.width, c.height);
+    const im = await cvJpeg(c); let w = CW, h = w * im.h / im.w; const maxH = PH - 2 * M - 70; if (h > maxH) { h = maxH; w = h * im.w / im.h }
+    head(title, Math.min(h, 520)); const room = PH - M - y; if (h > room) { w *= room / h; h = room } place(im, M, w, h); y += h + 30;
+  };
   const load = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src });
-  const imgs = [];
-  if (pv) imgs.push(['Thiết kế tổng thể', () => createImageBitmap(pv)]);
-  if (smp[0] && SMP) imgs.push([`Mẫu đã chọn: ${smp[1] || smp[0]}`, () => load(`${SMP.dir}${SMP.id}.webp`)]);
-  if (ref) imgs.push(['Ảnh tham khảo của khách', () => createImageBitmap(ref)]);
-  for (const [cap, get] of imgs) {
-    let im; try { im = await get() } catch (e) { continue }
-    const iw = im.width, ih = im.height, maxH = PH - 2 * M - 60;
-    let sc = Math.min(CW / iw, maxH / ih, 1.6), dh = ih * sc;
-    if (y + 60 + Math.min(dh, 420) > PH - M) page();
-    const room = PH - M - y - 60; if (dh > room) { sc = room / ih; dh = room }
-    y += 16; font(28, 700); ctx.fillStyle = '#121212'; ctx.fillText(cap, M, y); y += 46;
-    ctx.drawImage(im, M, y, iw * sc, dh); ctx.strokeStyle = '#E4E1DA'; ctx.strokeRect(M, y, iw * sc, dh); y += dh + 30;
+  if (smp[0] && SMP) await single(`Mẫu đã chọn: ${smp[1] || smp[0]}`, () => load(`${SMP.dir}${SMP.id}.webp`));
+  if (ref) await single('Ảnh tham khảo của khách', () => createImageBitmap(ref));
+  const out = [];
+  for (let i = 0; i < pages.length; i++) {
+    const c = pages[i].cv, x = c.getContext('2d'); x.font = `400 20px ${FF}`; x.fillStyle = '#9A978F'; x.textBaseline = 'top'; x.textAlign = 'right'; x.fillText(`${id} · ${i + 1}/${pages.length}`, PW - M, PH - 60);
+    out.push({ w: PW * PT, h: PH * PT, bg: await cvJpeg(c, .85), imgs: pages[i].imgs });
   }
-  pages.forEach((c, i) => { const x = c.getContext('2d'); x.font = `400 20px ${FF}`; x.fillStyle = '#9A978F'; x.textBaseline = 'top'; x.textAlign = 'right'; x.fillText(`${id} · ${i + 1}/${pages.length}`, PW - M, PH - 60) });
-  const out = []; for (const c of pages) out.push({ w: PW, h: PH, blob: await new Promise(res => c.toBlob(res, 'image/jpeg', .82)) });
   return jpegPdf(out);
 }
 nfF.addEventListener('submit', async ev => {
