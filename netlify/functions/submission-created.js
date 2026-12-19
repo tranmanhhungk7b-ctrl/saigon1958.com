@@ -61,10 +61,23 @@ exports.handler = async event => {
     } catch (e) { missing.push(k); console.log('quote mail: không tải được', k, e.message) }
   }
 
+  const hasPdf = attachments.some(a => a.filename.endsWith('.pdf')), sum = clean(d.summary).trim();
   const lines = LABELS.map(([k, l]) => [l, clean(d[k])]).filter(x => x[1]).map(([l, v]) => `${l}: ${v}`);
-  const text = [
+  const how = { email: 'Email', line: 'LINE', zalo: 'Zalo', phone: 'ĐT' }[d['contact-method']] || clean(d['contact-method']);
+  // Bản ngắn: chỉ ý chính; chi tiết đầy đủ + hình ảnh nằm trong PDF.
+  const short = sum && hasPdf ? [
+    `Báo giá ${id}`,
+    `Khách: ${[clean(d.name), [how, clean(d['contact-id'])].filter(Boolean).join(' ')].filter(Boolean).join(' · ')}`,
+    clean(d.email) && d['contact-method'] !== 'email' ? `Email: ${clean(d.email)}` : '',
+    '', sum,
+    clean(d.wish) ? `Mong muốn: ${clean(d.wish)}` : '',
+    clean(d.note) ? `Ghi chú: ${clean(d.note)}` : '',
+    '', 'Chi tiết + hình ảnh: xem PDF đính kèm.',
+    missing.length ? `Không đính kèm được: ${missing.join(', ')} (xem trong Netlify > Forms).` : '',
+  ].filter((x, i, a) => x !== '' || (a[i - 1] !== '' && i > 0)).join('\n').trim() : '';
+  const text = short || [
     `Yêu cầu báo giá mới ${id}`,
-    attachments.some(a => a.filename.endsWith('.pdf')) ? 'Phiếu đầy đủ (thông tin + hình ảnh) trong tệp PDF đính kèm.' : 'Không có PDF, xem thông tin bên dưới.',
+    hasPdf ? 'Phiếu đầy đủ (thông tin + hình ảnh) trong tệp PDF đính kèm.' : 'Không có PDF, xem thông tin bên dưới.',
     '', ...lines,
     missing.length ? `\nKhông đính kèm được: ${missing.join(', ')} (xem trong Netlify > Forms).` : '',
   ].join('\n');

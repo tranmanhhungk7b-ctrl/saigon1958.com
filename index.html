@@ -919,6 +919,7 @@ dialog .btn{min-width:96px}
       <input type="hidden" name="request-id" id="nfReq">
       <input type="hidden" name="lang" id="nfLang" value="ja">
       <input type="hidden" name="cart" id="nfCart">
+      <input type="hidden" name="summary" id="nfSum">
       <div class="grid2">
         <div class="field"><label for="nfName" data-t="nf_name"></label><input id="nfName" name="name" autocomplete="name"></div>
         <div class="field"><span class="flabel" data-t="nf_how"></span><div class="seg wide" id="nfMethod" role="group"><button type="button" data-m="email" aria-pressed="true" data-t="m_email"></button><button type="button" data-m="line" aria-pressed="false" data-t="m_line"></button><button type="button" data-m="zalo" aria-pressed="false" data-t="m_zalo"></button><button type="button" data-m="phone" aria-pressed="false" data-t="m_phone"></button></div><input type="hidden" name="contact-method" id="nfMeth" value="email"></div>
@@ -2524,6 +2525,21 @@ function nfSync() {
   for (const id in val) { const el = $('#' + id); if (!el.dataset.touched) el.value = val[id] }
   $('#nfLang').value = I.langs[L]; nfState();
 }
+function nfSummary() {
+  // Tóm tắt ngắn (luôn tiếng Việt) cho email gửi chủ tiệm; chi tiết đầy đủ nằm trong PDF.
+  const sv = L; L = 1;
+  try {
+    const out = [], desc = l => l.type === 'text' ? `chữ “${String(l.text).replace(/\n/g, ' ')}” (${l.font})` : l.type === 'motif' ? tr((C.motifs[l.motif] || {}).name) : 'ảnh/tệp';
+    if (!CART.length && SMP) return `Mẫu: ${tr(SMP.cap)} (${SMP.id}) · Size ${$('#nfSz').value || '?'} · SL ${$('#nfSzN').value || 1}`;
+    let tot = 0, pend = false;
+    const one = i => { const pid = S.prod, p = C.products[pid], ps = D.prods[pid], c = calc(); tot += c.known; if (c.pend.length) pend = true;
+      out.push(`${i ? i + '. ' : ''}${tr(p.name)}${ps.bring ? ' (đồ khách gửi)' : ''}${sizeTxt(pid, ps)} · SL ${c.q} · ${yen(c.known)}`);
+      for (const v of p.views) for (const l of ps.layers[v]) if (l.visible) out.push(`   ${viewName(v)}: ${desc(l)} · ${l.wMm}×${l.hMm}mm`) };
+    if (CART.length) CART.forEach((it, i) => withItem(it, () => one(i + 1))); else one(0);
+    out.push(`Tạm tính: ${yen(tot)}${pend ? ' + mục cần báo giá riêng' : ''}`);
+    return out.join('\n');
+  } catch (e) { return '' } finally { L = sv }
+}
 function nfState() { const b = $('#nfSend'); if (nfBusy) return; const sent = nfSentSig && nfSentSig === nfSig(); b.disabled = !!sent; b.textContent = t(sent ? 'nf_sent' : 'nf_send') }
 nfF.addEventListener('input', e => { if (e.target.hasAttribute('data-nf')) e.target.dataset.touched = '1'; nfState() });
 nfF.addEventListener('change', nfState);
@@ -2655,7 +2671,7 @@ nfF.addEventListener('submit', async ev => {
   if (ce) { ci.focus(); return } if (fErr || noContent) return;
   const b = $('#nfSend'); nfBusy = true; b.disabled = true; b.textContent = t('nf_sending'); $('#nfOk').hidden = true;
   try {
-    const id = nfId(); $('#nfReq').value = id; const fd = new FormData(nfF); if (!SMP) ['wish', 'garment-size', 'sample-qty', 'sample'].forEach(k => fd.delete(k));
+    const id = nfId(); $('#nfReq').value = id; $('#nfSum').value = nfSummary(); const fd = new FormData(nfF); if (!SMP) ['wish', 'garment-size', 'sample-qty', 'sample'].forEach(k => fd.delete(k));
     const QF = C.quoteForm, pv = SMP && !CART.length ? null : await nfPreview().catch(() => null), refB = f ? f.size : 0;
     if (pv && refB + pv.size <= QF.maxTotalBytes) fd.set('design-preview', pv, `${id}_tong-the.jpg`);
     else if (refB > QF.maxTotalBytes) { const e = new Error('too_big'); e.cat = 'too_big'; throw e }
