@@ -4,3 +4,6 @@ https://www.saigon1958.com/*  https://saigon1975.com/:splat  301!
 
 # Không cho xem mã nguồn hàm Netlify như tệp tĩnh
 /netlify/*  /404.html  404!
+/node_modules/*  /404.html  404!
+/package.json  /404.html  404!
+/package-lock.json  /404.html  404!

@@ -1,7 +1,9 @@
 // Netlify tự gọi hàm này mỗi khi có form hợp lệ (đã qua lọc spam).
 // Với form "quote": tải các tệp khách gửi (PDF phiếu báo giá, SVG thiết kế, ảnh)
 // và gửi email cho chủ tiệm qua Resend, có tệp đính kèm thật.
-// Cần biến môi trường trên Netlify: RESEND_API_KEY, QUOTE_TO (email nhận).
+// Cần biến môi trường trên Netlify: QUOTE_TO (email nhận) và một trong hai cách gửi:
+//  - GMAIL_USER + GMAIL_APP_PASSWORD: gửi từ Gmail của tiệm (hiện ảnh đại diện S&G). Ưu tiên.
+//  - RESEND_API_KEY: dự phòng khi Gmail lỗi hoặc chưa cài.
 // Tuỳ chọn: QUOTE_FROM (mặc định onboarding@resend.dev – chỉ gửi được tới email của tài khoản Resend).
 const FILES = [
   ['quote-pdf', 'application/pdf'],
@@ -26,7 +28,8 @@ exports.handler = async event => {
   try { payload = JSON.parse(event.body || '{}').payload || {} } catch (e) { return { statusCode: 400, body: 'bad json' } }
   if (payload.form_name !== 'quote') return { statusCode: 200, body: 'skip' };
   const key = process.env.RESEND_API_KEY, to = process.env.QUOTE_TO;
-  if (!key || !to) { console.log('quote mail: RESEND_API_KEY/QUOTE_TO chưa cài, bỏ qua'); return { statusCode: 200, body: 'not configured' } }
+  const gUser = process.env.GMAIL_USER, gPass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
+  if (!to || (!key && !(gUser && gPass))) { console.log('quote mail: thiếu QUOTE_TO hoặc cách gửi, bỏ qua'); return { statusCode: 200, body: 'not configured' } }
   const d = payload.data || {};
   const id = clean(d['request-id']) || payload.id || 'Q';
 
@@ -52,14 +55,27 @@ exports.handler = async event => {
     missing.length ? `\nKhông đính kèm được: ${missing.join(', ')} (xem trong Netlify > Forms).` : '',
   ].join('\n');
 
-  const email = clean(d.email);
+  const email = clean(d.email), replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : undefined;
+  const subject = `[SAIGON STITCH] Báo giá ${id}${d.name ? ' – ' + clean(d.name).slice(0, 40) : ''}`;
+  const toList = to.split(',').map(s => s.trim()).filter(Boolean);
+
+  if (gUser && gPass) {
+    try {
+      const nodemailer = require('nodemailer');
+      const tr = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: gUser, pass: gPass } });
+      const info = await tr.sendMail({
+        from: `"SAIGON STITCH" <${gUser}>`, to: toList, subject, text, ...(replyTo ? { replyTo } : {}),
+        attachments: attachments.map(a => ({ filename: a.filename, content: Buffer.from(a.content, 'base64'), ...(a.content_type ? { contentType: a.content_type } : {}) })),
+      });
+      console.log('quote mail gmail', id, info.messageId);
+      return { statusCode: 200, body: 'ok' };
+    } catch (e) { console.log('quote mail gmail lỗi, thử Resend', id, e.message) }
+  }
+  if (!key) return { statusCode: 200, body: 'gmail failed' };
   const body = {
     from: process.env.QUOTE_FROM || 'SAIGON STITCH <onboarding@resend.dev>',
-    to: to.split(',').map(s => s.trim()).filter(Boolean),
-    subject: `[SAIGON STITCH] Báo giá ${id}${d.name ? ' – ' + clean(d.name).slice(0, 40) : ''}`,
-    text,
-    attachments,
-    ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? { reply_to: email } : {}),
+    to: toList, subject, text, attachments,
+    ...(replyTo ? { reply_to: replyTo } : {}),
   };
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -67,6 +83,6 @@ exports.handler = async event => {
     body: JSON.stringify(body),
   });
   const out = await r.text();
-  console.log('quote mail', id, r.status, out.slice(0, 300));
+  console.log('quote mail resend', id, r.status, out.slice(0, 300));
   return { statusCode: 200, body: 'ok' };
 };
