@@ -357,6 +357,11 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .tgrp.end{margin-left:auto}
 .lvl{min-width:44px}
 .toolbar .tb-x{display:none!important}
+/* Studio cân đối (máy tính, 3 cột): 2 cột bảng bên cao đúng 1 màn hình, cuộn bên trong; khung áo đứng yên */
+@media (min-width:1200px){
+.studio:not(.fs){--sh:max(560px,calc(100dvh - 100px))}
+.studio:not(.fs) .col-l,.studio:not(.fs) .col-r{max-height:var(--sh);overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#cfcabf transparent;padding-right:4px;align-content:start}
+}
 @media (min-width:760px){
 .col-c{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:start}
 .col-c>.toolbar{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:4px;width:auto;overflow:visible}
