@@ -3,6 +3,7 @@
   "private": true,
   "description": "Trang tĩnh saigon1975.com; package.json chỉ để Netlify cài thư viện cho hàm gửi email báo giá.",
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
     "nodemailer": "^10.6.7"
   }
 }

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /quan-ly/
 
 Sitemap: https://saigon1975.com/sitemap.xml

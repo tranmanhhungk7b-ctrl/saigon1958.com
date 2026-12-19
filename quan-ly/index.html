@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản lý đơn – SAIGON STITCH</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#F7F6F2;--surface:#fff;--ink:#121212;--muted:#62625F;--line:#E4E1DA;--accent:#8A6A3B;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,246,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.12em;font-size:14px}
+.brand i{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;font-style:normal;font-size:10.5px;letter-spacing:0}
+.hd .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#cfcabf}.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.tools input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--surface)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip b{font-weight:600;margin-left:4px;opacity:.7}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .id{font-weight:700;letter-spacing:.02em}
+.top .dt{color:var(--muted);font-size:13px}
+.top .who{font-weight:600}
+.top select{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--surface);font-weight:600}
+.st-new{background:#FFF4E0!important}.st-quoted{background:#E8F0FF!important}.st-confirmed{background:#E5F6EA!important}.st-making{background:#F1E9FF!important}.st-shipped{background:#E0F4F6!important}.st-done{background:#EEEEEE!important}.st-cancelled{background:#FBE7E7!important;color:#9b2c2c}
+dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:12px 0 0}
+dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.files{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.files a{font-size:13px}
+.thumb{width:88px;height:88px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f2f0ea}
+.note{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;resize:vertical;background:#FCFBF8}
+.saved{font-size:12px;color:var(--accent);margin-left:6px}
+.empty,.msg{color:var(--muted);text-align:center;padding:40px 0}
+.login{max-width:360px;margin:12vh auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.login h1{font-size:20px;margin:0 0 4px}.login p{color:var(--muted);margin:0 0 16px;font-size:14px}
+.login input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.login .err{color:#b42318;font-size:14px;min-height:20px;margin:0 0 8px}
+@media (max-width:600px){header{position:static}.wrap{padding:12px}.hd{gap:8px}.btn{padding:6px 11px;font-size:13px}.brand{font-size:12.5px}dl{grid-template-columns:92px 1fr;gap:6px 10px}dd{font-size:14.5px}.card{padding:12px}.top select{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <h1>Quản lý đơn hàng</h1>
+  <p>SAIGON STITCH · chỉ dành cho chủ tiệm</p>
+  <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" required><p class="err" id="lerr"></p><button class="btn pri" style="width:100%;justify-content:center">Đăng nhập</button></form>
+</div>
+<div id="app" hidden>
+  <header><div class="wrap hd">
+    <div class="brand"><i>S&amp;G</i>QUẢN LÝ ĐƠN</div><span class="sp"></span>
+    <button class="btn" id="reload" type="button">↻ Tải lại</button>
+    <button class="btn" id="csv" type="button">Tải CSV</button>
+    <button class="btn" id="out" type="button">Đăng xuất</button>
+  </div></header>
+  <main class="wrap">
+    <div class="tools"><input id="q" type="search" placeholder="Tìm mã, tên, SĐT, LINE, email, nội dung…"></div>
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </main>
+</div>
+<script>
+(() => {
+  const API = '/api/orders', TK = 'ss_admin';
+  const ST = { new: 'Mới', quoted: 'Đã báo giá', confirmed: 'Đã chốt', making: 'Đang làm', shipped: 'Đã gửi hàng', done: 'Hoàn tất', cancelled: 'Đã huỷ' };
+  const F = [['name', 'Họ tên'], ['contact-method', 'Liên hệ qua'], ['contact-id', 'ID / SĐT'], ['email', 'Email'], ['lang', 'Ngôn ngữ'], ['sample', 'Mẫu đã chọn'], ['garment-size', 'Size'], ['sample-qty', 'Số lượng (mẫu)'], ['wish', 'Mong muốn'], ['cart', 'Giỏ báo giá'], ['product', 'Sản phẩm'], ['qty', 'Số lượng'], ['content', 'Nội dung thêu'], ['position', 'Vị trí'], ['size', 'Kích thước'], ['note', 'Ghi chú của khách']];
+  const FL = { 'quote-pdf': 'PDF phiếu báo giá', 'design-preview': 'Ảnh tổng thể', 'design-svg': 'File SVG', reference: 'Ảnh tham khảo' };
+  const $ = s => document.querySelector(s);
+  let tok = localStorage.getItem(TK) || '', ALL = [], filt = 'all';
+  const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]) } kids.flat().forEach(c => c != null && e.append(c)); return e };
+  const dt = s => { try { return new Date(s).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) } catch (e) { return s } };
+  const safeUrl = u => /^https:\/\//.test(u || '') ? u : null;
+  const contactLink = (m, v) => {
+    if (!v) return null; const d = v.replace(/[^\d+]/g, '');
+    if (m === 'zalo' && d) return 'https://zalo.me/' + d.replace(/^\+/, '').replace(/^0/, '84');
+    if (m === 'phone' && d) return 'tel:' + d;
+    return null;
+  };
+  async function api(method, body) {
+    const r = await fetch(API, { method, headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && body?.action !== 'login') { logout(); throw new Error('auth') }
+    if (!r.ok) throw Object.assign(new Error(j.error || r.status), { code: j.error });
+    return j;
+  }
+  function logout() { tok = ''; localStorage.removeItem(TK); $('#app').hidden = true; $('#login').hidden = false; $('#pw').focus() }
+  $('#lf').addEventListener('submit', async e => {
+    e.preventDefault(); $('#lerr').textContent = '';
+    try { const j = await api('POST', { action: 'login', password: $('#pw').value }); tok = j.token; localStorage.setItem(TK, tok); $('#pw').value = ''; start() }
+    catch (er) { $('#lerr').textContent = er.code === 'not_configured' ? 'Chưa cài ADMIN_PASSWORD trên Netlify.' : er.code === 'wrong_password' ? 'Sai mật khẩu.' : 'Không kết nối được, thử lại.' }
+  });
+  $('#out').onclick = logout; $('#reload').onclick = load; $('#q').oninput = render;
+  async function start() { $('#login').hidden = true; $('#app').hidden = false; await load() }
+  async function load() {
+    $('#list').replaceChildren(el('p', { class: 'msg' }, 'Đang tải…'));
+    try { ALL = (await api('GET')).orders || []; render() }
+    catch (e) { if (e.message !== 'auth') $('#list').replaceChildren(el('p', { class: 'msg' }, 'Không tải được danh sách (' + e.message + ').')) }
+  }
+  const text = o => [o.id, o.status && ST[o.status], o.note, ...Object.values(o.fields || {})].join(' ').toLowerCase();
+  function render() {
+    const q = $('#q').value.trim().toLowerCase();
+    const cnt = { all: ALL.length }; ALL.forEach(o => cnt[o.status] = (cnt[o.status] || 0) + 1);
+    $('#chips').replaceChildren(...[['all', 'Tất cả'], ...Object.entries(ST)].map(([k, l]) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(filt === k), onclick: () => { filt = k; render() } }, l, el('b', {}, String(cnt[k] || 0)))));
+    const list = ALL.filter(o => (filt === 'all' || o.status === filt) && (!q || text(o).includes(q)));
+    if (!list.length) { $('#list').replaceChildren(el('p', { class: 'empty' }, ALL.length ? 'Không có đơn phù hợp.' : 'Chưa có yêu cầu nào. Đơn mới sẽ hiện ở đây ngay sau khi khách gửi form.')); return }
+    $('#list').replaceChildren(...list.map(card));
+  }
+  function card(o) {
+    const f = o.fields || {};
+    const sel = el('select', { class: 'st-' + o.status, 'aria-label': 'Trạng thái' }, Object.entries(ST).map(([k, l]) => { const op = el('option', { value: k }, l); if (k === o.status) op.selected = true; return op }));
+    const saved = el('span', { class: 'saved' });
+    const save = async patch => { saved.textContent = 'Đang lưu…'; try { const j = await api('POST', { action: 'update', key: o.key, ...patch }); Object.assign(o, j.order); saved.textContent = 'Đã lưu'; setTimeout(() => saved.textContent = '', 1500) } catch (e) { saved.textContent = 'Lỗi lưu' } };
+    sel.onchange = () => { sel.className = 'st-' + sel.value; save({ status: sel.value }).then(render) };
+    const dl = el('dl');
+    for (const [k, l] of F) {
+      let v = f[k]; if (!v) continue;
+      if (k === 'sample') { const p = v.split(' | '); v = `${p[1] || ''} (${p[0]})`; const u = safeUrl(p[2]); dl.append(el('dt', {}, l), el('dd', {}, u ? el('a', { href: u, target: '_blank', rel: 'noopener' }, v) : v)); continue }
+      if (k === 'contact-id') { const u = contactLink(f['contact-method'], v); dl.append(el('dt', {}, l), el('dd', {}, u ? el('a', { href: u, target: '_blank', rel: 'noopener' }, v) : v)); continue }
+      if (k === 'email') { dl.append(el('dt', {}, l), el('dd', {}, el('a', { href: 'mailto:' + v }, v))); continue }
+      if (k === 'contact-method') v = { email: 'Email', line: 'LINE', zalo: 'Zalo', phone: 'Điện thoại' }[v] || v;
+      dl.append(el('dt', {}, l), el('dd', {}, v));
+    }
+    const files = el('div', { class: 'files' });
+    for (const k of ['design-preview', 'reference']) { const u = safeUrl(o.files?.[k]?.url); if (u) files.append(el('a', { href: u, target: '_blank', rel: 'noopener', title: FL[k] }, el('img', { class: 'thumb', src: u, alt: FL[k], loading: 'lazy' }))) }
+    for (const k of ['quote-pdf', 'design-svg']) { const u = safeUrl(o.files?.[k]?.url); if (u) files.append(el('a', { class: 'btn', href: u, target: '_blank', rel: 'noopener' }, (k === 'quote-pdf' ? '📄 ' : '✏️ ') + FL[k])) }
+    const note = el('textarea', { class: 'note', placeholder: 'Ghi chú nội bộ (giá đã báo, ngày hẹn, mã vận đơn…)' }); note.value = o.note || '';
+    note.onchange = () => save({ note: note.value });
+    return el('article', { class: 'card' },
+      el('div', { class: 'top' }, el('span', { class: 'id' }, o.id || '—'), el('span', { class: 'dt' }, dt(o.created)), f.name ? el('span', { class: 'who' }, f.name) : null, sel, saved),
+      dl, files.childNodes.length ? files : null, note);
+  }
+  $('#csv').onclick = () => {
+    const cols = [['created', 'Thời gian'], ['id', 'Mã'], ['status', 'Trạng thái'], ...F.map(([k, l]) => ['f:' + k, l]), ['note', 'Ghi chú nội bộ'], ['pdf', 'PDF']];
+    const val = (o, k) => k === 'created' ? dt(o.created) : k === 'status' ? ST[o.status] || o.status : k === 'pdf' ? (o.files?.['quote-pdf']?.url || '') : k.startsWith('f:') ? (o.fields?.[k.slice(2)] || '') : (o[k] || '');
+    const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+    const rows = [cols.map(c => q(c[1])).join(','), ...ALL.map(o => cols.map(c => q(val(o, c[0]))).join(','))];
+    const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv' })), download: `don-hang-${new Date().toISOString().slice(0, 10)}.csv` }); a.click();
+  };
+  tok ? start() : logout();
+})();
+</script>
+</body>
+</html>

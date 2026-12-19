@@ -27,11 +27,25 @@ exports.handler = async event => {
   let payload;
   try { payload = JSON.parse(event.body || '{}').payload || {} } catch (e) { return { statusCode: 400, body: 'bad json' } }
   if (payload.form_name !== 'quote') return { statusCode: 200, body: 'skip' };
+  const d = payload.data || {};
+  const id = clean(d['request-id']) || payload.id || 'Q';
+
+  // Lưu vào kho đơn hàng (Netlify Blobs) để xem ở trang /quan-ly. Lỗi ở đây không chặn việc gửi email.
+  try {
+    const { connectLambda, getStore } = require('@netlify/blobs');
+    connectLambda(event);
+    const files = {};
+    for (const [k] of FILES) { const u = fileUrl(d[k]); if (u) files[k] = { url: u, name: fileName(d[k], k) } }
+    const fields = {}; for (const [k] of LABELS) { const v = clean(d[k]); if (v) fields[k] = v }
+    const created = payload.created_at || new Date().toISOString();
+    await getStore({ name: 'orders', consistency: 'strong' }).setJSON(`o/${created}_${payload.id || id}`, {
+      sid: payload.id || '', id, created, fields, files, status: 'new', note: '', updated: created,
+    });
+  } catch (e) { console.log('quote store lỗi', id, e.message) }
+
   const key = process.env.RESEND_API_KEY, to = process.env.QUOTE_TO;
   const gUser = process.env.GMAIL_USER, gPass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   if (!to || (!key && !(gUser && gPass))) { console.log('quote mail: thiếu QUOTE_TO hoặc cách gửi, bỏ qua'); return { statusCode: 200, body: 'not configured' } }
-  const d = payload.data || {};
-  const id = clean(d['request-id']) || payload.id || 'Q';
 
   const attachments = []; let total = 0; const missing = [];
   for (const [k, type] of FILES) {
