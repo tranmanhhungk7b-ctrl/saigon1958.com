@@ -158,7 +158,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 .nav a[aria-current=page],.dd.cur>.ddb{color:var(--ink);font-weight:600}
 .dd{position:relative}
 .ddb{border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.ddb svg{width:12px;height:12px;transition:transform var(--t)}
+.ddb svg{width:12px;height:12px;flex:none;transition:transform var(--t)}.nav>*{flex:none}@media (min-width:1140px) and (max-width:1299px){.hdr .nav a,.hdr .ddb{padding:8px 7px}.hdr .hdr-r>.btn.pri.sm{display:none}}
 .dd.open>.ddb svg{transform:rotate(180deg)}
 .ddm{position:absolute;top:calc(100% + 8px);left:-6px;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:6px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--t),transform var(--t) var(--ease),visibility var(--t);z-index:40}
 .dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
@@ -368,7 +368,7 @@ input[aria-invalid=true]{border-color:var(--error);background:#FFF8F7}
 }
 .zoomv{font-size:12.5px;font-variant-numeric:tabular-nums;min-width:44px;text-align:center;color:var(--muted)}
 .canvas-wrap{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-#stage{width:100%;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 50% 42%,#FFFFFF,#ECE9E3);transition:background var(--t)}
+#stage{width:100%;aspect-ratio:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 50% 42%,#FFFFFF,#ECE9E3);transition:background var(--t)}
 .canvas-wrap.dark #stage{background:radial-gradient(circle at 50% 42%,#3A3A3A,#1A1A1A)}
 #stage:focus-visible{outline:2px solid var(--bronze);outline-offset:-2px}
 #stage .fade{animation:fade .18s ease-out}
@@ -677,7 +677,7 @@ dialog .btn{min-width:96px}
       <span>SAIGON STITCH</span>
     </a>
     <nav class="nav" id="nav" aria-label="main">
-      <a href="#top" data-t="nav_home"></a><div class="dd" data-g="design"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_design"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#studio" data-t="nav_studio2"></a><a href="#fonts" data-t="nav_fonts2"></a></div></div><div class="dd" data-g="works"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_works"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#collection" data-t="nav_collection"></a><a href="#gallery" data-t="nav_gallery"></a><a href="#media" data-t="nav_media"></a></div></div><div class="dd" data-g="guide"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_guide"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#how" data-t="nav_how"></a><a href="#price" data-t="nav_price"></a><a href="#faq" data-t="nav_faq"></a></div></div><a href="#about" data-t="nav_about"></a><a href="#contact" data-t="nav_contact"></a>
+      <div class="dd" data-g="design"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_design"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#studio" data-t="nav_studio2"></a><a href="#fonts" data-t="nav_fonts2"></a></div></div><div class="dd" data-g="works"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_works"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#collection" data-t="nav_collection"></a><a href="#gallery" data-t="nav_gallery"></a><a href="#media" data-t="nav_media"></a></div></div><div class="dd" data-g="guide"><button type="button" class="ddb" aria-expanded="false" aria-haspopup="true"><span data-t="nav_g_guide"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm"><a href="#how" data-t="nav_how"></a><a href="#price" data-t="nav_price"></a><a href="#faq" data-t="nav_faq"></a></div></div><a href="#about" data-t="nav_about"></a><a href="#contact" data-t="nav_contact"></a>
     </nav>
     <div class="hdr-r">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="0" lang="ja">日本語</button><button type="button" data-lang="1" lang="vi">VI</button><button type="button" data-lang="2" lang="en">EN</button></div>
@@ -1820,6 +1820,8 @@ function updLayerDom(l) { const g = st.querySelector(`.ly[data-id="${l.id}"]`); 
 /* ---------------- Tương tác: chuột, chạm, pinch ---------------- */
 function svgPt(x, y) { const p = st.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(st.getScreenCTM().inverse()) }
 const ptrs = new Map(); let drag = null, raf = 0, pinch = null;
+// Điện thoại: chạm vào vùng trống của ảnh thì vuốt lên/xuống để cuộn trang; chạm vào chữ/hình, nút kéo hoặc 2 ngón (phóng to/di chuyển) thì thao tác trên ảnh.
+st.addEventListener('touchstart', e => { if (e.touches.length > 1 || S.pan || e.target.closest('.hdl,.ly')) e.preventDefault() }, { passive: false });
 st.addEventListener('pointerdown', ev => {
   if (ev.button > 1 || S.playing) return;
   ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
