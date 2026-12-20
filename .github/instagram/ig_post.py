@@ -2,17 +2,20 @@
 """Đăng bài Instagram theo hàng chờ (.github/instagram/queue.json).
 
 Chỉ đăng mục có status "approved" và publish_at <= bây giờ, mỗi lần chạy tối đa
-MAX_PER_RUN bài. Dùng Instagram API with Instagram Login (graph.instagram.com),
-không cần Trang Facebook. Chỉ dùng thư viện chuẩn của Python.
+MAX_PER_RUN bài. Dùng Instagram API with Unified Login (graph.facebook.com, token "system user"
+tạo trong App Dashboard; app mới không còn dùng được Instagram Login).
+Chỉ dùng thư viện chuẩn của Python.
 
 Biến môi trường:
-  IG_TOKEN        mã truy cập dài hạn (GitHub Secret)
+  IG_TOKEN        token Unified Login (GitHub Secret)
+  IG_USER_ID      tuỳ chọn: id tài khoản Instagram; trống = tự lấy qua
+                  /me/assigned_instagram_accounts
   SITE_URL        mặc định https://saigon1975.com (ảnh phải có link công khai)
-  IG_API_VERSION  ví dụ "v24.0"; để trống = bản mặc định của app
+  IG_API_VERSION  mặc định v26.0
   DRY_RUN=1       chỉ in ra, không gọi API, không sửa hàng chờ
   MAX_PER_RUN     mặc định 1
 
-Lệnh phụ:  python ig_post.py refresh   -> gia hạn token, in token mới ra stdout
+Lệnh phụ:  python ig_post.py whoami   -> kiểm tra token, in tài khoản IG gắn với token
 """
 import datetime as dt
 import json
@@ -26,8 +29,8 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 QUEUE = os.path.join(HERE, "queue.json")
 SITE = os.environ.get("SITE_URL", "https://saigon1975.com").rstrip("/")
-VER = os.environ.get("IG_API_VERSION", "").strip("/")
-BASE = os.environ.get("IG_API_BASE", "https://graph.instagram.com") + (f"/{VER}" if VER else "")
+VER = os.environ.get("IG_API_VERSION", "v26.0").strip("/")
+BASE = os.environ.get("IG_API_BASE", "https://graph.facebook.com") + (f"/{VER}" if VER else "")
 TOKEN = os.environ.get("IG_TOKEN", "")
 DRY = os.environ.get("DRY_RUN") == "1"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "1"))
@@ -167,7 +170,7 @@ def run():
     if not TOKEN and not DRY:
         sys.exit("Thiếu IG_TOKEN (GitHub Secret).")
 
-    uid = "me" if DRY else api("GET", "me", fields="user_id,username")["user_id"]
+    uid = "IG_USER" if DRY else ig_user_id()
     failed = 0
     for item in due[:MAX_PER_RUN]:
         print(f"Đăng {item['id']} ({item.get('type', 'image')})…")
@@ -190,14 +193,25 @@ def run():
     return 1 if failed else 0
 
 
-def refresh():
-    """Gia hạn token dài hạn thêm 60 ngày (token phải còn hạn và >24h tuổi)."""
-    r = api("GET", "refresh_access_token", grant_type="ig_refresh_token")
-    days = int(r.get("expires_in", 0)) // 86400
-    print(f"Token mới còn {days} ngày", file=sys.stderr)
-    print(r["access_token"])
+def ig_user_id():
+    if os.environ.get("IG_USER_ID"):
+        return os.environ["IG_USER_ID"]
+    accts = api("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])
+    if not accts:
+        raise IGError("Token không gắn tài khoản Instagram nào (assigned_instagram_accounts trống)")
+    if len(accts) > 1:
+        print(f"Cảnh báo: token gắn {len(accts)} tài khoản, dùng tài khoản đầu: {accts[0]}", file=sys.stderr)
+    return accts[0]["id"]
+
+
+def whoami():
+    accts = api("GET", "me/assigned_instagram_accounts", fields="id,username")
+    print(json.dumps(accts, ensure_ascii=False))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(refresh() if sys.argv[1:] == ["refresh"] else run())
+    try:
+        sys.exit(whoami() if sys.argv[1:] == ["whoami"] else run())
+    except IGError as e:
+        sys.exit(f"LỖI: {e}")

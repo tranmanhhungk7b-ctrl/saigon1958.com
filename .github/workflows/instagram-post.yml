@@ -30,6 +30,7 @@ jobs:
       - name: Đăng bài tới hạn
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
         run: python .github/instagram/ig_post.py
       - name: Lưu trạng thái hàng chờ (không deploy lại web)
