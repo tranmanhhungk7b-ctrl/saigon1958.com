@@ -155,8 +155,6 @@ def parse_time(s):
 
 
 def run():
-    if not TOKEN and not DRY:
-        sys.exit("Thiếu IG_TOKEN (GitHub Secret).")
     with open(QUEUE, encoding="utf-8") as f:
         queue = json.load(f)
     now = dt.datetime.now(dt.timezone.utc)
@@ -166,6 +164,8 @@ def run():
     if not due:
         print("Không có bài nào tới giờ đăng.")
         return 0
+    if not TOKEN and not DRY:
+        sys.exit("Thiếu IG_TOKEN (GitHub Secret).")
 
     uid = "me" if DRY else api("GET", "me", fields="user_id,username")["user_id"]
     failed = 0
