@@ -44,7 +44,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(247,246,242,.95);backdrop
 .c-act{display:flex;gap:6px;justify-content:flex-end}
 .ic{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;cursor:pointer;flex:none}
 .ic:hover{border-color:#bdb7aa}.ic.zalo{color:#0068FF}.ic.line{color:#06C755}
-.next{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.next{border:0;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;color:#fff;border-radius:999px;padding:6px 28px 6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;appearance:none;-webkit-appearance:none;font-family:inherit}.next option{background:#fff;color:#121212;font-weight:400}
 .next:hover{background:#333}
 .dup{display:inline-block;margin-left:4px;background:#F3F1EC;color:var(--muted);border-radius:6px;padding:0 6px;font-size:11px;font-weight:600}
 .ck{width:18px;height:18px;accent-color:#121212;cursor:pointer;margin:0}
@@ -203,6 +203,14 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     try { const j = await api('POST', { action: 'update', key: o.key, ...patch }); Object.assign(o, j.order); if (msgEl) { msgEl.textContent = 'Đã lưu ✓'; setTimeout(() => msgEl.textContent = '', 1500) } return true }
     catch (e) { if (msgEl) msgEl.textContent = 'Lỗi lưu, thử lại'; else alert('Lỗi lưu, thử lại'); return false }
   }
+  function stSel(o, nx) {
+    const keys = Object.keys(ST).filter(k => k !== o.status); if (nx) keys.sort((x, y) => (y === nx[0]) - (x === nx[0]));
+    const sl = el('select', { class: 'next', 'aria-label': 'Đổi trạng thái đơn ' + (o.id || ''), title: 'Đổi trạng thái' },
+      el('option', { value: '', selected: '' }, nx ? nx[1] : 'Đổi trạng thái'), keys.map(k => el('option', { value: k }, (nx && k === nx[0] ? '→ ' : '') + ST[k])));
+    sl.onkeydown = e => e.stopPropagation();
+    sl.onchange = async () => { const v = sl.value; if (!v) return; if (v === 'cancelled' && !confirm('Huỷ đơn ' + (o.id || '') + '?')) { sl.value = ''; return } if (await save(o, { status: v })) render(); else sl.value = '' };
+    return sl;
+  }
   function item(o) {
     const stop = e => e.stopPropagation();
     const f = o.fields || {}, m = f['contact-method'], cid = f['contact-id'] || (m === 'email' ? f.email : ''), link = contactLink(m, cid);
@@ -219,7 +227,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
       el('div', { class: 'c-act', onclick: stop },
         link ? el('a', { class: 'ic ' + (m || ''), href: link, target: '_blank', rel: 'noopener', title: 'Liên hệ qua ' + (MN[m] || m), 'aria-label': 'Liên hệ qua ' + (MN[m] || m) }, m === 'zalo' ? 'Z' : m === 'line' ? 'L' : m === 'email' ? '@' : '☎') : null,
         safeUrl(o.files?.['quote-pdf']?.url) ? el('a', { class: 'ic', href: o.files['quote-pdf'].url, target: '_blank', rel: 'noopener', title: 'Mở PDF', 'aria-label': 'Mở PDF' }, '📄') : null,
-        nx ? el('button', { type: 'button', class: 'next', onclick: async () => { if (await save(o, { status: nx[0] })) render() } }, nx[1]) : null),
+        stSel(o, nx)),
       el('span', { class: 'chev', 'aria-hidden': 'true' }, '›'));
     const wrap = el('div', { class: 'item' + (OPEN.has(o.key) ? ' open' : '') + (late(o) ? ' late' : '') }, row);
     const toggle = () => { OPEN.has(o.key) ? OPEN.delete(o.key) : OPEN.add(o.key); wrap.classList.toggle('open'); row.setAttribute('aria-expanded', String(OPEN.has(o.key))); if (OPEN.has(o.key) && !wrap.querySelector('.det')) wrap.append(detail(o)) };
