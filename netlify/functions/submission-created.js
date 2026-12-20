@@ -18,7 +18,7 @@ const fileName = (v, k) => (v && typeof v === 'object' && v.filename ? String(v.
 const clean = v => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, 4000);
 
 const LABELS = [
-  ['request-id', 'Mã yêu cầu'], ['name', 'Họ tên'], ['contact-method', 'Liên hệ qua'], ['contact-id', 'ID / SĐT'], ['email', 'Email'],
+  ['request-id', 'Mã yêu cầu'], ['name', 'Họ tên'], ['contact-method', 'Liên hệ qua'], ['contact-id', 'ID / SĐT'], ['email', 'Email'], ['zip', '〒'], ['address', 'Địa chỉ'],
   ['lang', 'Ngôn ngữ'], ['sample', 'Mẫu đã chọn'], ['garment-size', 'Size'], ['sample-qty', 'Số lượng (mẫu)'], ['wish', 'Mong muốn'],
   ['cart', 'Giỏ báo giá'], ['product', 'Sản phẩm'], ['qty', 'Số lượng'], ['content', 'Nội dung thêu'], ['position', 'Vị trí'], ['size', 'Kích thước'], ['note', 'Ghi chú'],
 ];
@@ -73,6 +73,7 @@ exports.handler = async event => {
     `Báo giá ${id}`,
     `Khách: ${[clean(d.name), [how, clean(d['contact-id'])].filter(Boolean).join(' ')].filter(Boolean).join(' · ')}`,
     clean(d.email) && d['contact-method'] !== 'email' ? `Email: ${clean(d.email)}` : '',
+    clean(d.address) ? `Địa chỉ: ${clean(d.zip) ? '〒' + clean(d.zip) + ' ' : ''}${clean(d.address)}` : '',
     '', sum,
     clean(d.wish) ? `Mong muốn: ${clean(d.wish)}` : '',
     clean(d.note) ? `Ghi chú: ${clean(d.note)}` : '',

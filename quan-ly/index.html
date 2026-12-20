@@ -70,7 +70,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
 (() => {
   const API = '/api/orders', TK = 'ss_admin';
   const ST = { new: 'Mới', quoted: 'Đã báo giá', confirmed: 'Đã chốt', making: 'Đang làm', shipped: 'Đã gửi hàng', done: 'Hoàn tất', cancelled: 'Đã huỷ' };
-  const F = [['name', 'Họ tên'], ['contact-method', 'Liên hệ qua'], ['contact-id', 'ID / SĐT'], ['email', 'Email'], ['lang', 'Ngôn ngữ'], ['sample', 'Mẫu đã chọn'], ['garment-size', 'Size'], ['sample-qty', 'Số lượng (mẫu)'], ['wish', 'Mong muốn'], ['cart', 'Giỏ báo giá'], ['product', 'Sản phẩm'], ['qty', 'Số lượng'], ['content', 'Nội dung thêu'], ['position', 'Vị trí'], ['size', 'Kích thước'], ['note', 'Ghi chú của khách']];
+  const F = [['name', 'Họ tên'], ['contact-method', 'Liên hệ qua'], ['contact-id', 'ID / SĐT'], ['email', 'Email'], ['zip', '〒'], ['address', 'Địa chỉ'], ['lang', 'Ngôn ngữ'], ['sample', 'Mẫu đã chọn'], ['garment-size', 'Size'], ['sample-qty', 'Số lượng (mẫu)'], ['wish', 'Mong muốn'], ['cart', 'Giỏ báo giá'], ['product', 'Sản phẩm'], ['qty', 'Số lượng'], ['content', 'Nội dung thêu'], ['position', 'Vị trí'], ['size', 'Kích thước'], ['note', 'Ghi chú của khách']];
   const FL = { 'quote-pdf': 'PDF phiếu báo giá', 'design-preview': 'Ảnh tổng thể', 'design-svg': 'File SVG', reference: 'Ảnh tham khảo' };
   const $ = s => document.querySelector(s);
   let tok = localStorage.getItem(TK) || '', ALL = [], filt = 'all';
