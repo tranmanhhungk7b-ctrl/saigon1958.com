@@ -104,6 +104,21 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   dl{grid-template-columns:92px 1fr}
 }
 @media (max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-10px;padding-right:10px}.chip{flex:none}header{position:static}.wrap{padding:10px}.btn{padding:6px 10px;font-size:13px}.brand{font-size:12.5px}.fgrid{grid-template-columns:1fr}}
+.tabs{display:flex;gap:4px;margin-left:8px}.tabs a{padding:6px 12px;border-radius:999px;font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:600}.tabs a[aria-current=page]{background:var(--ink);color:#fff}
+.sv-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 6px}.sv-bar .sp{flex:1}.sv-bar input[type=date]{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}.seg button{border:0;background:none;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--muted)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.demo{background:#FFF7C2;border:1px solid #EAD87A;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:6px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0}.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}.kpi small{display:block;color:var(--muted);font-size:12.5px}.kpi b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;margin:2px 0;font-variant-numeric:tabular-nums}.kpi i{font-style:normal;font-size:12px;color:var(--muted)}.kpi i.up{color:#1A7F37}.kpi i.dn{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}.card.wide{grid-column:1/-1}.card h3{margin:0 0 2px;font-size:14.5px}.card .sub{margin:0 0 10px;color:var(--muted);font-size:12.5px}.card .hdr{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.ts svg{width:100%;height:auto;display:block}.ts .ax{font-size:11px;fill:#6B6A66}.ts .gl{stroke:#ECEAE4}.ts .bl{stroke:#B9B5AC}.ts rect.hit{fill:transparent;cursor:default}.ts g.b:hover path{fill:#1B5FB0}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:6px 10px;align-items:center;font-size:13px}.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .tr{height:12px;background:#F2F1EC;border-radius:4px;overflow:hidden}.hb .tr i{display:block;height:100%;background:#257DE0;border-radius:0 4px 4px 0;min-width:2px}.hb em{font-style:normal;font-variant-numeric:tabular-nums;color:#121212;font-size:12.5px;text-align:right;white-space:nowrap}.hb em small{color:var(--muted);margin-left:4px}
+.hm{display:grid;grid-template-columns:44px repeat(12,1fr);gap:2px;font-size:11px;color:var(--muted)}.hm i{height:24px;border-radius:3px;display:block}.hm .c{text-align:center}.hm .r{align-self:center}
+.lgd{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:8px}.lgd i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.tbl{margin-top:10px;font-size:13px}.tbl summary{cursor:pointer;color:var(--muted)}.tbl table{border-collapse:collapse;width:100%;margin-top:6px;font-variant-numeric:tabular-nums}.tbl td,.tbl th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.note{color:var(--muted);font-size:12px;margin:10px 2px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#121212;color:#fff;font-size:12.5px;line-height:1.45;padding:6px 9px;border-radius:8px;max-width:240px;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.18)}#tip[hidden]{display:none}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.kpis .kpi:first-child{grid-column:1/-1}.cards{grid-template-columns:1fr}}
+@media (max-width:600px){.tabs{order:3;width:100%;margin:2px 0 0}.tabs a{flex:1;text-align:center}.kpi b{font-size:20px}.sv-bar .chips{margin:0}.hm{grid-template-columns:34px repeat(12,1fr)}}
 </style>
 </head>
 <body>
@@ -115,12 +130,12 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
 <div id="print" aria-hidden="true"></div>
 <div id="app" hidden>
   <header><div class="wrap hd">
-    <div class="brand"><i>S&amp;G</i>QUẢN LÝ ĐƠN</div><span class="sp"></span>
+    <div class="brand"><i>S&amp;G</i>QUẢN LÝ ĐƠN</div><nav class="tabs" aria-label="Chuyển trang"><a href="#don">Đơn hàng</a><a href="#thong-ke">📊 Thống kê</a></nav><span class="sp"></span>
     <button class="btn" id="reload" type="button">↻ Tải lại</button>
     <button class="btn" id="csv" type="button">Tải CSV</button>
     <button class="btn" id="out" type="button">Đăng xuất</button>
   </div></header>
-  <main class="wrap">
+  <main class="wrap" id="vList">
     <div class="tools"><input id="q" type="search" placeholder="Tìm mã, tên, SĐT, LINE, email, nội dung…"></div>
     <div class="chips" id="chips"></div>
     <div class="bulk" id="bulk" hidden></div>
@@ -131,6 +146,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     </div><p class="hint">Lưu trong trình duyệt này. In trên giấy A6 (105×148 mm), mỗi tờ 1 đơn. Khi in chọn khổ A6, tỷ lệ 100%. In thử ra giấy thường rồi áp lên nhãn để chỉnh lệch nếu cần.</p></details>
     <div id="list"></div>
   </main>
+  <main class="wrap" id="vStat" hidden></main>
 </div>
 <script>
 (() => {
@@ -184,7 +200,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   async function start() { $('#login').hidden = true; $('#app').hidden = false; await load() }
   async function load() {
     $('#list').replaceChildren(el('p', { class: 'msg' }, 'Đang tải…'));
-    try { const r = await api('GET'); ALL = r.orders || []; SDEF = r.sender || {}; fillSender(); dupCount(); render() }
+    try { const r = await api('GET'); ALL = r.orders || []; SDEF = r.sender || {}; fillSender(); dupCount(); render(); route() }
     catch (e) { if (e.message !== 'auth') $('#list').replaceChildren(el('p', { class: 'msg' }, 'Không tải được danh sách (' + e.message + ').')) }
   }
   function dupCount() { const c = {}; ALL.forEach(o => { const k = norm(o.fields?.['contact-id'] || o.fields?.email); if (k) c[k] = (c[k] || 0) + 1 }); ALL.forEach(o => { o._dup = c[norm(o.fields?.['contact-id'] || o.fields?.email)] || 0 }) }
@@ -324,6 +340,126 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     const rows = [cols.map(c => q(c[1])).join(','), ...ALL.map(o => cols.map(c => q(val(o, c[0]))).join(','))];
     const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv' })), download: `don-hang-${new Date().toISOString().slice(0, 10)}.csv` }); a.click();
   };
+  // ===== Thống kê =====
+  const JST = 9 * H, DAY = 864e5;
+  const jp = t => { const d = new Date(new Date(t).getTime() + JST); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), w: d.getUTCDay() } };
+  const d0 = (y, m, d) => Date.UTC(y, m - 1, d) - JST; // 0h ngày đó theo giờ Nhật
+  const RANK = { new: 0, quoted: 1, confirmed: 2, paid: 3, making: 3, shipped: 4, done: 4 };
+  const amt = o => { const p = parseInt(o.price) || 0; if (p) return [p, false]; const e = parseInt(est(o.fields || {})) || 0; return [e, !!e] };
+  const pName = o => { const f = o.fields || {}; if (f.sample) { const p = f.sample.split(' | '); return 'Mẫu: ' + (p[1] || p[0]) } const l = String(f.summary || '').split('\n').find(x => x.trim() && !/^Tạm tính/.test(x)); return (l ? l.split(' · ')[0].trim() : String(f.product || '').replace(/（[^）]*）/g, '').trim()) || 'Khác' };
+  const pSize = o => { const f = o.fields || {}; if (f['garment-size']) return f['garment-size']; const m = String(f.summary || '').match(/Size\s+([A-Z0-9]+)/i); return m ? m[1].toUpperCase() : 'Không rõ' };
+  const MNS = { zalo: 'Zalo', line: 'LINE', email: 'Email', phone: 'Điện thoại' };
+  const fmtN = n => Number(n).toLocaleString('ja-JP'), pct = x => (x * 100).toFixed(x < .1 && x > 0 ? 1 : 0) + '%';
+  let SV = { preset: '30d', from: '', to: '', gran: 'auto', metric: 'rev', demo: false }, DEMO = null;
+  const data = () => SV.demo ? (DEMO || (DEMO = demoData())) : ALL;
+  function demoData() {
+    let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(r() * a.length)];
+    const P = ['Áo thun đen', 'Áo thun đen', 'Áo thun đen', 'Mẫu: Áo nỉ đôi thêu tên', 'Giày thêu tên', 'Mẫu: Điểm nhấn hình thú bông', 'Áo thun đen', 'Mẫu: Chữ lồng cặp đôi'];
+    const S = ['S', 'M', 'M', 'L', 'L', 'XL', 'XXL'], M = ['zalo', 'zalo', 'zalo', 'line', 'line', 'email', 'phone'], ST = ['new', 'quoted', 'quoted', 'confirmed', 'paid', 'making', 'shipped', 'done', 'done', 'done', 'cancelled'];
+    const out = [], now = Date.now();
+    for (let i = 0; i < 420; i++) { const age = Math.pow(r(), 1.15) * 420 * DAY, t0 = now - age, j = jp(t0), hr = r() < .7 ? 18 + Math.floor(r() * 6) : 8 + Math.floor(r() * 10), t = d0(j.y, j.m, j.d) + hr * H + Math.floor(r() * 60) * 6e4;
+      if (t > now) continue; const p = pick(P), st = age < 2 * DAY ? pick(['new', 'new', 'quoted']) : pick(ST), price = (2 + Math.floor(r() * 7)) * 1000 + pick([0, 330, 500, 800]), qty = 1 + Math.floor(Math.pow(r(), 3) * 4);
+      out.push({ key: 'demo/' + i, id: 'DEMO-' + i, created: new Date(t).toISOString(), status: st, price: RANK[st] >= 2 ? String(price * qty) : '', fields: p.startsWith('Mẫu: ') ? { sample: 'r' + i + ' | ' + p.slice(5), 'garment-size': pick(S), 'sample-qty': String(qty), 'contact-method': pick(M) } : { summary: `${p} · Size ${pick(S)} · SL ${qty}\nTạm tính: ¥${fmtN(price * qty)}`, 'contact-method': pick(M) } }) }
+    return out;
+  }
+  function range() {
+    const t = jp(Date.now()), today = d0(t.y, t.m, t.d);
+    switch (SV.preset) {
+      case 'today': return [today, today + DAY, [today - DAY, today]];
+      case '7d': return [today - 6 * DAY, today + DAY];
+      case '30d': return [today - 29 * DAY, today + DAY];
+      case 'month': return [d0(t.y, t.m, 1), d0(t.y, t.m + 1, 1), [d0(t.y, t.m - 1, 1), d0(t.y, t.m, 1)]];
+      case 'lmonth': return [d0(t.y, t.m - 1, 1), d0(t.y, t.m, 1), [d0(t.y, t.m - 2, 1), d0(t.y, t.m - 1, 1)]];
+      case 'year': return [d0(t.y, 1, 1), d0(t.y + 1, 1, 1), [d0(t.y - 1, 1, 1), d0(t.y, 1, 1)]];
+      case 'all': { const ts = data().map(o => +new Date(o.created)).filter(Boolean), a = jp(ts.length ? Math.min(...ts) : Date.now()); return [d0(a.y, a.m, a.d), today + DAY, null] }
+      default: { const f = SV.from ? Date.parse(SV.from + 'T00:00:00+09:00') : today, e = SV.to ? Date.parse(SV.to + 'T00:00:00+09:00') + DAY : today + DAY; return [Math.min(f, e - DAY), e] }
+    }
+  }
+  function metrics(os) {
+    const conf = os.filter(o => RANK[o.status] >= 2), paid = os.filter(o => RANK[o.status] >= 3);
+    let rev = 0, estUsed = false; paid.forEach(o => { const [v, e] = amt(o); rev += v; if (e) estUsed = true });
+    return { req: os.length, conf: conf.length, rate: os.length ? conf.length / os.length : 0, rev, aov: paid.length ? rev / paid.length : 0, paid: paid.length, estUsed };
+  }
+  function buckets(a, b, g) {
+    const out = []; let j = jp(a);
+    if (g === 'day') for (let t = a; t < b; t += DAY) { const x = jp(t); out.push({ k: `${x.y}-${x.m}-${x.d}`, l: `${x.d}/${x.m}`, full: `${x.d}/${x.m}/${x.y}` }) }
+    else if (g === 'month') { let y = j.y, m = j.m; while (d0(y, m, 1) < b) { out.push({ k: `${y}-${m}`, l: `T${m}` + (m === 1 || !out.length ? `/${String(y).slice(2)}` : ''), full: `Tháng ${m}/${y}` }); if (++m > 12) { m = 1; y++ } } }
+    else for (let y = j.y; d0(y, 1, 1) < b; y++) out.push({ k: `${y}`, l: `${y}`, full: `Năm ${y}` });
+    return out;
+  }
+  const bkey = (t, g) => { const x = jp(t); return g === 'day' ? `${x.y}-${x.m}-${x.d}` : g === 'month' ? `${x.y}-${x.m}` : `${x.y}` };
+  const nice = v => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p };
+  const SVGNS = 'http://www.w3.org/2000/svg', sv = (t, a = {}, ...k) => { const e = document.createElementNS(SVGNS, t); for (const x in a) e.setAttribute(x, a[x]); k.forEach(c => e.append(c)); return e };
+  function tsChart(rows, metric) {
+    const W = 1000, HH = 250, L = 64, R = 12, T = 14, B = 30, n = rows.length, vals = rows.map(r => r[metric]), mx = Math.max(...vals, 0), top = nice(mx / 4) * 4 || 4;
+    const yy = v => T + (HH - T - B) * (1 - v / top), slot = (W - L - R) / Math.max(n, 1), bw = Math.max(2, Math.min(36, slot * .62));
+    const s = sv('svg', { viewBox: `0 0 ${W} ${HH}`, role: 'img', 'aria-label': 'Biểu đồ cột theo thời gian' });
+    const fy = v => metric === 'rev' ? (v >= 1e4 ? fmtN(v / 1e3) + 'k' : fmtN(v)) : fmtN(v);
+    for (let i = 0; i <= 4; i++) { const v = top * i / 4, y = yy(v); s.append(sv('line', { x1: L, x2: W - R, y1: y, y2: y, class: i ? 'gl' : 'bl' }), sv('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', class: 'ax' }, (metric === 'rev' ? '¥' : '') + fy(v))) }
+    const every = Math.ceil(n / 12), mi = vals.indexOf(mx);
+    rows.forEach((r, i) => { const cx = L + slot * (i + .5), v = r[metric], y = yy(v), h = HH - B - y, x = cx - bw / 2, rr = Math.min(4, bw / 2, h);
+      const g = sv('g', { class: 'b', 'data-tip': `${r.full}\nDoanh thu: ${yen(r.rev)}${r.estUsed ? ' (có giá tạm tính)' : ''}\nYêu cầu: ${r.req} · Chốt: ${r.conf} · Thanh toán: ${r.paid}` });
+      if (v > 0) g.append(sv('path', { d: `M${x},${HH - B}V${y + rr}Q${x},${y} ${x + rr},${y}H${x + bw - rr}Q${x + bw},${y} ${x + bw},${y + rr}V${HH - B}Z`, fill: '#257DE0' }));
+      g.append(sv('rect', { class: 'hit', x: cx - slot / 2, y: T, width: slot, height: HH - T - B + 4 })); s.append(g);
+      if (i % every === 0 || i === n - 1 && n < 13) s.append(sv('text', { x: cx, y: HH - 10, 'text-anchor': 'middle', class: 'ax' }, r.l));
+      if (i === mi && mx > 0 && n > 1) s.append(sv('text', { x: cx, y: y - 5, 'text-anchor': 'middle', class: 'ax', style: 'fill:#121212;font-weight:600' }, (metric === 'rev' ? '¥' : '') + fy(v)));
+    });
+    return el('div', { class: 'ts' }, s);
+  }
+  function hbars(list, total, opt = {}) {
+    const mx = Math.max(...list.map(x => x[1]), 1);
+    return el('div', { class: 'hb' }, list.flatMap(([k, v, extra]) => [el('span', { title: k }, k), el('div', { class: 'tr', 'data-tip': `${k}\n${fmtN(v)} đơn${total ? ' · ' + pct(v / total) : ''}${extra ? '\n' + extra : ''}` }, el('i', { style: `width:${v / mx * 100}%` })), el('em', {}, fmtN(v), total ? el('small', {}, pct(v / total)) : null)]));
+  }
+  const top = (os, fn, n = 6) => { const c = {}; os.forEach(o => { const k = fn(o); c[k] = (c[k] || 0) + 1 }); const a = Object.entries(c).sort((x, y) => y[1] - x[1]); if (a.length > n) { const rest = a.splice(n - 1).reduce((s, x) => s + x[1], 0); a.push(['Khác', rest]) } return a };
+  function heat(os) {
+    const g = Array.from({ length: 7 }, () => Array(12).fill(0)); os.forEach(o => { const x = jp(o.created); g[(x.w + 6) % 7][Math.floor(x.h / 2)]++ });
+    const mx = Math.max(1, ...g.flat()), col = v => { if (!v) return '#F2F1EC'; const t = .18 + .82 * v / mx, a = [234, 242, 252], b = [27, 79, 150]; return `rgb(${a.map((c, i) => Math.round(c + (b[i] - c) * t)).join(',')})` };
+    const DN = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'];
+    return el('div', {}, el('div', { class: 'hm' }, el('span'), [...Array(12)].map((_, i) => el('span', { class: 'c' }, i % 3 === 0 ? (i * 2) + 'h' : '')),
+      g.flatMap((row, d) => [el('span', { class: 'r' }, DN[d]), ...row.map((v, i) => el('i', { style: 'background:' + col(v), 'data-tip': `${DN[d]}, ${i * 2}h–${i * 2 + 2}h\n${v} yêu cầu` }))])),
+      el('div', { class: 'lgd' }, 'Ít', ...[0, .25, .5, .75, 1].map(x => el('i', { style: 'background:' + col(x ? Math.max(1, x * mx) : 0) })), 'Nhiều', el('span', { style: 'margin-left:8px' }, `(ô đậm nhất = ${mx} yêu cầu)`)));
+  }
+  function renderStat() {
+    const V = $('#vStat'), [a, b, pv0] = range(), g = SV.gran !== 'auto' ? SV.gran : (b - a <= 62 * DAY ? 'day' : b - a <= 3 * 366 * DAY ? 'month' : 'year');
+    const pv = pv0 === undefined ? [a - (b - a), a] : pv0, inR = (o, x, y) => { const t = +new Date(o.created); return t >= x && t < y };
+    const D = data(), os = D.filter(o => inR(o, a, b)), ps = pv ? D.filter(o => inR(o, pv[0], pv[1])) : null, M = metrics(os), PM = ps ? metrics(ps) : null;
+    const dl = (k, isPct) => { if (!PM) return el('i', {}, ' '); const c = M[k], p = PM[k]; if (!p && !c) return el('i', {}, 'Kỳ trước: 0'); if (!p) return el('i', { class: 'up' }, '▲ mới (kỳ trước 0)'); const d = isPct ? (c - p) * 100 : (c - p) / p * 100; return el('i', { class: d > 0 ? 'up' : d < 0 ? 'dn' : '' }, (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + (isPct ? Math.abs(d).toFixed(0) + ' điểm' : Math.abs(d).toFixed(0) + '%') + ' so với kỳ trước') };
+    const PRE = [['today', 'Hôm nay'], ['7d', '7 ngày'], ['30d', '30 ngày'], ['month', 'Tháng này'], ['lmonth', 'Tháng trước'], ['year', 'Năm nay'], ['all', 'Tất cả'], ['custom', 'Tự chọn']];
+    const set = p => { Object.assign(SV, p); renderStat() };
+    const di = (k) => { const i = el('input', { type: 'date', 'aria-label': k === 'from' ? 'Từ ngày' : 'Đến ngày' }); i.value = SV[k]; i.onchange = () => set({ [k]: i.value }); return i };
+    const seg = (key, opts, lab) => el('div', { class: 'seg', role: 'group', 'aria-label': lab }, opts.map(([k, l]) => el('button', { type: 'button', 'aria-pressed': String(SV[key] === k), onclick: () => set({ [key]: k }) }, l)));
+    const BK = buckets(a, b, g), idx = Object.fromEntries(BK.map((x, i) => [x.k, i])), grp = BK.map(() => []); os.forEach(o => { const i = idx[bkey(o.created, g)]; if (i != null) grp[i].push(o) });
+    const rows = BK.map((x, i) => ({ ...x, ...metrics(grp[i]) }));
+    const live = os.filter(o => o.status !== 'cancelled'), F = [['Yêu cầu báo giá', os.length], ['Đã báo giá', live.filter(o => RANK[o.status] >= 1).length], ['Khách chốt', live.filter(o => RANK[o.status] >= 2).length], ['Đã thanh toán', live.filter(o => RANK[o.status] >= 3).length], ['Đã gửi hàng', live.filter(o => RANK[o.status] >= 4).length]];
+    const canc = os.length - live.length, MT = { rev: 'Doanh thu', req: 'Số yêu cầu', conf: 'Đơn chốt' };
+    V.replaceChildren(
+      SV.demo ? el('div', { class: 'demo' }, el('b', {}, '⚠ Đang xem DỮ LIỆU MẪU'), 'Số liệu tạo ngẫu nhiên để xem thử giao diện, không phải đơn thật.', el('button', { type: 'button', class: 'btn', onclick: () => set({ demo: false }) }, 'Tắt dữ liệu mẫu')) : null,
+      el('div', { class: 'sv-bar' }, el('div', { class: 'chips', style: 'margin:0' }, PRE.map(([k, l]) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(SV.preset === k), onclick: () => set({ preset: k }) }, l))),
+        SV.preset === 'custom' ? el('span', { style: 'display:inline-flex;gap:6px;align-items:center;font-size:13px' }, 'Từ', di('from'), 'đến', di('to')) : null, el('span', { class: 'sp' }),
+        seg('gran', [['auto', 'Tự động'], ['day', 'Ngày'], ['month', 'Tháng'], ['year', 'Năm']], 'Gom theo'),
+        !SV.demo ? el('button', { type: 'button', class: 'btn', onclick: () => set({ demo: true }) }, 'Xem dữ liệu mẫu') : null),
+      el('div', { class: 'kpis' },
+        el('div', { class: 'kpi' }, el('small', {}, 'Doanh thu' + (M.estUsed ? ' *' : '')), el('b', {}, yen(M.rev)), dl('rev')),
+        el('div', { class: 'kpi' }, el('small', {}, 'Yêu cầu báo giá'), el('b', {}, fmtN(M.req)), dl('req')),
+        el('div', { class: 'kpi' }, el('small', {}, 'Đơn chốt'), el('b', {}, fmtN(M.conf)), dl('conf')),
+        el('div', { class: 'kpi' }, el('small', {}, 'Tỷ lệ chốt'), el('b', {}, pct(M.rate)), dl('rate', true)),
+        el('div', { class: 'kpi' }, el('small', {}, 'Trung bình / đơn'), el('b', {}, yen(Math.round(M.aov))), dl('aov'))),
+      el('div', { class: 'cards' },
+        el('div', { class: 'card wide' }, el('div', { class: 'hdr' }, el('div', {}, el('h3', {}, MT[SV.metric] + ' theo ' + (g === 'day' ? 'ngày' : g === 'month' ? 'tháng' : 'năm')), el('p', { class: 'sub' }, os.length ? 'Rê chuột (hoặc chạm) vào cột để xem chi tiết.' : 'Không có đơn trong khoảng thời gian này.')), seg('metric', Object.entries(MT), 'Chỉ số')),
+          tsChart(rows, SV.metric),
+          el('details', { class: 'tbl' }, el('summary', {}, 'Xem dạng bảng'), el('table', {}, el('tr', {}, ['Kỳ', 'Yêu cầu', 'Chốt', 'Thanh toán', 'Doanh thu'].map(h => el('th', {}, h))), rows.filter(r => r.req).map(r => el('tr', {}, el('td', {}, r.full), el('td', {}, r.req), el('td', {}, r.conf), el('td', {}, r.paid), el('td', {}, yen(r.rev) + (r.estUsed ? ' *' : ''))))))),
+        el('div', { class: 'card' }, el('h3', {}, 'Phễu đơn hàng'), el('p', { class: 'sub' }, 'Khách dừng lại ở bước nào.' + (canc ? ` Đã huỷ: ${canc} đơn.` : '')), hbars(F.map(([k, v], i) => [k, v, i ? `Còn ${F[i - 1][1] ? pct(v / F[i - 1][1]) : '0%'} so với bước trước` : '']), os.length)),
+        el('div', { class: 'card' }, el('h3', {}, 'Sản phẩm / mẫu được hỏi nhiều'), el('p', { class: 'sub' }, 'Theo số yêu cầu báo giá.'), hbars(top(os, pName), os.length)),
+        el('div', { class: 'card' }, el('h3', {}, 'Size'), el('p', { class: 'sub' }, 'Size khách chọn trong yêu cầu.'), hbars(top(os, pSize, 8), os.length)),
+        el('div', { class: 'card' }, el('h3', {}, 'Kênh liên hệ'), el('p', { class: 'sub' }, 'Khách muốn tiệm trả lời qua đâu.'), hbars(top(os, o => MNS[o.fields?.['contact-method']] || 'Không rõ'), os.length)),
+        el('div', { class: 'card wide' }, el('h3', {}, 'Giờ khách gửi yêu cầu'), el('p', { class: 'sub' }, 'Theo thứ trong tuần và khung 2 giờ (giờ Nhật). Ô càng đậm càng nhiều yêu cầu.'), heat(os))),
+      el('p', { class: 'note' }, 'Doanh thu = đơn từ "Đã thanh toán" trở đi, tính theo ngày khách gửi yêu cầu, dùng "giá đã báo"; * = có đơn chưa nhập giá nên dùng giá tạm tính. So sánh với kỳ liền trước cùng độ dài. Chưa tính giá vốn nên chưa có lợi nhuận.'));
+  }
+  const tip = el('div', { id: 'tip', hidden: '' }); document.body.append(tip);
+  const showTip = e => { const t = e.target.closest?.('[data-tip]'); if (!t || !$('#vStat').contains(t)) { tip.hidden = true; return } tip.textContent = t.getAttribute('data-tip'); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 12, y = e.clientY - h - 10; if (x + w > innerWidth - 6) x = e.clientX - w - 12; if (y < 6) y = e.clientY + 16; tip.style.left = Math.max(6, x) + 'px'; tip.style.top = y + 'px' };
+  document.addEventListener('pointermove', showTip); document.addEventListener('pointerdown', showTip); addEventListener('scroll', () => tip.hidden = true, { passive: true });
+  function route() { const st = location.hash === '#thong-ke'; $('#vList').hidden = st; $('#vStat').hidden = !st; document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', String((a.getAttribute('href') === '#thong-ke') === st ? 'page' : 'false'))); tip.hidden = true; if (st) renderStat() }
+  addEventListener('hashchange', route);
   tok ? start() : logout();
 })();
 </script>
