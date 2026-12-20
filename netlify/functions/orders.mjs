@@ -4,7 +4,7 @@
 import { getStore } from '@netlify/blobs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-const STATUSES = ['new', 'quoted', 'confirmed', 'making', 'shipped', 'done', 'cancelled'];
+const STATUSES = ['new', 'quoted', 'confirmed', 'paid', 'making', 'shipped', 'done', 'cancelled'];
 const DAY = 86400000;
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },

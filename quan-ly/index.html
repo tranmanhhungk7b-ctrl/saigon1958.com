@@ -28,14 +28,14 @@ header{position:sticky;top:0;z-index:5;background:rgba(247,246,242,.95);backdrop
 .chip b{font-weight:600;margin-left:4px;opacity:.7}
 .chip.hot{border-color:#efc2bd;color:var(--red)}.chip.hot[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.head,.row{display:grid;grid-template-columns:118px 150px minmax(130px,1.1fr) minmax(150px,1.6fr) 90px 232px 22px;gap:12px;align-items:center;padding:10px 14px}
+.head,.row{display:grid;grid-template-columns:22px 118px 150px minmax(130px,1.1fr) minmax(150px,1.6fr) 90px 232px 22px;gap:12px;align-items:center;padding:10px 14px}
 .head{font-size:12px;color:var(--muted);background:#FAF9F6;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
 .item{border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
 .row{cursor:pointer}.row:hover{background:#FBFAF7}
 .item.open>.row{background:#F6F3EC}
 .item.late>.row{box-shadow:inset 3px 0 0 var(--red)}
 .badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.st-new{background:#FFF0D6}.st-quoted{background:#E3ECFF}.st-confirmed{background:#DDF3E4}.st-making{background:#EDE4FF}.st-shipped{background:#DAF1F4}.st-done{background:#ECECEC;color:#555}.st-cancelled{background:#FBE3E3;color:#9b2c2c}
+.st-new{background:#FFF0D6}.st-quoted{background:#E3ECFF}.st-confirmed{background:#DDF3E4}.st-paid{background:#FFF7C2}.st-making{background:#EDE4FF}.st-shipped{background:#DAF1F4}.st-done{background:#ECECEC;color:#555}.st-cancelled{background:#FBE3E3;color:#9b2c2c}
 .c-id b{display:block;font-size:13.5px;letter-spacing:.02em}.c-id small,.c-who small{color:var(--muted);font-size:12px}
 .c-id small.late{color:var(--red);font-weight:600}
 .c-who{min-width:0}.c-who span{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -47,6 +47,22 @@ header{position:sticky;top:0;z-index:5;background:rgba(247,246,242,.95);backdrop
 .next{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .next:hover{background:#333}
 .dup{display:inline-block;margin-left:4px;background:#F3F1EC;color:var(--muted);border-radius:6px;padding:0 6px;font-size:11px;font-weight:600}
+.ck{width:18px;height:18px;accent-color:#121212;cursor:pointer;margin:0}
+.bulk{position:sticky;top:62px;z-index:4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#121212;color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.bulk[hidden]{display:none}.bulk b{margin-right:4px}.bulk .btn{background:#fff}.bulk select{border-radius:999px;padding:6px 12px;border:0;background:#fff;color:#121212;font-size:13.5px}.bulk .x{background:transparent;color:#fff;border-color:#555}
+#print{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}#app,#login{display:none!important}#print{display:block}
+  .ps{page-break-after:always;break-after:page;font-size:11pt;color:#000}.ps:last-child{page-break-after:auto;break-after:auto}
+  .ps h2{font-size:16pt;margin:0 0 2mm;display:flex;justify-content:space-between;align-items:baseline}.ps h2 small{font-size:10pt;font-weight:400}
+  .ps .brandp{font-size:9pt;letter-spacing:.15em;margin-bottom:4mm;border-bottom:1.5pt solid #000;padding-bottom:2mm}
+  .ps .addr{border:1pt solid #000;border-radius:3mm;padding:3mm 4mm;margin:3mm 0 4mm;font-size:13pt;line-height:1.5}
+  .ps table{width:100%;border-collapse:collapse}.ps td{border-bottom:.5pt solid #bbb;padding:1.6mm 2mm;vertical-align:top}.ps td:first-child{width:32mm;color:#444;white-space:nowrap}
+  .ps pre{font:inherit;white-space:pre-wrap;margin:0}
+  .ps .pimg{margin-top:4mm;display:flex;gap:4mm}.ps .pimg img{max-width:70mm;max-height:70mm;border:.5pt solid #ccc}
+  .ps .chk{margin-top:5mm;display:flex;gap:8mm;font-size:10pt}.ps .chk span::before{content:"☐ ";font-size:12pt}
+}
 .chev{color:var(--muted);transition:transform .15s}.item.open .chev{transform:rotate(90deg)}
 .det{display:none;padding:4px 16px 18px 16px;background:#FCFBF8}
 .item.open .det{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
@@ -68,7 +84,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
 .login .err{color:#b42318;font-size:14px;min-height:20px;margin:0 0 8px}
 @media (max-width:900px){
   .head{display:none}
-  .row{grid-template-columns:1fr auto;grid-template-areas:"id st" "who who" "prod price" "act act";gap:4px 10px;padding:12px}
+  .row{grid-template-columns:26px 1fr auto;grid-template-areas:"ck id st" ". who who" ". prod price" ". act act";gap:4px 10px;padding:12px}.c-ck{grid-area:ck}
   .c-st{grid-area:st;justify-self:end}.c-id{grid-area:id}.c-who{grid-area:who}.c-prod{grid-area:prod}.c-price{grid-area:price;align-self:end}.c-act{grid-area:act;justify-content:flex-start;margin-top:6px}.chev{display:none}
   .c-id b{display:inline;margin-right:8px}
   .item.open .det{grid-template-columns:1fr;gap:6px;padding:4px 12px 16px}
@@ -83,6 +99,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   <p>SAIGON STITCH · chỉ dành cho chủ tiệm</p>
   <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" required><p class="err" id="lerr"></p><button class="btn pri" style="width:100%;justify-content:center">Đăng nhập</button></form>
 </div>
+<div id="print" aria-hidden="true"></div>
 <div id="app" hidden>
   <header><div class="wrap hd">
     <div class="brand"><i>S&amp;G</i>QUẢN LÝ ĐƠN</div><span class="sp"></span>
@@ -93,21 +110,22 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   <main class="wrap">
     <div class="tools"><input id="q" type="search" placeholder="Tìm mã, tên, SĐT, LINE, email, nội dung…"></div>
     <div class="chips" id="chips"></div>
+    <div class="bulk" id="bulk" hidden></div>
     <div id="list"></div>
   </main>
 </div>
 <script>
 (() => {
   const API = '/api/orders', TK = 'ss_admin', H = 3600000;
-  const ST = { new: 'Mới', quoted: 'Đã báo giá', confirmed: 'Đã chốt', making: 'Đang làm', shipped: 'Đã gửi hàng', done: 'Hoàn tất', cancelled: 'Đã huỷ' };
-  const NEXT = { new: ['quoted', 'Đã báo giá →'], quoted: ['confirmed', 'Khách chốt →'], confirmed: ['making', 'Bắt đầu làm →'], making: ['shipped', 'Đã gửi →'], shipped: ['done', 'Hoàn tất →'] };
-  const ACT = ['new', 'confirmed']; // trạng thái cần anh ra tay
+  const ST = { new: 'Mới', quoted: 'Đã báo giá', confirmed: 'Đã chốt', paid: 'Đã thanh toán', making: 'Đang làm', shipped: 'Đã gửi hàng', done: 'Hoàn tất', cancelled: 'Đã huỷ' };
+  const NEXT = { new: ['quoted', 'Đã báo giá →'], quoted: ['confirmed', 'Khách chốt →'], confirmed: ['paid', 'Đã thanh toán →'], paid: ['making', 'Bắt đầu làm →'], making: ['shipped', 'Đã gửi →'], shipped: ['done', 'Hoàn tất →'] };
+  const ACT = ['new', 'paid']; // trạng thái cần anh ra tay
   const F = [['name', 'Họ tên'], ['contact-method', 'Liên hệ qua'], ['contact-id', 'ID / SĐT'], ['email', 'Email'], ['zip', '〒'], ['address', 'Địa chỉ'], ['lang', 'Ngôn ngữ'], ['sample', 'Mẫu đã chọn'], ['garment-size', 'Size'], ['sample-qty', 'Số lượng (mẫu)'], ['wish', 'Mong muốn'], ['cart', 'Giỏ báo giá'], ['product', 'Sản phẩm'], ['qty', 'Số lượng'], ['content', 'Nội dung thêu'], ['position', 'Vị trí'], ['size', 'Kích thước'], ['note', 'Ghi chú của khách']];
   const FL = { 'quote-pdf': 'PDF', 'design-preview': 'Ảnh tổng thể', 'design-svg': 'SVG', reference: 'Ảnh tham khảo' };
   const MN = { email: 'Email', line: 'LINE', zalo: 'Zalo', phone: 'Điện thoại' };
   const $ = s => document.querySelector(s);
   let tok = localStorage.getItem(TK) || '', ALL = [], filt = 'all';
-  const OPEN = new Set();
+  const OPEN = new Set(), SEL = new Set(); let VIS = [];
   const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]) } kids.flat().forEach(c => c != null && c !== false && e.append(c)); return e };
   const dt = s => { try { return new Date(s).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) } catch (e) { return s } };
   const ago = s => { const m = Math.max(0, (Date.now() - new Date(s)) / 60000); return m < 60 ? Math.round(m) + ' phút trước' : m < 1440 ? Math.round(m / 60) + ' giờ trước' : Math.round(m / 1440) + ' ngày trước' };
@@ -158,8 +176,9 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     let list = ALL.filter(o => (filt === 'all' || (filt === 'todo' ? ACT.includes(o.status) : o.status === filt)) && (!q || text(o).includes(q)));
     if (filt === 'todo') list = list.slice().sort((a, b) => String(a.created).localeCompare(String(b.created))); // việc chờ lâu nhất lên đầu
     if (!list.length) { $('#list').replaceChildren(el('p', { class: 'empty' }, ALL.length ? 'Không có đơn phù hợp.' : 'Chưa có yêu cầu nào. Đơn mới sẽ hiện ở đây ngay sau khi khách gửi form.')); return }
+    VIS = list; bulkBar();
     $('#list').replaceChildren(el('div', { class: 'list' },
-      el('div', { class: 'head' }, el('span', {}, 'Trạng thái'), el('span', {}, 'Mã · lúc gửi'), el('span', {}, 'Khách'), el('span', {}, 'Sản phẩm'), el('span', { style: 'text-align:right' }, 'Giá'), el('span', { style: 'text-align:right' }, 'Thao tác'), el('span')),
+      el('div', { class: 'head' }, el('span', {}, (() => { const c = el('input', { type: 'checkbox', class: 'ck', 'aria-label': 'Chọn tất cả' }); const ks = list.map(o => o.key); c.checked = ks.length > 0 && ks.every(k => SEL.has(k)); c.indeterminate = !c.checked && ks.some(k => SEL.has(k)); c.onchange = () => { ks.forEach(k => c.checked ? SEL.add(k) : SEL.delete(k)); render() }; return c })()), el('span', {}, 'Trạng thái'), el('span', {}, 'Mã · lúc gửi'), el('span', {}, 'Khách'), el('span', {}, 'Sản phẩm'), el('span', { style: 'text-align:right' }, 'Giá'), el('span', { style: 'text-align:right' }, 'Thao tác'), el('span')),
       ...list.map(item)));
   }
   async function save(o, patch, msgEl) {
@@ -168,11 +187,13 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     catch (e) { if (msgEl) msgEl.textContent = 'Lỗi lưu, thử lại'; else alert('Lỗi lưu, thử lại'); return false }
   }
   function item(o) {
+    const stop = e => e.stopPropagation();
     const f = o.fields || {}, m = f['contact-method'], cid = f['contact-id'] || (m === 'email' ? f.email : ''), link = contactLink(m, cid);
     const price = o.price ? yen(o.price) : (est(f) ? yen(est(f)) : '—');
     const nx = NEXT[o.status];
-    const stop = e => e.stopPropagation();
+    const ck = el('input', { type: 'checkbox', class: 'ck', 'aria-label': 'Chọn đơn ' + (o.id || '') }); ck.checked = SEL.has(o.key); ck.onclick = stop; ck.onchange = () => { ck.checked ? SEL.add(o.key) : SEL.delete(o.key); render() };
     const row = el('div', { class: 'row', role: 'button', tabindex: '0', 'aria-expanded': String(OPEN.has(o.key)) },
+      el('div', { class: 'c-ck', onclick: stop }, ck),
       el('div', { class: 'c-st' }, el('span', { class: 'badge st-' + o.status }, ST[o.status] || o.status)),
       el('div', { class: 'c-id' }, el('b', {}, o.id || '—'), el('small', { class: late(o) ? 'late' : null, title: dt(o.created) }, late(o) ? '⚠ ' + ago(o.created) : dt(o.created))),
       el('div', { class: 'c-who' }, el('span', {}, f.name || '(chưa có tên)', o._dup > 1 ? el('i', { class: 'dup', title: 'Cùng liên hệ có ' + o._dup + ' đơn' }, '×' + o._dup) : null), el('small', {}, [MN[m] || m, cid].filter(Boolean).join(' · '))),
@@ -219,6 +240,32 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
           el('label', {}, 'Mã vận đơn', inp('tracking', { placeholder: 'VD: 1234-5678-9012' })),
           el('label', { class: 'full' }, 'Ghi chú nội bộ', note)),
         msg));
+  }
+  function bulkBar() {
+    const n = [...SEL].filter(k => ALL.some(o => o.key === k)).length, b = $('#bulk');
+    b.hidden = !n; if (!n) return;
+    const sel = el('select', { 'aria-label': 'Đổi trạng thái hàng loạt' }, el('option', { value: '' }, 'Đổi trạng thái…'), Object.entries(ST).map(([k, l]) => el('option', { value: k }, l)));
+    sel.onchange = async () => { if (!sel.value) return; const os = ALL.filter(o => SEL.has(o.key)); for (const o of os) await save(o, { status: sel.value }); render() };
+    b.replaceChildren(el('b', {}, `Đã chọn ${n} đơn`), el('button', { type: 'button', class: 'btn', onclick: printSel }, '🖨 In phiếu'), sel, el('button', { type: 'button', class: 'btn x', onclick: () => { SEL.clear(); render() } }, 'Bỏ chọn'));
+  }
+  function printSel() {
+    const os = ALL.filter(o => SEL.has(o.key)).sort((a, b) => String(a.created).localeCompare(String(b.created)));
+    const tr = (l, v) => v ? el('tr', {}, el('td', {}, l), el('td', {}, el('pre', {}, v))) : null;
+    $('#print').replaceChildren(...os.map(o => {
+      const f = o.fields || {}, img = safeUrl(o.files?.['design-preview']?.url), ref = safeUrl(o.files?.reference?.url);
+      const sm = f.sample ? f.sample.split(' | ') : null;
+      return el('section', { class: 'ps' },
+        el('div', { class: 'brandp' }, 'SAIGON STITCH · PHIẾU ĐƠN HÀNG'),
+        el('h2', {}, o.id || '—', el('small', {}, `Gửi: ${dt(o.created)} · ${ST[o.status] || o.status}`)),
+        el('div', { class: 'addr' }, f.zip ? '〒' + f.zip + ' ' : '', f.address || '(chưa có địa chỉ)', el('br'), el('b', {}, (f.name || '') + ' 様'), f['contact-id'] ? '　' + (MN[f['contact-method']] || '') + ' ' + f['contact-id'] : ''),
+        el('table', {}, tr('Mẫu', sm ? `${sm[1] || ''} (${sm[0]})` : ''), tr('Size / SL mẫu', [f['garment-size'], f['sample-qty']].filter(Boolean).join(' · ')), tr('Mong muốn', f.wish),
+          tr('Thiết kế', f.summary || f.cart || [f.product, f.qty && 'SL ' + f.qty, f.content, f.position, f.size].filter(Boolean).join('\n')),
+          tr('Ghi chú khách', f.note), tr('Giá đã báo', o.price ? yen(o.price) : (est(f) ? 'Tạm tính ' + yen(est(f)) : '')), tr('Ngày hẹn', o.due), tr('Mã vận đơn', o.tracking), tr('Ghi chú nội bộ', o.note)),
+        (img || ref) ? el('div', { class: 'pimg' }, img ? el('img', { src: img, alt: '' }) : null, ref ? el('img', { src: ref, alt: '' }) : null) : null,
+        el('div', { class: 'chk' }, el('span', {}, 'Đã thêu'), el('span', {}, 'Đã kiểm tra'), el('span', {}, 'Đã đóng gói'), el('span', {}, 'Đã gửi')));
+    }));
+    const imgs = [...$('#print').querySelectorAll('img')];
+    Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 4000) }))).then(() => window.print());
   }
   $('#csv').onclick = () => {
     const cols = [['created', 'Thời gian'], ['id', 'Mã'], ['status', 'Trạng thái'], ['price', 'Giá đã báo'], ['due', 'Ngày hẹn'], ['tracking', 'Mã vận đơn'], ...F.map(([k, l]) => ['f:' + k, l]), ['note', 'Ghi chú nội bộ'], ['pdf', 'PDF']];
