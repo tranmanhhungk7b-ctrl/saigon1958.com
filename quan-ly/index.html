@@ -52,17 +52,28 @@ header{position:sticky;top:0;z-index:5;background:rgba(247,246,242,.95);backdrop
 .bulk[hidden]{display:none}.bulk b{margin-right:4px}.bulk .btn{background:#fff}.bulk select{border-radius:999px;padding:6px 12px;border:0;background:#fff;color:#121212;font-size:13.5px}.bulk .x{background:transparent;color:#fff;border-color:#555}
 #print{display:none}
 @media print{
-  @page{size:A4;margin:14mm}
+  @page{size:A4;margin:0}
   body{background:#fff}#app,#login{display:none!important}#print{display:block}
-  .ps{page-break-after:always;break-after:page;font-size:11pt;color:#000}.ps:last-child{page-break-after:auto;break-after:auto}
+  .ps{page-break-after:always;break-after:page;font-size:11pt;color:#000;padding:14mm}.ps:last-child{page-break-after:auto;break-after:auto}
   .ps h2{font-size:16pt;margin:0 0 2mm;display:flex;justify-content:space-between;align-items:baseline}.ps h2 small{font-size:10pt;font-weight:400}
   .ps .brandp{font-size:9pt;letter-spacing:.15em;margin-bottom:4mm;border-bottom:1.5pt solid #000;padding-bottom:2mm}
   .ps .addr{border:1pt solid #000;border-radius:3mm;padding:3mm 4mm;margin:3mm 0 4mm;font-size:13pt;line-height:1.5}
   .ps table{width:100%;border-collapse:collapse}.ps td{border-bottom:.5pt solid #bbb;padding:1.6mm 2mm;vertical-align:top}.ps td:first-child{width:32mm;color:#444;white-space:nowrap}
   .ps pre{font:inherit;white-space:pre-wrap;margin:0}
   .ps .pimg{margin-top:4mm;display:flex;gap:4mm}.ps .pimg img{max-width:70mm;max-height:70mm;border:.5pt solid #ccc}
+  .lp-sheet{width:210mm;height:297mm;position:relative;page-break-after:always;break-after:page;overflow:hidden}.lp-sheet:last-child{page-break-after:auto;break-after:auto}
+  .lp{position:absolute;left:calc(43mm + var(--dx,0mm));width:124mm;height:120mm;box-sizing:border-box;border:.3pt dashed #bbb;padding:5mm 6mm;font-family:"Hiragino Sans","Noto Sans JP","Be Vietnam Pro",sans-serif;color:#000}
+  .lp.l0{top:calc(28.5mm + var(--dy,0mm))}.lp.l1{top:calc(148.5mm + var(--dy,0mm))}
+  .lp .h{display:flex;align-items:center;gap:3mm;font-size:9pt;font-weight:700;margin-bottom:1.5mm}.lp .h i{font-style:normal;font-weight:400;font-size:7pt;color:#444}
+  .lp .zip{display:flex;align-items:center;gap:1mm;font-size:13pt;margin-bottom:1.5mm}.lp .zip span{display:inline-grid;place-items:center;width:6mm;height:7.5mm;border:.5pt solid #000}.lp .zip em{font-style:normal;margin:0 .5mm}
+  .lp .ad{font-size:12.5pt;line-height:1.45;min-height:19mm;border-bottom:.5pt solid #000;padding-bottom:1mm;word-break:break-all}
+  .lp .nm{font-size:16pt;font-weight:700;margin-top:2mm;border-bottom:.5pt solid #000;padding-bottom:1mm}.lp .nm small{font-size:11pt;font-weight:400;margin-left:2mm}
+  .lp .tel{font-size:11pt;margin-top:1.5mm}.lp .tel b{font-size:8pt;font-weight:400;margin-right:2mm}
+  .lp .fr{margin-top:4mm;border-top:1pt solid #000;padding-top:2mm;font-size:9.5pt;line-height:1.4}.lp .fr .zip{font-size:10pt}.lp .fr .zip span{width:4.5mm;height:5.5mm}.lp .fr .ad{font-size:9.5pt;min-height:8mm}.lp .fr .nm{font-size:11pt}
+  .lp .pn{margin-top:2mm;font-size:10pt}.lp .pn b{font-size:8pt;font-weight:400;margin-right:2mm}.lp .ref{position:absolute;right:6mm;top:5mm;font-size:7.5pt;color:#555}
   .ps .chk{margin-top:5mm;display:flex;gap:8mm;font-size:10pt}.ps .chk span::before{content:"☐ ";font-size:12pt}
 }
+.sender{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:0 0 10px;font-size:14px}.sender summary{cursor:pointer;color:var(--muted)}.sender .fgrid{margin-top:10px}.sender .hint{font-size:12px;color:var(--muted);margin:8px 0 0}
 .chev{color:var(--muted);transition:transform .15s}.item.open .chev{transform:rotate(90deg)}
 .det{display:none;padding:4px 16px 18px 16px;background:#FCFBF8}
 .item.open .det{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
@@ -111,6 +122,11 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     <div class="tools"><input id="q" type="search" placeholder="Tìm mã, tên, SĐT, LINE, email, nội dung…"></div>
     <div class="chips" id="chips"></div>
     <div class="bulk" id="bulk" hidden></div>
+    <details class="sender" id="sender"><summary>⚙ Người gửi in trên レターパック (ご依頼主) &amp; căn chỉnh</summary><div class="fgrid">
+      <label>〒 người gửi<input id="sZip" placeholder="664-0000"></label><label>Điện thoại<input id="sTel" placeholder="080-0000-0000"></label>
+      <label class="full">Địa chỉ người gửi<input id="sAddr" placeholder="兵庫県伊丹市…"></label><label>Tên người gửi<input id="sName" placeholder="SAIGON STITCH"></label><label>Tên hàng (品名)<input id="sItem" placeholder="衣類（刺繍Tシャツ）"></label>
+      <label>Lệch ngang (mm, + sang phải)<input id="sDx" inputmode="decimal" placeholder="0"></label><label>Lệch dọc (mm, + xuống dưới)<input id="sDy" inputmode="decimal" placeholder="0"></label>
+    </div><p class="hint">Lưu trong trình duyệt này. Khổ nhãn 124×120 mm, 2 nhãn/A4 (hợp nhãn ELECOM EDT-LPSET220). In thử ra giấy thường rồi áp lên nhãn để chỉnh lệch nếu cần.</p></details>
     <div id="list"></div>
   </main>
 </div>
@@ -246,7 +262,25 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     b.hidden = !n; if (!n) return;
     const sel = el('select', { 'aria-label': 'Đổi trạng thái hàng loạt' }, el('option', { value: '' }, 'Đổi trạng thái…'), Object.entries(ST).map(([k, l]) => el('option', { value: k }, l)));
     sel.onchange = async () => { if (!sel.value) return; const os = ALL.filter(o => SEL.has(o.key)); for (const o of os) await save(o, { status: sel.value }); render() };
-    b.replaceChildren(el('b', {}, `Đã chọn ${n} đơn`), el('button', { type: 'button', class: 'btn', onclick: printSel }, '🖨 In phiếu'), sel, el('button', { type: 'button', class: 'btn x', onclick: () => { SEL.clear(); render() } }, 'Bỏ chọn'));
+    b.replaceChildren(el('b', {}, `Đã chọn ${n} đơn`), el('button', { type: 'button', class: 'btn', onclick: printLP }, '📮 In đơn (レターパック)'), el('button', { type: 'button', class: 'btn', onclick: printSel }, '🖨 In phiếu sản xuất'), sel, el('button', { type: 'button', class: 'btn x', onclick: () => { SEL.clear(); render() } }, 'Bỏ chọn'));
+  }
+  const SK = 'ss_sender', SF = { sZip: 'zip', sTel: 'tel', sAddr: 'addr', sName: 'name', sItem: 'item', sDx: 'dx', sDy: 'dy' };
+  const sender = () => { try { return JSON.parse(localStorage.getItem(SK) || '{}') } catch (e) { return {} } };
+  for (const [id, k] of Object.entries(SF)) { const i = $('#' + id); i.value = sender()[k] || ''; i.onchange = () => { const v = sender(); v[k] = i.value.trim(); localStorage.setItem(SK, JSON.stringify(v)) } }
+  const zipBoxes = z => { const d = String(z || '').normalize('NFKC').replace(/\D/g, '').padEnd(7, ' ').slice(0, 7).split(''); return el('div', { class: 'zip' }, '〒', ...d.slice(0, 3).map(c => el('span', {}, c.trim())), el('em', {}, '-'), ...d.slice(3).map(c => el('span', {}, c.trim()))) };
+  const jpTel = f => { const m = f['contact-method'], v = String(f['contact-id'] || '').trim(); if (m === 'phone') return v; if (m === 'zalo' && /^(\+81|0[789]0)/.test(v.replace(/[\s\-]/g, ''))) return v; return '' };
+  function printLP() {
+    const S0 = sender(), os = ALL.filter(o => SEL.has(o.key)).sort((a, b) => String(a.created).localeCompare(String(b.created)));
+    const miss = os.filter(o => !o.fields?.address).map(o => o.id); if (miss.length && !confirm('Các đơn chưa có địa chỉ: ' + miss.join(', ') + '\nVẫn in (để trống địa chỉ)?')) return;
+    const lab = (o, i) => { const f = o.fields || {};
+      return el('div', { class: 'lp l' + i },
+        el('div', { class: 'ref' }, o.id || ''),
+        el('div', { class: 'h' }, 'お届け先', el('i', {}, 'To')), zipBoxes(f.zip), el('div', { class: 'ad' }, f.address || ''),
+        el('div', { class: 'nm' }, f.name || '', el('small', {}, '様')), el('div', { class: 'tel' }, el('b', {}, '電話番号'), jpTel(f)),
+        el('div', { class: 'fr' }, el('div', { class: 'h' }, 'ご依頼主', el('i', {}, 'From')), zipBoxes(S0.zip), el('div', { class: 'ad' }, S0.addr || ''), el('div', { class: 'nm' }, S0.name || 'SAIGON STITCH'), el('div', { class: 'tel' }, el('b', {}, '電話番号'), S0.tel || '')),
+        el('div', { class: 'pn' }, el('b', {}, '品名'), S0.item || '衣類（刺繍Tシャツ）')) };
+    const sheets = []; for (let i = 0; i < os.length; i += 2) sheets.push(el('div', { class: 'lp-sheet', style: `--dx:${parseFloat(S0.dx) || 0}mm;--dy:${parseFloat(S0.dy) || 0}mm` }, ...os.slice(i, i + 2).map(lab)));
+    $('#print').replaceChildren(...sheets); setTimeout(() => window.print(), 100);
   }
   function printSel() {
     const os = ALL.filter(o => SEL.has(o.key)).sort((a, b) => String(a.created).localeCompare(String(b.created)));
