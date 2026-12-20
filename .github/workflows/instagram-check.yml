@@ -1,0 +1,16 @@
+# Kiểm tra token Instagram (chỉ đọc). Chạy khi push nhánh instagram-auto-post hoặc chạy tay.
+name: Instagram - kiem tra token
+on:
+  push:
+    branches: [instagram-auto-post]
+    paths: [".github/workflows/instagram-check.yml", ".github/instagram/ig_post.py"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tài khoản gắn với token
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python .github/instagram/ig_post.py whoami
