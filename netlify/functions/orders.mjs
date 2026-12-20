@@ -44,6 +44,9 @@ export default async req => {
       if (!o) return json({ error: 'not_found' }, 404);
       if (b.status != null) { if (!STATUSES.includes(b.status)) return json({ error: 'bad_status' }, 400); o.status = b.status }
       if (b.note != null) o.note = String(b.note).slice(0, 2000);
+      if (b.price != null) o.price = String(b.price).replace(/[^\d]/g, '').slice(0, 9);
+      if (b.due != null) { const d = String(b.due); if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return json({ error: 'bad_due' }, 400); o.due = d }
+      if (b.tracking != null) o.tracking = String(b.tracking).slice(0, 60);
       o.updated = new Date().toISOString();
       await s.setJSON(key, o);
       return json({ ok: true, order: { key, ...o } });
