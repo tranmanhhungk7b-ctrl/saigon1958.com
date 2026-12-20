@@ -224,11 +224,12 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   }
   function priceCell(o, f) {
     const e = est(f), i = el('input', { class: 'pin', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Giá đã báo cho đơn ' + (o.id || ''), placeholder: 'Nhập giá' });
-    const sm = el('small', {}, o.price ? 'đã báo' : e ? 'tạm tính ' + yen(e) : 'chưa có giá');
-    i.value = o.price ? fmtP(o.price) : '';
-    const commit = async () => { const v = i.value.normalize('NFKC').replace(/\D/g, '').slice(0, 9); if (v === String(o.price || '')) { i.value = v ? fmtP(v) : ''; return } i.disabled = true; sm.textContent = 'Đang lưu…'; const ok = await save(o, { price: v }); i.disabled = false; if (ok) { o.price = v; i.value = v ? fmtP(v) : ''; sm.textContent = v ? 'đã lưu ✓' : (e ? 'tạm tính ' + yen(e) : 'chưa có giá') } else sm.textContent = 'Lỗi lưu, thử lại' };
-    i.onfocus = () => { i.value = String(o.price || ''); i.select() };
-    i.onkeydown = ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); i.blur() } if (ev.key === 'Escape') { i.value = String(o.price || ''); i.blur() } };
+    const cur = () => String(o.price || e || ''), lab = () => o.price ? (e && String(o.price) !== String(e) ? 'đã sửa · web ' + yen(e) : 'đã lưu') : e ? 'giá trên web' : 'nhập tay';
+    const sm = el('small', {}, lab());
+    i.value = cur() ? fmtP(cur()) : '';
+    const commit = async () => { const v = i.value.normalize('NFKC').replace(/\D/g, '').slice(0, 9); if (v === cur()) { i.value = v ? fmtP(v) : ''; return } i.disabled = true; sm.textContent = 'Đang lưu…'; const ok = await save(o, { price: v }); i.disabled = false; if (ok) { o.price = v; i.value = v ? fmtP(v) : ''; i.value = cur() ? fmtP(cur()) : ''; sm.textContent = v ? lab() + ' ✓' : lab() } else sm.textContent = 'Lỗi lưu, thử lại' };
+    i.onfocus = () => { i.value = cur(); i.select() };
+    i.onkeydown = ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); i.blur() } if (ev.key === 'Escape') { i.value = cur(); i.blur() } };
     i.onblur = commit;
     return el('div', { class: 'c-price', onclick: ev => ev.stopPropagation() }, el('label', { class: 'pw' }, el('span', { 'aria-hidden': 'true' }, '¥'), i), sm);
   }
@@ -408,7 +409,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     for (let i = 0; i <= 4; i++) { const v = top * i / 4, y = yy(v); s.append(sv('line', { x1: L, x2: W - R, y1: y, y2: y, class: i ? 'gl' : 'bl' }), sv('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', class: 'ax' }, (metric === 'rev' ? '¥' : '') + fy(v))) }
     const every = Math.ceil(n / 12), mi = vals.indexOf(mx);
     rows.forEach((r, i) => { const cx = L + slot * (i + .5), v = r[metric], y = yy(v), h = HH - B - y, x = cx - bw / 2, rr = Math.min(4, bw / 2, h);
-      const g = sv('g', { class: 'b', 'data-tip': `${r.full}\nDoanh thu: ${yen(r.rev)}${r.estUsed ? ' (có giá tạm tính)' : ''}\nYêu cầu: ${r.req} · Chốt: ${r.conf} · Thanh toán: ${r.paid}` });
+      const g = sv('g', { class: 'b', 'data-tip': `${r.full}\nDoanh thu: ${yen(r.rev)}${r.estUsed ? ' (có giá trên web)' : ''}\nYêu cầu: ${r.req} · Chốt: ${r.conf} · Thanh toán: ${r.paid}` });
       if (v > 0) g.append(sv('path', { d: `M${x},${HH - B}V${y + rr}Q${x},${y} ${x + rr},${y}H${x + bw - rr}Q${x + bw},${y} ${x + bw},${y + rr}V${HH - B}Z`, fill: '#257DE0' }));
       g.append(sv('rect', { class: 'hit', x: cx - slot / 2, y: T, width: slot, height: HH - T - B + 4 })); s.append(g);
       if (i % every === 0 || i === n - 1 && n < 13) s.append(sv('text', { x: cx, y: HH - 10, 'text-anchor': 'middle', class: 'ax' }, r.l));
@@ -463,7 +464,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
         el('div', { class: 'card' }, el('h3', {}, 'Size'), el('p', { class: 'sub' }, 'Size khách chọn trong yêu cầu.'), hbars(top(os, pSize, 8), os.length)),
         el('div', { class: 'card' }, el('h3', {}, 'Kênh liên hệ'), el('p', { class: 'sub' }, 'Khách muốn tiệm trả lời qua đâu.'), hbars(top(os, o => MNS[o.fields?.['contact-method']] || 'Không rõ'), os.length)),
         el('div', { class: 'card wide' }, el('h3', {}, 'Giờ khách gửi yêu cầu'), el('p', { class: 'sub' }, 'Theo thứ trong tuần và khung 2 giờ (giờ Nhật). Ô càng đậm càng nhiều yêu cầu.'), heat(os))),
-      el('p', { class: 'note' }, 'Doanh thu = đơn từ "Đã thanh toán" trở đi, tính theo ngày khách gửi yêu cầu, dùng "giá đã báo"; * = có đơn chưa nhập giá nên dùng giá tạm tính. So sánh với kỳ liền trước cùng độ dài. Chưa tính giá vốn nên chưa có lợi nhuận.'));
+      el('p', { class: 'note' }, 'Doanh thu = đơn từ "Đã thanh toán" trở đi, tính theo ngày khách gửi yêu cầu, dùng "giá đã báo"; * = có đơn dùng giá trên web (chưa sửa tay). So sánh với kỳ liền trước cùng độ dài. Chưa tính giá vốn nên chưa có lợi nhuận.'));
   }
   const tip = el('div', { id: 'tip', hidden: '' }); document.body.append(tip);
   const showTip = e => { const t = e.target.closest?.('[data-tip]'); if (!t || !$('#vStat').contains(t)) { tip.hidden = true; return } tip.textContent = t.getAttribute('data-tip'); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 12, y = e.clientY - h - 10; if (x + w > innerWidth - 6) x = e.clientX - w - 12; if (y < 6) y = e.clientY + 16; tip.style.left = Math.max(6, x) + 'px'; tip.style.top = y + 'px' };
