@@ -14,6 +14,7 @@ const sign = exp => createHmac('sha256', 'ss-admin:' + pw()).update(String(exp))
 const eq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y) };
 const makeToken = () => { const exp = Date.now() + 30 * DAY; return `${exp}.${sign(exp)}` };
 const okToken = t => { const [exp, sig] = String(t || '').split('.'); return !!exp && !!sig && Number(exp) > Date.now() && eq(sig, sign(exp)) };
+const ingestSig = body => createHmac('sha256', 'ss-ingest:' + pw()).update(body).digest('base64url');
 const store = () => getStore({ name: 'orders', consistency: 'strong' });
 
 export default async req => {
@@ -26,6 +27,14 @@ export default async req => {
       if (typeof b.password === 'string' && eq(b.password, pw())) return json({ token: makeToken() });
       await new Promise(r => setTimeout(r, 1200)); // làm chậm dò mật khẩu
       return json({ error: 'wrong_password' }, 401);
+    }
+    if (b.action === 'ingest') {
+      // Hàm submission-created (kiểu cũ, không có sẵn Blobs) gửi đơn sang đây để lưu. Xác thực bằng HMAC.
+      const o = b.order || {}, sig = req.headers.get('x-ingest-sig') || '';
+      if (!eq(sig, ingestSig(JSON.stringify(o)))) return json({ error: 'auth' }, 401);
+      const key = `o/${String(o.created || new Date().toISOString())}_${String(o.sid || o.id || 'Q')}`.replace(/[^\w\-.:\/]/g, '_').slice(0, 200);
+      await store().setJSON(key, o);
+      return json({ ok: true, key });
     }
     if (!okToken(auth)) return json({ error: 'auth' }, 401);
     if (b.action === 'update') {

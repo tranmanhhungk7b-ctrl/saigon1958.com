@@ -31,16 +31,20 @@ exports.handler = async event => {
   const id = clean(d['request-id']) || payload.id || 'Q';
 
   // Lưu vào kho đơn hàng (Netlify Blobs) để xem ở trang /quan-ly. Lỗi ở đây không chặn việc gửi email.
+  // Hàm kiểu cũ do form kích hoạt không có sẵn môi trường Blobs, nên gửi đơn sang /api/orders (hàm mới) để lưu.
   try {
-    const { connectLambda, getStore } = require('@netlify/blobs');
-    connectLambda(event);
     const files = {};
     for (const [k] of FILES) { const u = fileUrl(d[k]); if (u) files[k] = { url: u, name: fileName(d[k], k) } }
     const fields = {}; for (const [k] of LABELS) { const v = clean(d[k]); if (v) fields[k] = v }
     const created = payload.created_at || new Date().toISOString();
-    await getStore({ name: 'orders', consistency: 'strong' }).setJSON(`o/${created}_${payload.id || id}`, {
-      sid: payload.id || '', id, created, fields, files, status: 'new', note: '', updated: created,
-    });
+    const order = { sid: payload.id || '', id, created, fields, files, status: 'new', note: '', updated: created };
+    const body = JSON.stringify(order), pw = process.env.ADMIN_PASSWORD || '';
+    if (pw.length < 8) throw new Error('thiếu ADMIN_PASSWORD');
+    const sig = require('crypto').createHmac('sha256', 'ss-ingest:' + pw).update(body).digest('base64url');
+    const base = process.env.URL || 'https://saigon1975.com';
+    const r = await fetch(`${base}/api/orders`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-ingest-sig': sig }, body: JSON.stringify({ action: 'ingest', order }) });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
+    console.log('quote store ok', id);
   } catch (e) { console.log('quote store lỗi', id, e.message) }
 
   const key = process.env.RESEND_API_KEY, to = process.env.QUOTE_TO;
