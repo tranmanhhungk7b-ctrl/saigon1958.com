@@ -7,3 +7,4 @@ https://www.saigon1958.com/*  https://saigon1975.com/:splat  301!
 /node_modules/*  /404.html  404!
 /package.json  /404.html  404!
 /package-lock.json  /404.html  404!
+/.github/*  /404.html  404!

@@ -1,0 +1,23 @@
+# Gia hạn token Instagram (sống 60 ngày) vào ngày 1 và 15 hàng tháng.
+# Cần 2 secret: IG_TOKEN và GH_PAT (fine-grained token, quyền Secrets: Read and write trên repo này).
+name: Instagram - gia han token
+
+on:
+  schedule:
+    - cron: "0 0 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gia hạn và lưu lại secret IG_TOKEN
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW=$(python .github/instagram/ig_post.py refresh)
+          echo "::add-mask::$NEW"
+          test -n "$NEW"
+          gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"

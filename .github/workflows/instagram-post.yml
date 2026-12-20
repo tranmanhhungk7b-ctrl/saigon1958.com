@@ -1,0 +1,44 @@
+# Tự đăng Instagram theo hàng chờ .github/instagram/queue.json
+# Chỉ mục "approved" đã tới giờ publish_at mới được đăng. Xem .github/instagram/README.md
+name: Instagram - dang bai
+
+on:
+  schedule:
+    - cron: "5 10 * * *"   # 19:05 giờ Nhật mỗi ngày
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Chạy thử, không đăng thật (1 = có)"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Đăng bài tới hạn
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
+        run: python .github/instagram/ig_post.py
+      - name: Lưu trạng thái hàng chờ (không deploy lại web)
+        if: always()
+        run: |
+          git diff --quiet .github/instagram/queue.json && exit 0
+          git config user.name "instagram-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/instagram/queue.json
+          git commit -m "Instagram: cập nhật hàng chờ [skip netlify]"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
