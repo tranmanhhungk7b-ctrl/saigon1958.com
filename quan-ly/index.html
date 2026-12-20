@@ -140,7 +140,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   const FL = { 'quote-pdf': 'PDF', 'design-preview': 'Ảnh tổng thể', 'design-svg': 'SVG', reference: 'Ảnh tham khảo' };
   const MN = { email: 'Email', line: 'LINE', zalo: 'Zalo', phone: 'Điện thoại' };
   const $ = s => document.querySelector(s);
-  let tok = localStorage.getItem(TK) || '', ALL = [], filt = 'all';
+  let tok = localStorage.getItem(TK) || '', ALL = [], filt = 'all', SDEF = {};
   const OPEN = new Set(), SEL = new Set(); let VIS = [];
   const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]) } kids.flat().forEach(c => c != null && c !== false && e.append(c)); return e };
   const dt = s => { try { return new Date(s).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) } catch (e) { return s } };
@@ -180,7 +180,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   async function start() { $('#login').hidden = true; $('#app').hidden = false; await load() }
   async function load() {
     $('#list').replaceChildren(el('p', { class: 'msg' }, 'Đang tải…'));
-    try { ALL = (await api('GET')).orders || []; dupCount(); render() }
+    try { const r = await api('GET'); ALL = r.orders || []; SDEF = r.sender || {}; fillSender(); dupCount(); render() }
     catch (e) { if (e.message !== 'auth') $('#list').replaceChildren(el('p', { class: 'msg' }, 'Không tải được danh sách (' + e.message + ').')) }
   }
   function dupCount() { const c = {}; ALL.forEach(o => { const k = norm(o.fields?.['contact-id'] || o.fields?.email); if (k) c[k] = (c[k] || 0) + 1 }); ALL.forEach(o => { o._dup = c[norm(o.fields?.['contact-id'] || o.fields?.email)] || 0 }) }
@@ -265,8 +265,10 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     b.replaceChildren(el('b', {}, `Đã chọn ${n} đơn`), el('button', { type: 'button', class: 'btn', onclick: printLP }, '📮 In đơn (レターパック)'), el('button', { type: 'button', class: 'btn', onclick: printSel }, '🖨 In phiếu sản xuất'), sel, el('button', { type: 'button', class: 'btn x', onclick: () => { SEL.clear(); render() } }, 'Bỏ chọn'));
   }
   const SK = 'ss_sender', SF = { sZip: 'zip', sTel: 'tel', sAddr: 'addr', sName: 'name', sItem: 'item', sDx: 'dx', sDy: 'dy' };
-  const sender = () => { try { return JSON.parse(localStorage.getItem(SK) || '{}') } catch (e) { return {} } };
-  for (const [id, k] of Object.entries(SF)) { const i = $('#' + id); i.value = sender()[k] || ''; i.onchange = () => { const v = sender(); v[k] = i.value.trim(); localStorage.setItem(SK, JSON.stringify(v)) } }
+  const mine = () => { try { return JSON.parse(localStorage.getItem(SK) || '{}') } catch (e) { return {} } };
+  const sender = () => { const m = mine(), o = { ...SDEF }; for (const k in m) if (m[k] !== '') o[k] = m[k]; return o };
+  function fillSender() { for (const [id, k] of Object.entries(SF)) $('#' + id).value = sender()[k] || '' }
+  for (const [id, k] of Object.entries(SF)) { const i = $('#' + id); i.value = sender()[k] || ''; i.onchange = () => { const v = mine(); v[k] = i.value.trim(); localStorage.setItem(SK, JSON.stringify(v)) } }
   const zipBoxes = z => { const d = String(z || '').normalize('NFKC').replace(/\D/g, '').padEnd(7, ' ').slice(0, 7).split(''); return el('div', { class: 'zip' }, '〒', ...d.slice(0, 3).map(c => el('span', {}, c.trim())), el('em', {}, '-'), ...d.slice(3).map(c => el('span', {}, c.trim()))) };
   const jpTel = f => { const m = f['contact-method'], v = String(f['contact-id'] || '').trim(); if (m === 'phone') return v; if (m === 'zalo' && /^(\+81|0[789]0)/.test(v.replace(/[\s\-]/g, ''))) return v; return '' };
   function printLP() {

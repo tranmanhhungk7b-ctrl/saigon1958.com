@@ -59,7 +59,9 @@ export default async req => {
     const s = store(), { blobs } = await s.list({ prefix: 'o/' });
     const keys = blobs.map(b => b.key).sort().reverse().slice(0, 500);
     const orders = (await Promise.all(keys.map(async key => { const o = await s.get(key, { type: 'json' }); return o ? { key, ...o } : null }))).filter(Boolean);
-    return json({ orders, statuses: STATUSES });
+    // Thông tin người gửi mặc định (in nhãn レターパック) – để trong biến môi trường SS_SENDER (JSON), không ghi vào repo công khai.
+    let sender = {}; try { sender = JSON.parse(process.env.SS_SENDER || '{}') } catch (e) {}
+    return json({ orders, statuses: STATUSES, sender });
   }
   return json({ error: 'method' }, 405);
 };
