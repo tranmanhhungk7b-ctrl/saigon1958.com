@@ -46,6 +46,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(247,246,242,.95);backdrop
 .ic:hover{border-color:#bdb7aa}.ic.zalo{color:#0068FF}.ic.line{color:#06C755}
 .next{border:0;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;color:#fff;border-radius:999px;padding:6px 28px 6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;appearance:none;-webkit-appearance:none;font-family:inherit}.next option{background:#fff;color:#121212;font-weight:400}
 .next:hover{background:#333}
+.day{display:flex;align-items:center;gap:12px;padding:14px 16px 8px;background:var(--bg,#F6F4EF);color:#5F5F5B;font-size:12.5px;font-weight:600;letter-spacing:.02em}.day::before,.day::after{content:'';flex:1;height:1px;background:#D9D6CE}
 .dup{display:inline-block;margin-left:4px;background:#F3F1EC;color:var(--muted);border-radius:6px;padding:0 6px;font-size:11px;font-weight:600}
 .ck{width:18px;height:18px;accent-color:#121212;cursor:pointer;margin:0}
 .bulk{position:sticky;top:62px;z-index:4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#121212;color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 10px}
@@ -144,6 +145,8 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   let tok = localStorage.getItem(TK) || '', ALL = [], filt = 'all', SDEF = {};
   const OPEN = new Set(), SEL = new Set(); let VIS = [];
   const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]) } kids.flat().forEach(c => c != null && c !== false && e.append(c)); return e };
+  const dayKey = s => { try { return new Date(s).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }) } catch (e) { return '' } };
+  const dayLabel = s => { const k = dayKey(s), [y, m, d] = k.split('-'), wd = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][new Date(k + 'T00:00:00Z').getUTCDay()], t = dayKey(new Date().toISOString()), yd = dayKey(new Date(Date.now() - 864e5).toISOString()); return (k === t ? 'Hôm nay · ' : k === yd ? 'Hôm qua · ' : '') + wd + ', ngày ' + +d + ' tháng ' + +m + ' năm ' + y };
   const dt = s => { try { return new Date(s).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) } catch (e) { return s } };
   const ago = s => { const m = Math.max(0, (Date.now() - new Date(s)) / 60000); return m < 60 ? Math.round(m) + ' phút trước' : m < 1440 ? Math.round(m / 60) + ' giờ trước' : Math.round(m / 1440) + ' ngày trước' };
   const safeUrl = u => /^https:\/\//.test(u || '') ? u : null;
@@ -196,7 +199,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     VIS = list; bulkBar();
     $('#list').replaceChildren(el('div', { class: 'list' },
       el('div', { class: 'head' }, el('span', {}, (() => { const c = el('input', { type: 'checkbox', class: 'ck', 'aria-label': 'Chọn tất cả' }); const ks = list.map(o => o.key); c.checked = ks.length > 0 && ks.every(k => SEL.has(k)); c.indeterminate = !c.checked && ks.some(k => SEL.has(k)); c.onchange = () => { ks.forEach(k => c.checked ? SEL.add(k) : SEL.delete(k)); render() }; return c })()), el('span', {}, 'Trạng thái'), el('span', {}, 'Mã · lúc gửi'), el('span', {}, 'Khách'), el('span', {}, 'Sản phẩm'), el('span', { style: 'text-align:right' }, 'Giá'), el('span', { style: 'text-align:right' }, 'Thao tác'), el('span')),
-      ...list.map(item)));
+      ...(() => { let last = ''; return list.flatMap(o => { const d = dayKey(o.created), r = []; if (d !== last) { last = d; r.push(el('div', { class: 'day', role: 'separator' }, el('span', {}, dayLabel(o.created)))) } r.push(item(o)); return r }) })()));
   }
   async function save(o, patch, msgEl) {
     if (msgEl) msgEl.textContent = 'Đang lưu…';
