@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(247,246,242,.95);backdrop
 .c-id small.late{color:var(--red);font-weight:600}
 .c-who{min-width:0}.c-who span{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c-prod{min-width:0;font-size:13.5px;color:#333;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.c-price{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}.c-price small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.c-price{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:14px;position:relative}.c-price small{display:block;font-weight:400;color:var(--muted);font-size:11px}.pw{display:inline-flex;align-items:center;gap:2px;width:112px;max-width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff;color:var(--muted);font-weight:500;cursor:text}.pw:hover{border-color:#bbb}.pw:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.pin{border:0;outline:0;background:none;width:100%;min-width:0;padding:1px 0;font:inherit;font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}.pin::placeholder{font-weight:400;color:#A3A09A}
 .c-act{display:flex;gap:6px;justify-content:flex-end}
 .ic{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;cursor:pointer;flex:none}
 .ic:hover{border-color:#bdb7aa}.ic.zalo{color:#0068FF}.ic.line{color:#06C755}
@@ -222,6 +222,17 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
     try { const j = await api('POST', { action: 'update', key: o.key, ...patch }); Object.assign(o, j.order); if (msgEl) { msgEl.textContent = 'Đã lưu ✓'; setTimeout(() => msgEl.textContent = '', 1500) } return true }
     catch (e) { if (msgEl) msgEl.textContent = 'Lỗi lưu, thử lại'; else alert('Lỗi lưu, thử lại'); return false }
   }
+  function priceCell(o, f) {
+    const e = est(f), i = el('input', { class: 'pin', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Giá đã báo cho đơn ' + (o.id || ''), placeholder: 'Nhập giá' });
+    const sm = el('small', {}, o.price ? 'đã báo' : e ? 'tạm tính ' + yen(e) : 'chưa có giá');
+    i.value = o.price ? fmtP(o.price) : '';
+    const commit = async () => { const v = i.value.normalize('NFKC').replace(/\D/g, '').slice(0, 9); if (v === String(o.price || '')) { i.value = v ? fmtP(v) : ''; return } i.disabled = true; sm.textContent = 'Đang lưu…'; const ok = await save(o, { price: v }); i.disabled = false; if (ok) { o.price = v; i.value = v ? fmtP(v) : ''; sm.textContent = v ? 'đã lưu ✓' : (e ? 'tạm tính ' + yen(e) : 'chưa có giá') } else sm.textContent = 'Lỗi lưu, thử lại' };
+    i.onfocus = () => { i.value = String(o.price || ''); i.select() };
+    i.onkeydown = ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); i.blur() } if (ev.key === 'Escape') { i.value = String(o.price || ''); i.blur() } };
+    i.onblur = commit;
+    return el('div', { class: 'c-price', onclick: ev => ev.stopPropagation() }, el('label', { class: 'pw' }, el('span', { 'aria-hidden': 'true' }, '¥'), i), sm);
+  }
+  const fmtP = v => Number(v).toLocaleString('ja-JP');
   function stSel(o, nx) {
     const keys = Object.keys(ST).filter(k => k !== o.status); if (nx) keys.sort((x, y) => (y === nx[0]) - (x === nx[0]));
     const sl = el('select', { class: 'next', 'aria-label': 'Đổi trạng thái đơn ' + (o.id || ''), title: 'Đổi trạng thái' },
@@ -233,7 +244,6 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
   function item(o) {
     const stop = e => e.stopPropagation();
     const f = o.fields || {}, m = f['contact-method'], cid = f['contact-id'] || (m === 'email' ? f.email : ''), link = contactLink(m, cid);
-    const price = o.price ? yen(o.price) : (est(f) ? yen(est(f)) : '—');
     const nx = NEXT[o.status];
     const ck = el('input', { type: 'checkbox', class: 'ck', 'aria-label': 'Chọn đơn ' + (o.id || '') }); ck.checked = SEL.has(o.key); ck.onclick = stop; ck.onchange = () => { ck.checked ? SEL.add(o.key) : SEL.delete(o.key); render() };
     const row = el('div', { class: 'row', role: 'button', tabindex: '0', 'aria-expanded': String(OPEN.has(o.key)) },
@@ -242,7 +252,7 @@ dt{color:var(--muted);font-size:13px}dd{margin:0;white-space:pre-wrap;word-break
       el('div', { class: 'c-id' }, el('b', {}, o.id || '—'), el('small', { class: late(o) ? 'late' : null, title: dt(o.created) }, late(o) ? '⚠ ' + ago(o.created) : dt(o.created))),
       el('div', { class: 'c-who' }, el('span', {}, f.name || '(chưa có tên)', o._dup > 1 ? el('i', { class: 'dup', title: 'Cùng liên hệ có ' + o._dup + ' đơn' }, '×' + o._dup) : null), el('small', {}, [MN[m] || m, cid].filter(Boolean).join(' · '))),
       el('div', { class: 'c-prod' }, prod(f) || '—'),
-      el('div', { class: 'c-price' }, price, el('small', {}, o.price ? 'đã báo' : 'tạm tính')),
+      priceCell(o, f),
       el('div', { class: 'c-act', onclick: stop },
         link ? el('a', { class: 'ic ' + (m || ''), href: link, target: '_blank', rel: 'noopener', title: 'Liên hệ qua ' + (MN[m] || m), 'aria-label': 'Liên hệ qua ' + (MN[m] || m) }, m === 'zalo' ? 'Z' : m === 'line' ? 'L' : m === 'email' ? '@' : '☎') : null,
         safeUrl(o.files?.['quote-pdf']?.url) ? el('a', { class: 'ic', href: o.files['quote-pdf'].url, target: '_blank', rel: 'noopener', title: 'Mở PDF', 'aria-label': 'Mở PDF' }, '📄') : null,
