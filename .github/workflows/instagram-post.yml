@@ -4,10 +4,9 @@ name: Instagram - dang bai
 
 on:
   schedule:
-    - cron: "5 10 * * *"   # 19:05 giờ Nhật mỗi ngày
-    # Lịch dự phòng: GitHub hay chạy trễ/bỏ lượt cron; bài đã đăng sẽ không đăng lại
-    - cron: "45 10 * * *"  # 19:45 JST
-    - cron: "30 11 * * *"  # 20:30 JST
+    # GitHub hay chạy cron trễ hàng giờ hoặc bỏ lượt → chạy mỗi 30 phút từ 19:05 tới 23:35 JST.
+    # Chỉ bài tới giờ publish_at mới đăng, bài đã đăng không đăng lại.
+    - cron: "5,35 10-14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
